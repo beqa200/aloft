@@ -23,10 +23,10 @@
 </a>
 
 <h1>Privacy</h1>
-<p style="margin-top:18px">Aloft is in beta, and this page will change as the app does. It was last changed on 10 December 2026.</p>
+<p style="margin-top:18px">Aloft is in beta, and this page will change as the app does. It was last changed on 10 December 2026, when the one-click Jira sign-in was added.</p>
 
 <h2>What stays on your Mac</h2>
-<p>Aloft is an app on your Mac, not a service you send your work to. What it shows you (Claude Code sessions, pull requests, issues, meetings, notes, what is running) it reads on your Mac, or fetches straight from the service you connected, with your own sign-in. None of it passes through the maker of Aloft or anyone else.</p>
+<p>Aloft is an app on your Mac, not a service you send your work to. What it shows you (Claude Code sessions, pull requests, issues, meetings, notes, what is running) it reads on your Mac, or fetches straight from the service you connected, with your own sign-in. None of it passes through the maker of Aloft or anyone else, with the two exceptions listed below.</p>
 <p>Your sign-ins and tokens for GitHub, Jira, Google and the rest are kept in your Mac's Keychain. Your settings are kept on your Mac.</p>
 
 <h2>What leaves your Mac</h2>
@@ -34,13 +34,14 @@
   <li><b>What you connect.</b> When you switch a connector on, Aloft talks to that service directly (GitHub, Atlassian, Google and so on) to fetch what is yours there. Each of them has its own privacy policy.</li>
   <li><b>Questions to the assistant.</b> When you ask the assistant something, your question goes to Aloft's AI service together with what it needs for the answer: the text you selected, or the parts of your day you asked about, such as the names of your meetings or issues. The service passes it to Claude, made by Anthropic, which writes the answer. Anthropic's own privacy policy covers what it receives.</li>
   <li><b>The hourly check-in, if you switch it on.</b> The assistant then looks at your day once an hour and tells you when something is worth mentioning. That is asked in the same way as your own questions. It is off until you switch it on.</li>
+  <li><b>Signing in to Jira with one click.</b> When you approve Aloft on Atlassian's page, the one-time code Atlassian gives the app passes through Aloft's service on its way to becoming your sign-in, and so does the sign-in each time it is renewed. Atlassian requires that step to be made by a server. The service passes it on and keeps none of it. If you connect Jira with a token instead, nothing passes through the service.</li>
   <li><b>Your licence key.</b> It goes with each question, so the service knows the question is allowed.</li>
   <li><b>Exchange rates.</b> To convert currencies, Aloft fetches the day's rates from open.er-api.com. Nothing about you goes with that request.</li>
   <li><b>The check for updates.</b> Once a day Aloft asks GitHub whether there is a newer version. You can switch that off in Settings, General.</li>
 </ul>
 
 <h2>What the AI service keeps</h2>
-<p>It keeps no questions and no answers. For each question it records the time, the last four characters of the licence key, which model answered, and how long the question and the answer were. That is how it counts your daily allowance and what the answer cost.</p>
+<p>It keeps no questions and no answers, and nothing of a Jira sign-in. For each question it records the time, the last four characters of the licence key, which model answered, and how long the question and the answer were. That is how it counts your daily allowance and what the answer cost.</p>
 
 <h2>What nobody collects</h2>
 <p>There is no analytics in the app, no tracking and no advertising. This website sets no cookies and loads nothing from anywhere else. It is hosted by GitHub, which, like any host, sees the address a visit comes from.</p>
