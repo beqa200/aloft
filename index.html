@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aloft: your working day, in the Mac notch</title>
+<meta name="description" content="Aloft sits on the Mac notch and shows what needs you: Claude Code sessions, pull requests, Jira issues, meetings and a terminal, one glance away.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Aloft: your working day, in the Mac notch">
+<meta property="og:description" content="Claude Code, pull requests, Jira, meetings and a terminal, one glance away.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://beqa200.github.io/aloft/">
+<meta property="og:image" content="https://beqa200.github.io/aloft/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<!-- A drawing of the closed island: the readings change every few seconds, and the eyes
+     watch the pointer. It is not a screenshot, so it is hidden from screen readers; the
+     sections below say the same in words. -->
+<div class="screen" aria-hidden="true">
+  <div class="island" id="island" data-mood="calm">
+    <div class="side left" id="left"><span class="eyes" id="eyes"><i class="eye"></i><i class="eye"></i></span></div>
+    <div class="notch"></div>
+    <div class="side right" id="right"><span class="reading"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="6" cy="6" r="4.6"/><path d="M6 3.5V6l1.7 1.1"/></svg>Standup 12m</span></div>
+  </div>
+  <p class="reads" id="reads">Nothing needs you. Standup is in 12 minutes.</p>
+</div>
+
+<header class="lead">
+  <svg class="mark" viewBox="0 0 240 240" role="img" aria-label="Aloft's mark: the letter A with two eyes">
+    <path d="M36,196 L120,46 L204,196" fill="none" stroke="#EDF1F4" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="87" y="144" width="24" height="42" rx="12" fill="#C2F5F0"/>
+    <rect x="129" y="144" width="24" height="42" rx="12" fill="#C2F5F0"/>
+  </svg>
+  <h1>Aloft</h1>
+  <p class="claim">Your working day, in the Mac notch.</p>
+  <p class="sub">Claude Code, pull requests, Jira, meetings and a terminal, one glance away. Aloft sits on the notch and stays quiet until something needs you.</p>
+
+  <div class="install">
+    <code id="line">curl -fsSL https://beqa200.github.io/aloft/install.sh | sh</code>
+    <button type="button" id="copy">Copy</button>
+  </div>
+  <p class="fits">Paste it into Terminal. For Macs with an Apple chip and macOS 13 or later. Free while it is in beta.</p>
+</header>
+
+<main>
+
+<section>
+  <h2>What the island shows</h2>
+  <ul class="shows">
+    <li><b>Claude Code</b><span>Which session is working and which one is waiting for you. Answer it from the island, without leaving what you are doing.</span></li>
+    <li><b>Pull requests</b><span>Failing checks, reviews waiting for you, and the pull request that is approved and green.</span></li>
+    <li><b>Jira</b><span>The issues you are on. Move them, comment, start work.</span></li>
+    <li><b>Meetings</b><span>The next one by name, from every calendar you connect.</span></li>
+    <li><b>Terminal</b><span>A terminal inside the island, one hotkey away.</span></li>
+    <li><b>Assistant</b><span>Ask about your day, or select text anywhere and have it explained or translated.</span></li>
+  </ul>
+  <p class="soft" style="margin-top:18px">It starts with nothing switched on. A welcome asks what you use and helps you connect it. Everything else stays off, and out of sight, until you ask for it. On a Mac without a notch, the island is a small pill in the menu bar.</p>
+</section>
+
+<section>
+  <h2>Three colours, and each means one thing</h2>
+  <ul class="signals">
+    <li>
+      <span class="reading needs"><svg viewBox="0 0 12 12" fill="currentColor"><rect x="2.1" y="3" width="1.6" height="5" rx=".8"/><rect x="4.2" y="1.2" width="1.6" height="6" rx=".8"/><rect x="6.3" y="1.6" width="1.6" height="6" rx=".8"/><rect x="8.4" y="3.2" width="1.6" height="5" rx=".8"/><rect x="2.1" y="5.6" width="7.9" height="5.2" rx="2.4"/></svg>aloft</span>
+      <p>Amber: this needs you. Here, Claude is waiting for an answer.</p>
+    </li>
+    <li>
+      <span class="reading well"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.4 6.5l2.4 2.4 4.8-5.4"/></svg>Approved</span>
+      <p>Sea-green: all is well. A pull request is ready to merge.</p>
+    </li>
+    <li>
+      <span class="reading trouble"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 3l6 6M9 3l-6 6"/></svg>2 api</span>
+      <p>Coral: trouble. Two checks are failing in the api repository.</p>
+    </li>
+  </ul>
+  <p class="soft">Everything else is white on black. When nothing on the island is coloured, nothing needs you.</p>
+</section>
+
+<section>
+  <h2>What to expect in the beta</h2>
+  <ul class="expect">
+    <li><b>The assistant needs a key.</b> Whoever invited you has one for you. Paste it in Settings, AI. Everything else works without it.</li>
+    <li><b>macOS asks first.</b> Before Aloft may use your calendar, your notes or the text you select, macOS asks you. It asks when you switch that feature on, not before.</li>
+    <li><b>Google is strict with betas.</b> Signing in with Google works for addresses on the test list, shows a notice that Google has not verified Aloft yet, and has to be done again after 7 days. Ask to be added.</li>
+    <li><b>Updates come to you.</b> A banner on the island offers each new version. After an update, macOS may ask for the same permissions once more. That ends with the first full release.</li>
+    <li><b>Leaving is simple.</b> Quit Aloft and move it from Applications to the Bin.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Privacy, in short</h2>
+  <p class="soft">Aloft runs on your Mac and talks to the services you connect with your own sign-in. Nothing it shows passes through anyone else. The one exception is the assistant: a question you ask it goes to Aloft's AI service and on to Claude for the answer, and the service keeps neither the question nor the answer. There is no tracking, in the app or on this page.</p>
+  <p><a href="privacy.html">The whole of it</a></p>
+</section>
+
+</main>
+
+<footer>
+  <p>Something wrong, or something missing? <a href="https://github.com/beqa200/aloft/issues/new">Say so here</a>. It is read.</p>
+  <p>Aloft 1.0, beta. <a href="privacy.html">Privacy</a></p>
+</footer>
+
+<script>
+(function () {
+  var island = document.getElementById('island');
+  var left = document.getElementById('left');
+  var right = document.getElementById('right');
+  var eyes = document.getElementById('eyes');
+  var reads = document.getElementById('reads');
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function icon(inner, filled) {
+    var paint = filled ? 'fill="currentColor"' : 'fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"';
+    return '<svg viewBox="0 0 12 12" ' + paint + '>' + inner + '</svg>';
+  }
+  var clock = icon('<circle cx="6" cy="6" r="4.6"/><path d="M6 3.5V6l1.7 1.1"/>');
+  var rings = icon('<circle cx="6" cy="6" r="4.8" opacity=".3"/><path d="M6 1.2a4.8 4.8 0 0 1 4.2 7.1"/><circle cx="6" cy="6" r="2.3" opacity=".3"/><path d="M6 3.7a2.3 2.3 0 0 1 0 4.6"/>');
+  var hand = icon('<rect x="2.1" y="3" width="1.6" height="5" rx=".8"/><rect x="4.2" y="1.2" width="1.6" height="6" rx=".8"/><rect x="6.3" y="1.6" width="1.6" height="6" rx=".8"/><rect x="8.4" y="3.2" width="1.6" height="5" rx=".8"/><rect x="2.1" y="5.6" width="7.9" height="5.2" rx="2.4"/>', true);
+  var dots = icon('<circle cx="2" cy="6" r="1.15"/><circle cx="6" cy="6" r="1.15"/><circle cx="10" cy="6" r="1.15"/>', true);
+  var cross = icon('<path d="M3 3l6 6M9 3l-6 6"/>');
+
+  function reading(kind, glyph, words) {
+    return '<span class="reading ' + kind + '">' + glyph + words + '</span>';
+  }
+
+  // What the island looks like at four moments of a working day.
+  var scenes = [
+    { mood: 'calm', left: '',
+      right: reading('', clock, 'Standup 12m'),
+      says: 'Nothing needs you. Standup is in 12 minutes.' },
+    { mood: 'working', left: '',
+      right: reading('', dots, 'aloft <span class="quiet">3m</span>') + reading('', rings, '41%'),
+      says: 'Claude has been working in aloft for three minutes.' },
+    { mood: 'alert', left: '',
+      right: reading('needs', hand, 'aloft') + reading('', rings, '44%'),
+      says: 'Claude is waiting for your answer in aloft.' },
+    { mood: 'calm', left: reading('trouble', cross, '2 api'),
+      right: reading('', clock, 'Standup now'),
+      says: 'Two checks are failing in api. Standup has started.' }
+  ];
+
+  function fit() {
+    // Both sides are as wide as the wider one, so the notch stays in the middle.
+    left.style.width = right.style.width = 'auto';
+    var wide = Math.max(left.scrollWidth, right.scrollWidth);
+    left.style.width = right.style.width = '';
+    island.style.setProperty('--side', Math.ceil(wide) + 'px');
+  }
+
+  function show(scene) {
+    left.innerHTML = scene.left;
+    left.appendChild(eyes);
+    right.innerHTML = scene.right;
+    reads.textContent = scene.says;
+    island.setAttribute('data-mood', scene.mood);
+    fit();
+  }
+
+  var at = 0, over = false;
+  function next() {
+    if (over || document.hidden) return;
+    at = (at + 1) % scenes.length;
+    left.classList.add('out'); right.classList.add('out'); reads.classList.add('out');
+    setTimeout(function () {
+      show(scenes[at]);
+      left.classList.remove('out'); right.classList.remove('out'); reads.classList.remove('out');
+    }, 190);
+  }
+
+  show(scenes[0]);
+  if (!still) {
+    setInterval(next, 4600);
+    island.addEventListener('mouseenter', function () { over = true; });
+    island.addEventListener('mouseleave', function () { over = false; });
+
+    // The eyes look toward the pointer, a little.
+    var due = false;
+    window.addEventListener('pointermove', function (event) {
+      if (due) return;
+      due = true;
+      requestAnimationFrame(function () {
+        due = false;
+        var box = eyes.getBoundingClientRect();
+        var dx = event.clientX - (box.left + box.width / 2);
+        var dy = event.clientY - (box.top + box.height / 2);
+        var far = Math.max(1, Math.sqrt(dx * dx + dy * dy));
+        var reach = Math.min(1, far / 260);
+        eyes.style.setProperty('--lx', (dx / far * 2.6 * reach).toFixed(2) + 'px');
+        if (island.getAttribute('data-mood') !== 'working') {
+          eyes.style.setProperty('--ly', (dy / far * 2 * reach).toFixed(2) + 'px');
+        } else {
+          eyes.style.removeProperty('--ly');
+        }
+      });
+    });
+  }
+  window.addEventListener('resize', fit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+
+  // Copying the install line.
+  var copy = document.getElementById('copy');
+  var line = document.getElementById('line');
+  copy.addEventListener('click', function () {
+    var text = line.textContent;
+    function done() {
+      copy.textContent = 'Copied';
+      copy.classList.add('done');
+      var mood = island.getAttribute('data-mood');
+      island.setAttribute('data-mood', 'happy');
+      setTimeout(function () {
+        copy.textContent = 'Copy';
+        copy.classList.remove('done');
+        if (island.getAttribute('data-mood') === 'happy') island.setAttribute('data-mood', mood);
+      }, 1800);
+    }
+    function byHand() {
+      var range = document.createRange();
+      range.selectNodeContents(line);
+      var chosen = window.getSelection();
+      chosen.removeAllRanges();
+      chosen.addRange(range);
+      try { if (document.execCommand('copy')) done(); } catch (error) {}
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, byHand);
+    } else {
+      byHand();
+    }
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,284 @@
+/* Aloft's website. The colours and type are the app's own (BRAND.md): true black, white
+   text at three strengths, and colour only for what is live. */
+:root {
+  color-scheme: dark;
+  --abyss: #000;
+  --harbor: #181a1e;
+  --foam: 237, 241, 244;
+  --glow: #c2f5f0;
+  --beacon: #ffa64d;
+  --tide: #5fd4c4;
+  --coral: #ff7575;
+  --first: rgba(var(--foam), 0.96);
+  --second: rgba(var(--foam), 0.62);
+  --third: rgba(var(--foam), 0.4);
+  --round: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  --plain: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+  --code: ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { background: var(--abyss); }
+
+body {
+  margin: 0;
+  background: var(--abyss);
+  color: var(--first);
+  font: 400 17px/1.55 var(--plain);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a { color: var(--first); text-decoration-color: var(--third); text-underline-offset: 3px; }
+a:hover { text-decoration-color: var(--first); }
+
+:focus-visible { outline: 2px solid var(--glow); outline-offset: 3px; border-radius: 6px; }
+
+/* The top of a screen, with the island hanging from it as it does from a notch. */
+.screen {
+  position: relative;
+  height: 232px;
+  background:
+    radial-gradient(420px 190px at 50% 0, rgba(194, 245, 240, 0.13), transparent 70%),
+    linear-gradient(#1b252b, #000 88%);
+}
+
+.island {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 16px;
+  background: var(--abyss);
+  border-radius: 0 0 20px 20px;
+  white-space: nowrap;
+}
+
+.side {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: var(--side, 118px);
+  transition: width 0.42s cubic-bezier(0.3, 0.9, 0.3, 1), opacity 0.18s ease;
+}
+.side.left { justify-content: flex-end; }
+.side.right { justify-content: flex-start; }
+.side.out { opacity: 0; }
+
+/* Where the notch itself is: hardware, so nothing is drawn in it. */
+.notch { width: 132px; flex: none; }
+
+.reading {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 600 13px/1 var(--round);
+  color: var(--first);
+}
+.reading svg { width: 13px; height: 13px; flex: none; }
+.reading.needs, .reading.needs svg { color: var(--beacon); }
+.reading.well svg { color: var(--tide); }
+.reading.trouble svg { color: var(--coral); }
+.reading .quiet { color: var(--second); }
+
+.eyes {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  height: 18px;
+  margin-right: 2px;
+  transform: translate(var(--lx, 0px), var(--ly, 0px));
+  transition: transform 0.16s ease-out;
+}
+.eye {
+  display: block;
+  width: 8px;
+  height: 14px;
+  border-radius: 4px;
+  background: var(--glow);
+  box-shadow: 0 0 9px rgba(194, 245, 240, 0.45);
+  transition: width 0.28s ease, height 0.28s ease, background-color 0.28s ease, box-shadow 0.28s ease, border-radius 0.28s ease;
+  animation: blink 5.6s infinite;
+}
+@keyframes blink {
+  0%, 95.5%, 100% { transform: scaleY(1); }
+  97.5% { transform: scaleY(0.1); }
+}
+.island[data-mood="alert"] .eye {
+  width: 9px;
+  height: 16px;
+  background: var(--beacon);
+  box-shadow: 0 0 10px rgba(255, 166, 77, 0.5);
+}
+.island[data-mood="working"] .eyes { --ly: -2px; }
+.island[data-mood="happy"] .eye { height: 8px; border-radius: 6px 6px 2px 2px; }
+
+.reads {
+  position: absolute;
+  top: 62px;
+  left: 0;
+  right: 0;
+  margin: 0;
+  text-align: center;
+  font: 400 13px/1.4 var(--plain);
+  color: var(--third);
+  transition: opacity 0.18s ease;
+}
+.reads.out { opacity: 0; }
+
+/* The name, the sentence and the one thing to do. */
+.lead {
+  margin: -76px auto 0;
+  padding: 0 24px;
+  max-width: 720px;
+  text-align: center;
+  position: relative;
+}
+.mark { width: 72px; height: 72px; display: block; margin: 0 auto 10px; }
+h1 {
+  margin: 0;
+  font: 600 68px/1 var(--round);
+  letter-spacing: -0.01em;
+}
+.claim {
+  margin: 18px auto 0;
+  max-width: 21em;
+  font: 500 25px/1.28 var(--round);
+  color: var(--first);
+}
+.sub {
+  margin: 14px auto 0;
+  max-width: 34em;
+  color: var(--second);
+}
+
+.install {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 34px auto 0;
+  padding: 7px 7px 7px 18px;
+  max-width: 672px;
+  background: var(--harbor);
+  border-radius: 14px;
+  text-align: left;
+}
+.install code {
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  white-space: nowrap;
+  font: 400 14px/1.6 var(--code);
+  color: var(--first);
+  scrollbar-width: none;
+}
+.install code::-webkit-scrollbar { display: none; }
+.install button {
+  flex: none;
+  min-width: 78px;
+  padding: 9px 16px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--beacon);
+  color: #1c1206;
+  font: 600 14px/1.2 var(--round);
+  cursor: pointer;
+}
+.install button:hover { background: #ffb469; }
+.install button.done { background: var(--tide); color: #06201c; }
+.fits {
+  margin: 14px auto 0;
+  font-size: 14px;
+  color: var(--third);
+}
+
+/* The rest reads down one column. */
+main { max-width: 672px; margin: 0 auto; padding: 0 24px; }
+section { margin-top: 104px; }
+h2 {
+  margin: 0 0 22px;
+  font: 600 27px/1.2 var(--round);
+}
+p { margin: 0 0 14px; }
+.soft { color: var(--second); }
+
+.shows { margin: 0; padding: 0; list-style: none; }
+.shows li {
+  display: grid;
+  grid-template-columns: 148px 1fr;
+  gap: 4px 20px;
+  padding: 9px 0;
+}
+.shows b { font: 600 17px/1.55 var(--round); }
+.shows span { color: var(--second); }
+
+.signals {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin: 0 0 22px;
+  padding: 0;
+  list-style: none;
+}
+.signals li {
+  padding: 18px 18px 16px;
+  background: var(--harbor);
+  border-radius: 14px;
+}
+.signals .reading { font-size: 14px; }
+.signals .reading svg { width: 14px; height: 14px; }
+.signals p { margin: 12px 0 0; font-size: 15px; line-height: 1.45; color: var(--second); }
+
+.expect { margin: 0; padding: 0 0 0 1.15em; }
+.expect li { padding: 5px 0 5px 4px; color: var(--second); }
+.expect li::marker { color: var(--third); }
+.expect b { font-weight: 600; color: var(--first); }
+
+footer {
+  max-width: 672px;
+  margin: 112px auto 0;
+  padding: 0 24px 72px;
+  font-size: 14px;
+  color: var(--third);
+}
+footer a { color: var(--second); }
+footer p { margin: 0 0 6px; }
+
+/* The privacy page: the same column, without the screen. */
+.page { padding-top: 72px; }
+.page .home {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font: 600 19px/1 var(--round);
+  text-decoration: none;
+}
+.page .home svg { width: 28px; height: 28px; }
+.page h1 { margin-top: 56px; font-size: 46px; }
+.page h2 { margin: 48px 0 12px; font-size: 21px; }
+.page p, .page li { color: var(--second); }
+.page ul { margin: 0 0 14px; padding-left: 1.15em; }
+.page li { padding: 3px 0; }
+.page b { font-weight: 600; color: var(--first); }
+
+@media (max-width: 620px) {
+  body { font-size: 16px; }
+  .island { transform: translateX(-50%) scale(0.74); transform-origin: top center; }
+  h1 { font-size: 52px; }
+  .claim { font-size: 21px; }
+  .install { padding-left: 14px; }
+  .install code { font-size: 12.5px; }
+  section { margin-top: 80px; }
+  .shows li { grid-template-columns: 1fr; padding: 10px 0; }
+  .signals { grid-template-columns: 1fr; }
+  .page h1 { font-size: 38px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eye { animation: none; }
+  .eyes, .eye, .side, .reads { transition: none; }
+}
