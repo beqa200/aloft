@@ -1,29 +1,41 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-past>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aloft and your privacy</title>
 <meta name="description" content="What Aloft keeps on your Mac, what leaves it, and what nobody collects.">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#eef1f4" id="tint">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
+<script>try{if(localStorage.getItem("aloft-theme")==="night")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
+
+<header class="bar" id="bar">
+  <div class="group">
+    <a class="brand" href="index.html"><svg viewBox="0 0 240 240" aria-hidden="true"><path d="M28,196 L120,46 L212,196" fill="none" stroke="currentColor" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/><rect class="eye" x="86" y="145" width="26" height="40" rx="13"/><rect class="eye" x="128" y="145" width="26" height="40" rx="13"/></svg>Aloft</a>
+    <nav class="menus" aria-label="Sections">
+      <a href="index.html#features">Features</a>
+      <a href="index.html#assistant">Assistant</a>
+    </nav>
+  </div>
+  <div class="group">
+    <nav class="menus" aria-label="More sections">
+      <a href="index.html#connectors">Connectors</a>
+      <a href="index.html#plans">Pricing</a>
+    </nav>
+    <button type="button" class="mode" id="mode" aria-label="Show the page by night"><span data-icon="moon"></span></button>
+    <a class="get" href="index.html#install"><span class="eyes" aria-hidden="true"><i></i><i></i></span>Install</a>
+  </div>
+</header>
+<div class="perch top" aria-hidden="true"><span class="eyes"><i></i><i></i></span></div>
+
 <main class="page">
 
-<a class="home" href="./">
-  <svg viewBox="0 0 240 240" aria-hidden="true">
-    <path d="M28,196 L120,46 L212,196" fill="none" stroke="#EDF1F4" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/>
-    <rect x="86" y="145" width="26" height="40" rx="13" fill="#C2F5F0"/>
-    <rect x="128" y="145" width="26" height="40" rx="13" fill="#C2F5F0"/>
-  </svg>
-  Aloft
-</a>
-
 <h1>Privacy</h1>
-<p style="margin-top:18px">Aloft is in beta, and this page will change as the app does. It was last changed on 10 December 2026, when the one-click Jira sign-in was added.</p>
+<p style="margin-top:18px">Aloft is in beta, and this page will change as the app does. It was last changed on 15 December 2026, when the website's form was added.</p>
 
 <h2>What stays on your Mac</h2>
 <p>Aloft is an app on your Mac, not a service you send your work to. What it shows you (Claude Code sessions, pull requests, issues, meetings, notes, what is running) it reads on your Mac, or fetches straight from the service you connected, with your own sign-in. None of it passes through the maker of Aloft or anyone else, with the two exceptions listed below.</p>
@@ -44,7 +56,11 @@
 <p>It keeps no questions and no answers, and nothing of a Jira sign-in. For each question it records the time, the last four characters of the licence key, which model answered, and how long the question and the answer were. That is how it counts your daily allowance and what the answer cost.</p>
 
 <h2>What nobody collects</h2>
-<p>There is no analytics in the app, no tracking and no advertising. This website sets no cookies and loads nothing from anywhere else. It is hosted by GitHub, which, like any host, sees the address a visit comes from.</p>
+<p>There is no analytics in the app, no tracking and no advertising.</p>
+
+<h2>This website</h2>
+<p>It sets no cookies and loads nothing from anywhere else; its typeface travels with it. It keeps one thing in your browser: whether you asked for the page by day or by night. It is hosted by GitHub, which, like any host, sees the address a visit comes from.</p>
+<p>The form on the first page sends what you write to the person who makes Aloft, by email, and your address goes with it only if you give it. It travels through Web3Forms, a service that turns a form into an email.</p>
 
 <h2>What macOS asks you</h2>
 <p>Before Aloft may use anything macOS protects, such as your calendar, your notes or the text you select in another app, macOS asks you. It asks when you switch that feature on. You can take any of it back in System Settings, Privacy &amp; Security.</p>
@@ -53,11 +69,16 @@
 <p>Each connector has a button in Settings, Connectors that removes its sign-in. To remove Aloft itself, quit it and move it from Applications to the Bin.</p>
 
 <h2>Questions</h2>
-<p>Ask <a href="https://github.com/beqa200/aloft/issues/new">here</a>. What you write there is public, so leave out anything private.</p>
+<p>Ask with <a href="index.html#tell">the form on the first page</a>.</p>
 
 </main>
-<footer>
-  <p><a href="./">Aloft</a></p>
+<footer class="foot small">
+  <div class="base">
+    <a class="brand" href="index.html"><svg viewBox="0 0 240 240" aria-hidden="true"><path d="M28,196 L120,46 L212,196" fill="none" stroke="currentColor" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/><rect class="eye" x="86" y="145" width="26" height="40" rx="13"/><rect class="eye" x="128" y="145" width="26" height="40" rx="13"/></svg>Aloft</a>
+    <span>Something wrong, or something missing? <a href="index.html#tell">Tell us</a>. It is read.</span>
+  </div>
 </footer>
+
+<script src="site.js"></script>
 </body>
 </html>

@@ -3,236 +3,322 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aloft: your working day, in the Mac notch</title>
-<meta name="description" content="Aloft sits on the Mac notch and shows what needs you: Claude Code sessions, pull requests, Jira issues, meetings and a terminal, one glance away.">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#000000">
-<meta property="og:title" content="Aloft: your working day, in the Mac notch">
-<meta property="og:description" content="Claude Code, pull requests, Jira, meetings and a terminal, one glance away.">
+<title>Aloft: the AI assistant that lives in your Mac's notch</title>
+<meta name="description" content="Aloft turns the Mac notch into an island that keeps watch over your working day: Claude Code, pull requests, Jira, meetings, mail and messages. Its AI assistant sees all of it and briefs you in one press.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#eef1f4" id="tint">
+<meta property="og:title" content="Aloft: the AI assistant that lives in your Mac's notch">
+<meta property="og:description" content="An island in the notch that keeps watch over your working day, with an assistant that briefs you in one press.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://beqa200.github.io/aloft/">
 <meta property="og:image" content="https://beqa200.github.io/aloft/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
+<script>try{if(localStorage.getItem("aloft-theme")==="night")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
 
-<!-- A drawing of the closed island: the readings change every few seconds, and the eyes
-     watch the pointer. It is not a screenshot, so it is hidden from screen readers; the
-     sections below say the same in words. -->
-<div class="screen" aria-hidden="true">
-  <div class="island" id="island" data-mood="calm">
-    <div class="side left" id="left"><span class="eyes" id="eyes"><i class="eye"></i><i class="eye"></i></span></div>
-    <div class="notch"></div>
-    <div class="side right" id="right"><span class="reading"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="6" cy="6" r="4.6"/><path d="M6 3.5V6l1.7 1.1"/></svg>Standup 12m</span></div>
+<!-- The top of this page is the top of a Mac's screen: a menu bar, which is the way round
+     the page, and in the middle of it the island, which works. The first view is the
+     desktop under it: Aloft's own sky, a file to drag, and a Dock that makes things happen. -->
+<header class="bar" id="bar">
+  <div class="group">
+    <a class="brand" href="#top"><svg viewBox="0 0 240 240" aria-hidden="true"><path d="M28,196 L120,46 L212,196" fill="none" stroke="currentColor" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/><rect class="eye" x="86" y="145" width="26" height="40" rx="13"/><rect class="eye" x="128" y="145" width="26" height="40" rx="13"/></svg>Aloft</a>
+    <nav class="menus" aria-label="Sections">
+      <a href="#features">Features</a>
+      <a href="#assistant">Assistant</a>
+    </nav>
   </div>
-  <p class="reads" id="reads">Nothing needs you. Standup is in 12 minutes.</p>
-</div>
-
-<header class="lead">
-  <svg class="mark" viewBox="0 0 240 240" role="img" aria-label="Aloft's mark: the letter A with two eyes">
-    <path d="M36,196 L120,46 L204,196" fill="none" stroke="#EDF1F4" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
-    <rect x="87" y="144" width="24" height="42" rx="12" fill="#C2F5F0"/>
-    <rect x="129" y="144" width="24" height="42" rx="12" fill="#C2F5F0"/>
-  </svg>
-  <h1>Aloft</h1>
-  <p class="claim">Your working day, in the Mac notch.</p>
-  <p class="sub">Claude Code, pull requests, Jira, meetings and a terminal, one glance away. Aloft sits on the notch and stays quiet until something needs you.</p>
-
-  <div class="install">
-    <code id="line">curl -fsSL https://beqa200.github.io/aloft/install.sh | sh</code>
-    <button type="button" id="copy">Copy</button>
+  <div class="group">
+    <nav class="menus" aria-label="More sections">
+      <a href="#connectors">Connectors</a>
+      <a href="#plans">Pricing</a>
+    </nav>
+    <button type="button" class="mode" id="mode" aria-label="Show the page by night"><span data-icon="moon"></span></button>
+    <a class="get" href="#install"><span class="eyes" aria-hidden="true"><i></i><i></i></span>Install</a>
   </div>
-  <p class="fits">Paste it into Terminal. For Macs with an Apple chip and macOS 13 or later. Free while it is in beta.</p>
 </header>
 
-<main>
+<div class="island" id="island" data-state="closed" data-mood="calm">
+  <button class="strip" id="strip" type="button" aria-expanded="false" aria-controls="whole">
+    <span class="hide">Aloft's island, a working demo. Open it.</span>
+    <span class="side left" id="left" aria-hidden="true"></span>
+    <span class="notch" aria-hidden="true"></span>
+    <span class="side right" id="right" aria-hidden="true"></span>
+  </button>
+  <div class="news" id="news" aria-live="polite" aria-label="News on the demo island"></div>
+  <div class="glance" id="glance"></div>
+  <div class="whole" id="whole">
+    <div class="tabs" id="tabs" role="tablist" aria-label="The island's pages"></div>
+    <div class="pane" id="pane" role="tabpanel"></div>
+  </div>
+</div>
+<div class="bubble" id="bubble" role="status"></div>
 
-<section>
-  <h2>What the island shows</h2>
-  <ul class="shows">
-    <li><b>Claude Code</b><span>Which session is working and which one is waiting for you. Answer it from the island, without leaving what you are doing.</span></li>
-    <li><b>Pull requests</b><span>Failing checks, reviews waiting for you, and the pull request that is approved and green.</span></li>
-    <li><b>Jira</b><span>The issues you are on. Move them, comment, start work.</span></li>
-    <li><b>Meetings</b><span>The next one by name, from every calendar you connect.</span></li>
-    <li><b>Terminal</b><span>A terminal inside the island, one hotkey away.</span></li>
-    <li><b>Assistant</b><span>Ask about your day, or select text anywhere and have it explained or translated.</span></li>
-  </ul>
-  <p class="soft" style="margin-top:18px">It starts with nothing switched on. A welcome asks what you use and helps you connect it. Everything else stays off, and out of sight, until you ask for it. On a Mac without a notch, the island is a small pill in the menu bar.</p>
+<main id="top">
+
+<section class="sky" id="screen">
+  <div class="night" aria-hidden="true"></div>
+  <div class="lift">
+    <h1><span>The AI assistant in</span> <span>your Mac's notch.</span></h1>
+    <p class="sub">Aloft keeps watch over Claude Code, pull requests, Jira, meetings and messages. Ask it anything, or press Brief me.</p>
+    <div class="getit">
+      <div class="cta">
+        <button type="button" class="go bright copy"><span class="eyes" aria-hidden="true"><i></i><i></i></span><span class="stack"><span class="a">Copy install command</span><span class="b" aria-hidden="true">Copied</span></span></button>
+        <a class="soft" href="#install">How it installs</a>
+      </div>
+      <code class="cmd hide">curl -fsSL https://beqa200.github.io/aloft/install.sh | sh</code>
+      <p class="fits" data-rest="Free while Aloft is in beta. For Macs with an Apple chip and macOS 13 or later.">Free while Aloft is in beta. For Macs with an Apple chip and macOS 13 or later.</p>
+    </div>
+  </div>
+
+  <div class="file" id="file" role="button" tabindex="0" aria-label="A file on the desktop. Drag it to the island, or press Enter, to park it on the shelf.">
+    <svg viewBox="0 0 44 54" aria-hidden="true"><path d="M5 1h23l15 15v33a4 4 0 0 1-4 4H5a4 4 0 0 1-4-4V5a4 4 0 0 1 4-4z" fill="#fff"/><path d="M28 1l15 15H32a4 4 0 0 1-4-4z" fill="#d5dbe3"/><rect x="8" y="30" width="28" height="13" rx="4" fill="#ff7575"/><path d="M13.5 40v-7h2.3a2.1 2.1 0 0 1 0 4.2h-2.3M20.5 33v7h1.6a3.5 3.5 0 0 0 0-7zM28 40v-7h3.6M28 36.6h3" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>invoice.pdf</span>
+  </div>
+
+  <div class="desk">
+    <p class="caption" id="caption" aria-live="polite" data-rest="The island at the top of this page works. Hover it, drag the file to it, or pick something from the Dock.">The island at the top of this page works. Hover it, drag the file to it, or pick something from the Dock.</p>
+    <div class="dock" role="group" aria-label="Make something happen on the island">
+      <button type="button" data-happen="claude" style="--a: #ffb45e; --b: #f5782a"><span class="app" data-icon="hand"></span><span class="tip">Claude asks</span></button>
+      <button type="button" data-happen="brief" style="--a: #8ff0e4; --b: #2fb7a6"><span class="app" data-icon="spark"></span><span class="tip">Brief me</span></button>
+      <button type="button" data-happen="ask" style="--a: #2a2d33; --b: #000"><span class="app"><span class="eyes"><i></i><i></i></span></span><span class="tip">Ask a question</span></button>
+      <button type="button" data-happen="meeting" style="--a: #7db4ff; --b: #2f6fe8"><span class="app" data-icon="calendar"></span><span class="tip">A meeting starts</span></button>
+      <button type="button" data-happen="pulls" style="--a: #b9a8ff; --b: #7256e8"><span class="app" data-icon="pr"></span><span class="tip">Pull requests</span></button>
+      <button type="button" data-happen="shot" style="--a: #ff9fb6; --b: #ee4f7c"><span class="app" data-icon="camera"></span><span class="tip">Take a screenshot</span></button>
+    </div>
+  </div>
+  <div class="flashbulb" aria-hidden="true"></div>
 </section>
 
-<section>
-  <h2>Three colours, and each means one thing</h2>
-  <ul class="signals">
-    <li>
-      <span class="reading needs"><svg viewBox="0 0 12 12" fill="currentColor"><rect x="2.1" y="3" width="1.6" height="5" rx=".8"/><rect x="4.2" y="1.2" width="1.6" height="6" rx=".8"/><rect x="6.3" y="1.6" width="1.6" height="6" rx=".8"/><rect x="8.4" y="3.2" width="1.6" height="5" rx=".8"/><rect x="2.1" y="5.6" width="7.9" height="5.2" rx="2.4"/></svg>aloft</span>
-      <p>Amber: this needs you. Here, Claude is waiting for an answer.</p>
-    </li>
-    <li>
-      <span class="reading well"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.4 6.5l2.4 2.4 4.8-5.4"/></svg>Approved</span>
-      <p>Sea-green: all is well. A pull request is ready to merge.</p>
-    </li>
-    <li>
-      <span class="reading trouble"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 3l6 6M9 3l-6 6"/></svg>2 api</span>
-      <p>Coral: trouble. Two checks are failing in the api repository.</p>
-    </li>
-  </ul>
-  <p class="soft">Everything else is white on black. When nothing on the island is coloured, nothing needs you.</p>
-</section>
-
-<section>
-  <h2>What to expect in the beta</h2>
-  <ul class="expect">
-    <li><b>The assistant needs a key.</b> Whoever invited you has one for you. Paste it in Settings, AI. Everything else works without it.</li>
-    <li><b>macOS asks first.</b> Before Aloft may use your calendar, your notes or the text you select, macOS asks you. It asks when you switch that feature on, not before.</li>
-    <li><b>Google is strict with betas.</b> Signing in with Google works for addresses on the test list, shows a notice that Google has not verified Aloft yet, and has to be done again after 7 days. Ask to be added.</li>
-    <li><b>Updates come to you.</b> A banner on the island offers each new version. After an update, macOS may ask for the same permissions once more. That ends with the first full release.</li>
-    <li><b>Leaving is simple.</b> Quit Aloft and move it from Applications to the Bin.</li>
+<section id="features">
+  <h2>Everything it keeps watch over</h2>
+  <p class="lede">Each one is a switch. What is off is off everywhere.</p>
+  <ul class="feats">
+    <li><span class="ico" data-icon="spark"></span><h3>Claude Code</h3><p>Allow or Deny from the notch, wherever you are.</p></li>
+    <li><span class="ico" data-icon="pr"></span><h3>Pull requests</h3><p>Failing checks, reviews waiting, ready to merge.</p></li>
+    <li><span class="ico" data-icon="issue"></span><h3>Jira</h3><p>Your issues: move, comment, start work.</p></li>
+    <li><span class="ico" data-icon="calendar"></span><h3>Meetings</h3><p>The next seven days. Join when it starts.</p></li>
+    <li><span class="ico" data-icon="chat"></span><h3>Messages</h3><p>Unread from Slack, Outlook, WhatsApp and Discord.</p></li>
+    <li><span class="ico" data-icon="timer"></span><h3>Focus</h3><p>Press 25 or 50 and the news waits until you are done.</p></li>
+    <li><span class="ico" data-icon="camera"></span><h3>Screenshots</h3><p>Drag one out, copy it, or copy the words in it.</p></li>
+    <li><span class="ico" data-icon="tray"></span><h3>File shelf</h3><p>Drop files on the notch to park them.</p></li>
+    <li><span class="ico" data-icon="clip"></span><h3>Clipboard</h3><p>The last twenty things you copied, one key away.</p></li>
+    <li><span class="ico" data-icon="terminal"></span><h3>Terminal</h3><p>A real one inside the island, one hotkey away.</p></li>
+    <li><span class="ico" data-icon="music"></span><h3>Notes and music</h3><p>Apple Notes to read and write. Spotify to play and skip.</p></li>
+    <li><span class="ico" data-icon="sum"></span><h3>Quick answers</h3><p>18% of 240, 5 km in miles, 3pm Berlin.</p></li>
   </ul>
 </section>
 
-<section>
-  <h2>Privacy, in short</h2>
-  <p class="soft">Aloft runs on your Mac and talks to the services you connect with your own sign-in. Nothing it shows passes through anyone else, with two exceptions. A question you ask the assistant goes to Aloft's service and on to Claude for the answer. And signing in to Jira with one click makes its handshake through that service, as Atlassian requires. The service keeps none of either. There is no tracking, in the app or on this page.</p>
-  <p><a href="privacy.html">The whole of it</a></p>
+<section class="slab" id="assistant">
+  <div class="inner split">
+    <div class="words">
+      <div class="gaze" id="gaze" data-mood="calm" aria-hidden="true"><span class="eyes"><i></i><i></i></span></div>
+      <h2>It has an assistant, and the assistant has seen everything.</h2>
+      <p>Axis is the robot whose eyes you see in the notch. Every question goes with a summary of your whole island, so the answer is about your day, not about days in general. Answers are written by Claude.</p>
+      <ul class="points">
+        <li><b>Brief me.</b> One press, or <kbd>⌃⌥B</kbd>: what needs you now, what is going on, what to do next.</li>
+        <li><b>Ask from anywhere.</b> <kbd>⌃⌥Space</kbd> puts a text field in the notch. Both keys work on this page too.</li>
+        <li><b>It speaks up.</b> A session that has waited, a pull request that is approved and green: it tells you once, and keeps quiet in meetings.</li>
+        <li><b>Translate and explain.</b> Select text in any app and press <kbd>⌃⌥L</kbd>.</li>
+      </ul>
+      <p class="quiet">It can look and it cannot touch: it runs with no tools, so it changes nothing. Command lines, message contents and note contents are never part of what it is sent.</p>
+    </div>
+    <div class="ui ask" id="ask">
+      <div class="asked" id="asked"></div>
+      <div class="answer" id="answer" aria-live="polite"></div>
+      <div class="chips" id="chips">
+        <button type="button" class="chip holo" data-ask="brief">Brief me</button>
+        <button type="button" class="chip" data-ask="needs">What needs me now?</button>
+        <button type="button" class="chip" data-ask="sprint">What is left in the sprint?</button>
+        <button type="button" class="chip" data-ask="next">When is my next meeting?</button>
+      </div>
+      <p class="made">A demo with a made-up day. In Aloft the answers are about yours.</p>
+    </div>
+  </div>
+</section>
+
+<section id="connectors">
+  <h2>What it connects to</h2>
+  <p class="lede">Four that never leave your Mac are on from the start. The rest wait for you. Flip a few.</p>
+
+  <div class="rig" id="rig" hidden>
+    <svg class="cables" id="cables" aria-hidden="true"></svg>
+    <div class="hub" id="hub" data-mood="calm" aria-hidden="true"><span class="eyes"><i></i><i></i></span><b id="token"></b></div>
+    <div class="tiles" id="tiles"></div>
+    <p class="about" id="about" aria-live="polite"></p>
+  </div>
+
+  <details class="all">
+    <summary>All 21, and how each one connects</summary>
+    <ul class="list" id="list">
+      <li data-id="claude" data-glyph="spark" data-tint="255, 166, 77" data-kind="pro"><b>Claude Code</b><span>Sessions, permission requests, usage limits and a chat in the island.</span><em>Reads Claude Code on this Mac. Part of Aloft Pro.</em></li>
+      <li data-id="github" data-glyph="pr" data-tint="169, 155, 255" data-kind="link"><b>GitHub</b><span>Pull requests, checks, reviews and workflow runs.</span><em>Your <code>gh</code> sign-in. More than one account works.</em></li>
+      <li data-id="jira" data-glyph="issue" data-tint="111, 177, 255" data-kind="link"><b>Jira</b><span>Your issues: move, comment, start work, filters of your own.</span><em>One click on Atlassian's page, or a token.</em></li>
+      <li data-id="meetings" data-glyph="calendar" data-tint="255, 200, 97" data-kind="link"><b>Meetings</b><span>Google Calendar, the calendars on this Mac (iCloud, Outlook, Exchange) or any calendar link. Join, Accept and Decline, new events.</span><em>Sign in with Google, flip one switch, or paste a link.</em></li>
+      <li data-id="assistant" data-glyph="robot" data-tint="128, 230, 219" data-kind="pro"><b>Assistant</b><span>Brief me, your questions, speaking up on its own, translate and explain.</span><em>Nothing to connect. Part of Aloft Pro.</em></li>
+      <li data-id="today" data-glyph="timer" data-tint="110, 219, 153" data-kind="mac"><b>Today and focus</b><span>Active time, breaks, where the time went, and a focus timer.</span><em>Nothing to connect.</em></li>
+      <li data-id="slack" data-glyph="hash" data-tint="169, 155, 255" data-kind="link"><b>Slack</b><span>Mentions and direct messages beside the notch, and Slack inside the island.</span><em>One switch. Sign in inside the island.</em></li>
+      <li data-id="outlook" data-glyph="mail" data-tint="111, 177, 255" data-kind="link"><b>Outlook</b><span>Unread count, a heads-up for new mail, and your mail inside the island.</span><em>One switch. Sign in inside the island.</em></li>
+      <li data-id="whatsapp" data-glyph="chat" data-tint="110, 219, 153" data-kind="link"><b>WhatsApp</b><span>WhatsApp Web inside the island, and its unread count.</span><em>Link it from your phone.</em></li>
+      <li data-id="discord" data-glyph="bubbles" data-tint="169, 155, 255" data-kind="link"><b>Discord</b><span>Discord inside the island, and its unread count.</span><em>Sign in inside the island.</em></li>
+      <li data-id="notes" data-glyph="note" data-tint="255, 200, 97" data-kind="link"><b>Apple Notes</b><span>Your notes, to read and write.</span><em>One switch. macOS asks once.</em></li>
+      <li data-id="spotify" data-glyph="music" data-tint="110, 219, 153" data-kind="link"><b>Spotify</b><span>The song beside the notch, with play, pause and skip.</span><em>One switch. macOS asks once.</em></li>
+      <li data-id="apps" data-glyph="apps" data-tint="176, 186, 196" data-kind="mac"><b>Any other app</b><span>Its unread count, read from its Dock icon.</span><em>Name it in Settings.</em></li>
+      <li data-id="terminal" data-glyph="terminal" data-tint="176, 186, 196" data-kind="mac"><b>Terminal</b><span>Real terminals inside the island, one hotkey away.</span><em>Nothing to connect.</em></li>
+      <li data-id="projects" data-glyph="folder" data-tint="95, 212, 196" data-kind="mac"><b>Projects</b><span>Recent projects with their branch and uncommitted work.</span><em>Nothing to connect.</em></li>
+      <li data-id="ports" data-glyph="plug" data-tint="176, 186, 196" data-kind="mac"><b>Ports</b><span>What is listening on which port.</span><em>Nothing to connect.</em></li>
+      <li data-id="processes" data-glyph="cpu" data-tint="255, 117, 117" data-kind="mac"><b>Processes</b><span>What your Mac is busy with, and a word when one runs away.</span><em>Nothing to connect.</em></li>
+      <li data-id="shelf" data-glyph="tray" data-tint="194, 245, 240" data-kind="mac" data-on><b>File shelf</b><span>Drop files on the notch to park them, and drag them out anywhere.</span><em>On from the start.</em></li>
+      <li data-id="screenshots" data-glyph="camera" data-tint="111, 177, 255" data-kind="mac" data-on><b>Screenshots</b><span>A screenshot lands in the notch: drag it, copy it, or copy its text.</span><em>On from the start.</em></li>
+      <li data-id="downloads" data-glyph="down" data-tint="95, 212, 196" data-kind="mac" data-on><b>Downloads</b><span>A finished download lands in the notch: open it, drag it, or park it.</span><em>On from the start.</em></li>
+      <li data-id="clipboard" data-glyph="clip" data-tint="255, 200, 97" data-kind="mac" data-on><b>Clipboard history</b><span>The last twenty things you copied, one key away.</span><em>On from the start.</em></li>
+    </ul>
+  </details>
+  <p class="quiet">You sign in to each service yourself, and Aloft talks to it directly from your Mac.</p>
+</section>
+
+<section class="privacy">
+  <h2>What it reads stays on your Mac</h2>
+  <p class="lede">Aloft is an app on your Mac, not a service you send your work to. Only two things pass through Aloft's own service: a question you ask the assistant, and the one-click Jira sign-in. It keeps none of either.</p>
+  <ul class="facts">
+    <li><span class="ico" data-icon="lock"></span><h3>Read on your Mac</h3><p>Or fetched straight from the service you connected, with your own sign-in.</p></li>
+    <li><span class="ico" data-icon="key"></span><h3>Kept in your Keychain</h3><p>Your sign-ins and tokens for GitHub, Jira, Google and the rest.</p></li>
+    <li><span class="ico" data-icon="eyeoff"></span><h3>Nobody is watching</h3><p>No analytics in the app, no tracking, and no cookies on this page.</p></li>
+  </ul>
+  <p class="more"><a href="privacy.html">Read the whole privacy page</a></p>
+</section>
+
+<section id="plans">
+  <h2>The island is free</h2>
+  <div class="plans">
+    <div class="plan">
+      <h3>Aloft</h3>
+      <p class="price">Free</p>
+      <ul>
+        <li><span data-icon="check"></span><span>The island: its readings, the glance, the banners and the pages you switch on</span></li>
+        <li><span data-icon="check"></span><span>Three connections to other services on at once, and swapping is always possible</span></li>
+        <li><span data-icon="check"></span><span>Everything on this Mac, never counted: file shelf, screenshots, downloads, clipboard history, terminal, projects, ports, processes, focus, quick answers</span></li>
+        <li><span data-icon="check"></span><span>Eight themes, and one in your own colour</span></li>
+      </ul>
+    </div>
+    <div class="plan pro">
+      <h3>Aloft Pro</h3>
+      <p class="price">$29 a year <span>or $3.99 a month</span></p>
+      <ul>
+        <li><span data-icon="check"></span><span>The assistant: Brief me, your questions, speaking up on its own</span></li>
+        <li><span data-icon="check"></span><span>Translate and explain, action items, pull requests grouped by topic</span></li>
+        <li><span data-icon="check"></span><span>As many connections as you like</span></li>
+        <li><span data-icon="check"></span><span>Claude Code in the island: sessions, Allow and Deny, limits</span></li>
+      </ul>
+      <p class="note">During the beta, Pro comes by key. Whoever invited you has one for you: paste it in Settings, AI.</p>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="questions">
+  <div class="aside">
+    <h2>Questions</h2>
+    <p>Something else you want to know, or something that went wrong?</p>
+    <a class="soft" href="https://github.com/beqa200/aloft/issues/new" data-tell>Write to us</a>
+  </div>
+  <div class="asks">
+    <details>
+      <summary>Is it free?</summary>
+      <div class="say"><p>The island is free: its readings, the glance, the banners, everything on your Mac, and three connections to other services. Aloft Pro adds the assistant, Claude Code in the island and as many connections as you like, for $29 a year or $3.99 a month. During the beta, Pro comes by key from whoever invited you.</p></div>
+    </details>
+    <details>
+      <summary>Why a line in Terminal, and not a download?</summary>
+      <div class="say"><p>Aloft is in beta and is not yet signed with an Apple Developer ID, and a Mac refuses such an app when a browser downloads it. The line fetches the same app from GitHub, checks that it is whole and that it is Aloft, and puts it in Applications. You can <a href="install.sh">read the script</a> first; it is short.</p></div>
+    </details>
+    <details>
+      <summary>Does it work on a Mac without a notch?</summary>
+      <div class="say"><p>Yes. On a Mac without a notch the island is a small pill in the menu bar. It needs an Apple chip and macOS 13 or later.</p></div>
+    </details>
+    <details>
+      <summary>What does the assistant see?</summary>
+      <div class="say"><p>A summary of your island: sessions, pull requests, issues, meetings, unread counts. Command lines, message contents and note contents are never part of what it is sent, and it runs with no tools, so it changes nothing. Your question passes through Aloft's service to Claude, and the service keeps neither the question nor the answer.</p></div>
+    </details>
+    <details>
+      <summary>Do I need to write code to use it?</summary>
+      <div class="say"><p>No. The welcome asks whether you write code. If you do not, the developer tools are never offered, and the island is about your meetings, your messages and your Mac.</p></div>
+    </details>
+    <details>
+      <summary>What should I expect in the beta?</summary>
+      <div class="say"><p>macOS asks before Aloft may use your calendar, your notes or the text you select, and it asks when you switch that feature on, not before. Signing in with Google works for addresses on the test list and has to be done again after seven days; ask to be added. A banner on the island offers each new version, and after an update macOS may ask for the same permissions once more. That ends with the first full release.</p></div>
+    </details>
+    <details>
+      <summary>How do I remove it?</summary>
+      <div class="say"><p>Quit Aloft and move it from Applications to the Bin. Each connector has a button in Settings, Connectors that removes its sign-in first.</p></div>
+    </details>
+  </div>
+</section>
+
+<section class="last" id="install">
+  <div class="finale">
+    <div class="night" aria-hidden="true"></div>
+    <div class="perch" aria-hidden="true"><span class="eyes"><i></i><i></i></span></div>
+    <h2>Put it in your notch</h2>
+    <div class="getit">
+      <div class="cta">
+        <button type="button" class="go bright copy"><span class="eyes" aria-hidden="true"><i></i><i></i></span><span class="stack"><span class="a">Copy install command</span><span class="b" aria-hidden="true">Copied</span></span></button>
+      </div>
+      <p class="cmdline"><code class="cmd">curl -fsSL https://beqa200.github.io/aloft/install.sh | sh</code></p>
+      <p class="fits" data-rest="Free while Aloft is in beta. For Macs with an Apple chip and macOS 13 or later.">Free while Aloft is in beta. For Macs with an Apple chip and macOS 13 or later.</p>
+    </div>
+  </div>
+
+  <ol class="steps">
+    <li><b>Paste the line into Terminal.</b> It fetches Aloft, puts it in Applications and opens it. It asks for no password and changes nothing but Aloft.</li>
+    <li><b>Look at the top of your screen.</b> The island is there. On a Mac without a notch it is a small pill in the menu bar.</li>
+    <li><b>Answer the welcome.</b> It asks what you use and helps you connect it. It takes about a minute.</li>
+  </ol>
 </section>
 
 </main>
 
-<footer>
-  <p>Something wrong, or something missing? <a href="https://github.com/beqa200/aloft/issues/new">Say so here</a>. It is read.</p>
-  <p>Aloft 1.6, beta. <a href="privacy.html">Privacy</a></p>
+<footer class="foot">
+  <div class="inner">
+    <div class="word">
+      <div class="gaze" data-mood="calm" aria-hidden="true"><span class="eyes"><i></i><i></i></span></div>
+      <h2>Something wrong, or something missing?</h2>
+      <p>Tell the person who makes Aloft. It is read.</p>
+      <a class="go bright" href="https://github.com/beqa200/aloft/issues/new" data-tell>Tell us</a>
+    </div>
+    <nav class="cols" aria-label="The whole site">
+      <div><b>Aloft</b><a href="#features">Features</a><a href="#assistant">Assistant</a><a href="#connectors">Connectors</a><a href="#plans">Pricing</a></div>
+      <div><b>Help</b><a href="#install">Install</a><a href="#questions">Questions</a><a href="privacy.html">Privacy</a></div>
+    </nav>
+  </div>
+  <div class="base">
+    <a class="brand" href="#top"><svg viewBox="0 0 240 240" aria-hidden="true"><path d="M28,196 L120,46 L212,196" fill="none" stroke="currentColor" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/><rect class="eye" x="86" y="145" width="26" height="40" rx="13"/><rect class="eye" x="128" y="145" width="26" height="40" rx="13"/></svg>Aloft</a>
+    <span>Version 1.6, beta</span>
+  </div>
 </footer>
 
-<script>
-(function () {
-  var island = document.getElementById('island');
-  var left = document.getElementById('left');
-  var right = document.getElementById('right');
-  var eyes = document.getElementById('eyes');
-  var reads = document.getElementById('reads');
-  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+<!-- The form is the island itself, come down from the top of the page. What is written in
+     it goes to the maker's inbox by Web3Forms, with the access key in data-key below
+     (release.sh form KEY writes it there). The key is not a secret. -->
+<dialog class="sheet" id="sheet" aria-labelledby="sheetTitle">
+  <form id="tell" data-key="917b5b96-db08-4c6e-a20c-7a141403500e" novalidate>
+    <div class="sheettop"><span class="eyes" aria-hidden="true"><i></i><i></i></span><button type="button" class="shut" id="shut" aria-label="Close"><span data-icon="cross"></span></button></div>
+    <h2 id="sheetTitle">Something wrong, or something missing?</h2>
+    <p class="goes" id="goes"></p>
+    <div class="kinds" role="radiogroup" aria-label="What it is about">
+      <label><input type="radio" name="kind" value="Something is wrong" checked><span>Something is wrong</span></label>
+      <label><input type="radio" name="kind" value="Something is missing"><span>Something is missing</span></label>
+      <label><input type="radio" name="kind" value="An idea"><span>An idea</span></label>
+    </div>
+    <label class="hide" for="tellText">What happened, or what you would like</label>
+    <textarea id="tellText" name="message" rows="5" placeholder="What happened, or what would you like?"></textarea>
+    <label class="hide" for="tellMail">Your email, if you want an answer</label>
+    <input id="tellMail" name="email" type="email" placeholder="Your email, if you want an answer" autocomplete="email">
+    <input type="checkbox" name="botcheck" class="hide" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="sheetfoot"><p class="status" id="tellStatus" role="status"></p><button type="submit" class="btn fore" id="tellSend">Send</button></div>
+  </form>
+</dialog>
 
-  function icon(inner, filled) {
-    var paint = filled ? 'fill="currentColor"' : 'fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"';
-    return '<svg viewBox="0 0 12 12" ' + paint + '>' + inner + '</svg>';
-  }
-  var clock = icon('<circle cx="6" cy="6" r="4.6"/><path d="M6 3.5V6l1.7 1.1"/>');
-  var rings = icon('<circle cx="6" cy="6" r="4.8" opacity=".3"/><path d="M6 1.2a4.8 4.8 0 0 1 4.2 7.1"/><circle cx="6" cy="6" r="2.3" opacity=".3"/><path d="M6 3.7a2.3 2.3 0 0 1 0 4.6"/>');
-  var hand = icon('<rect x="2.1" y="3" width="1.6" height="5" rx=".8"/><rect x="4.2" y="1.2" width="1.6" height="6" rx=".8"/><rect x="6.3" y="1.6" width="1.6" height="6" rx=".8"/><rect x="8.4" y="3.2" width="1.6" height="5" rx=".8"/><rect x="2.1" y="5.6" width="7.9" height="5.2" rx="2.4"/>', true);
-  var dots = icon('<circle cx="2" cy="6" r="1.15"/><circle cx="6" cy="6" r="1.15"/><circle cx="10" cy="6" r="1.15"/>', true);
-  var cross = icon('<path d="M3 3l6 6M9 3l-6 6"/>');
-
-  function reading(kind, glyph, words) {
-    return '<span class="reading ' + kind + '">' + glyph + words + '</span>';
-  }
-
-  // What the island looks like at four moments of a working day.
-  var scenes = [
-    { mood: 'calm', left: '',
-      right: reading('', clock, 'Standup 12m'),
-      says: 'Nothing needs you. Standup is in 12 minutes.' },
-    { mood: 'working', left: '',
-      right: reading('', dots, 'aloft <span class="quiet">3m</span>') + reading('', rings, '41%'),
-      says: 'Claude has been working in aloft for three minutes.' },
-    { mood: 'alert', left: '',
-      right: reading('needs', hand, 'aloft') + reading('', rings, '44%'),
-      says: 'Claude is waiting for your answer in aloft.' },
-    { mood: 'calm', left: reading('trouble', cross, '2 api'),
-      right: reading('', clock, 'Standup now'),
-      says: 'Two checks are failing in api. Standup has started.' }
-  ];
-
-  function fit() {
-    // Both sides are as wide as the wider one, so the notch stays in the middle.
-    left.style.width = right.style.width = 'auto';
-    var wide = Math.max(left.scrollWidth, right.scrollWidth);
-    left.style.width = right.style.width = '';
-    island.style.setProperty('--side', Math.ceil(wide) + 'px');
-  }
-
-  function show(scene) {
-    left.innerHTML = scene.left;
-    left.appendChild(eyes);
-    right.innerHTML = scene.right;
-    reads.textContent = scene.says;
-    island.setAttribute('data-mood', scene.mood);
-    fit();
-  }
-
-  var at = 0, over = false;
-  function next() {
-    if (over || document.hidden) return;
-    at = (at + 1) % scenes.length;
-    left.classList.add('out'); right.classList.add('out'); reads.classList.add('out');
-    setTimeout(function () {
-      show(scenes[at]);
-      left.classList.remove('out'); right.classList.remove('out'); reads.classList.remove('out');
-    }, 190);
-  }
-
-  show(scenes[0]);
-  if (!still) {
-    setInterval(next, 4600);
-    island.addEventListener('mouseenter', function () { over = true; });
-    island.addEventListener('mouseleave', function () { over = false; });
-
-    // The eyes look toward the pointer, a little.
-    var due = false;
-    window.addEventListener('pointermove', function (event) {
-      if (due) return;
-      due = true;
-      requestAnimationFrame(function () {
-        due = false;
-        var box = eyes.getBoundingClientRect();
-        var dx = event.clientX - (box.left + box.width / 2);
-        var dy = event.clientY - (box.top + box.height / 2);
-        var far = Math.max(1, Math.sqrt(dx * dx + dy * dy));
-        var reach = Math.min(1, far / 260);
-        eyes.style.setProperty('--lx', (dx / far * 2.6 * reach).toFixed(2) + 'px');
-        if (island.getAttribute('data-mood') !== 'working') {
-          eyes.style.setProperty('--ly', (dy / far * 2 * reach).toFixed(2) + 'px');
-        } else {
-          eyes.style.removeProperty('--ly');
-        }
-      });
-    });
-  }
-  window.addEventListener('resize', fit);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
-
-  // Copying the install line.
-  var copy = document.getElementById('copy');
-  var line = document.getElementById('line');
-  copy.addEventListener('click', function () {
-    var text = line.textContent;
-    function done() {
-      copy.textContent = 'Copied';
-      copy.classList.add('done');
-      var mood = island.getAttribute('data-mood');
-      island.setAttribute('data-mood', 'happy');
-      setTimeout(function () {
-        copy.textContent = 'Copy';
-        copy.classList.remove('done');
-        if (island.getAttribute('data-mood') === 'happy') island.setAttribute('data-mood', mood);
-      }, 1800);
-    }
-    function byHand() {
-      var range = document.createRange();
-      range.selectNodeContents(line);
-      var chosen = window.getSelection();
-      chosen.removeAllRanges();
-      chosen.addRange(range);
-      try { if (document.execCommand('copy')) done(); } catch (error) {}
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(done, byHand);
-    } else {
-      byHand();
-    }
-  });
-})();
-</script>
+<script src="site.js"></script>
 </body>
 </html>
