@@ -995,18 +995,37 @@
   window.addEventListener('resize', pass);
   pass();
 
-  // What it watches draws itself, once, when it comes into view.
+  // What it watches draws itself, once, when it comes into view. Each stroke is measured
+  // here; a browser that cannot measure one simply shows it, and once drawn nothing is
+  // left on a stroke of how it arrived.
   var feats = doc.querySelector('.feats');
   if (feats && !still && 'IntersectionObserver' in window) {
+    var strokes = [];
     Array.prototype.forEach.call(feats.children, function (item, at) {
-      item.style.setProperty('--i', at);
-      Array.prototype.forEach.call(item.querySelectorAll('.ico svg > *'), function (stroke) { stroke.setAttribute('pathLength', '1'); });
+      Array.prototype.forEach.call(item.querySelectorAll('.ico svg[fill="none"] > *'), function (stroke) {
+        var span = 0;
+        try { span = stroke.getTotalLength(); } catch (error) { span = 0; }
+        if (!(span > 0)) return;
+        stroke.style.strokeDasharray = (span + 1) + ' ' + (span + 1);
+        stroke.style.strokeDashoffset = span + 1;
+        strokes.push({ stroke: stroke, at: at });
+      });
     });
-    feats.classList.add('draw');
+    var whole = function () {
+      strokes.forEach(function (one) {
+        one.stroke.style.transition = '';
+        one.stroke.style.strokeDasharray = '';
+        one.stroke.style.strokeDashoffset = '';
+      });
+    };
     var drawing = new IntersectionObserver(function (entries) {
       if (!entries[0].isIntersecting) return;
       drawing.disconnect();
-      feats.classList.add('drawn');
+      strokes.forEach(function (one) {
+        one.stroke.style.transition = 'stroke-dashoffset 1s cubic-bezier(0.2, 0.9, 0.25, 1) ' + (one.at * 70) + 'ms';
+        one.stroke.style.strokeDashoffset = '0';
+      });
+      setTimeout(whole, 1500 + feats.children.length * 70);
     }, { threshold: 0.18 });
     drawing.observe(feats);
   }

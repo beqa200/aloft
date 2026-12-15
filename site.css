@@ -883,9 +883,6 @@ html[data-theme="dark"] .night { opacity: 1; }
 .news .reply b { display: inline; font: inherit; font-weight: 600; color: var(--on-first); }
 .dock .app .eyes { --ew: 7px; --eh: 14px; padding: 0; }
 
-/* What it watches draws itself when it comes into view. */
-.feats.draw .ico svg > * { stroke-dasharray: 1; stroke-dashoffset: 1; }
-.feats.draw.drawn .ico svg > * { stroke-dashoffset: 0; transition: stroke-dashoffset 1s var(--settle) calc(var(--i, 0) * 70ms); }
 
 /* Questions: a list that opens one answer at a time. */
 main > section.faq { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.5fr); gap: clamp(32px, 6vw, 88px); align-items: start; }
