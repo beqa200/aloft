@@ -5,11 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aloft and your privacy</title>
 <meta name="description" content="What Aloft keeps on your Mac, what leaves it, and what nobody collects.">
+<meta name="aloft-service" content="https://aloft-ai-ce2482.fly.dev">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#eef1f4" id="tint">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <script>try{if(localStorage.getItem("aloft-theme")==="night")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
-<link rel="stylesheet" href="site.css?v=1797413832">
+<link rel="stylesheet" href="site.css?v=1797418431">
 </head>
 <body>
 
@@ -39,11 +40,11 @@
 
 <h2>What stays on your Mac</h2>
 <p>Aloft is an app on your Mac, not a service you send your work to. What it shows you (Claude Code sessions, pull requests, issues, meetings, notes, what is running) it reads on your Mac, or fetches straight from the service you connected, with your own sign-in. None of it passes through the maker of Aloft or anyone else, with the two exceptions listed below.</p>
-<p>Your sign-ins and tokens for GitHub, Jira, Google and the rest are kept in your Mac's Keychain. Your settings are kept on your Mac.</p>
+<p>Your sign-ins and tokens for GitHub, Jira, Google, Microsoft and the rest are kept in your Mac's Keychain. Your settings are kept on your Mac.</p>
 
 <h2>What leaves your Mac</h2>
 <ul>
-  <li><b>What you connect.</b> When you switch a connector on, Aloft talks to that service directly (GitHub, Atlassian, Google and so on) to fetch what is yours there. Each of them has its own privacy policy.</li>
+  <li><b>What you connect.</b> When you switch a connector on, Aloft talks to that service directly (GitHub, Atlassian, Google, Microsoft and so on) to fetch what is yours there. Each of them has its own privacy policy.</li>
   <li><b>Questions to the assistant.</b> When you ask the assistant something, your question goes to Aloft's AI service together with what it needs for the answer: the text you selected, or the parts of your day you asked about, such as the names of your meetings or issues. The service passes it to Claude, made by Anthropic, which writes the answer. Anthropic's own privacy policy covers what it receives.</li>
   <li><b>The hourly check-in, if you switch it on.</b> The assistant then looks at your day once an hour and tells you when something is worth mentioning. That is asked in the same way as your own questions. It is off until you switch it on.</li>
   <li><b>Signing in to Jira with one click.</b> When you approve Aloft on Atlassian's page, the one-time code Atlassian gives the app passes through Aloft's service on its way to becoming your sign-in, and so does the sign-in each time it is renewed. Atlassian requires that step to be made by a server. The service passes it on and keeps none of it. If you connect Jira with a token instead, nothing passes through the service.</li>
@@ -60,6 +61,7 @@
 
 <h2>This website</h2>
 <p>It sets no cookies and loads nothing from anywhere else; its typeface travels with it. It keeps one thing in your browser: whether you asked for the page by day or by night. It is hosted by GitHub, which, like any host, sees the address a visit comes from.</p>
+<p>It counts its visits. When a page opens, the page tells Aloft's own service which page it was and the name of the site that linked to it, and the same when the install line is copied. That is how its maker knows how many people come. Your address is used for a moment, to count you once a day, and is never written down; nothing is kept that could tell you from anyone else. A browser that asks not to be tracked is not counted at all.</p>
 <p>The form on the first page sends what you write to the person who makes Aloft, by email, and your address goes with it only if you give it. It travels through Web3Forms, a service that turns a form into an email.</p>
 
 <h2>What macOS asks you</h2>
@@ -79,6 +81,6 @@
   </div>
 </footer>
 
-<script src="site.js?v=1797413832"></script>
+<script src="site.js?v=1797418431"></script>
 </body>
 </html>

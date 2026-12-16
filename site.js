@@ -1,6 +1,8 @@
 // Aloft's website: the island at the top of the page, which works, and the few other
 // things on the page that answer a press. No library, and nothing fetched. One
 // thing is kept in the browser: whether the page was asked for by day or by night.
+// One thing is sent: a note to Aloft's own service that a page was opened (see "Counting
+// visits" below), with no cookie and nothing that could name whoever opened it.
 //
 // The island here is a small model of the real one. It has the same three states (closed,
 // the glance, open), the same news, and one made-up working day behind it, so that what
@@ -123,6 +125,30 @@
       setTimeout(function () { doc.documentElement.classList.remove('wink'); }, 150);
     }, { passive: true });
   }
+
+  // ------------------------------------------------------------------ Counting visits
+
+  // One short note to Aloft's own service when a page opens: which page, and the name of
+  // the site that linked here. No cookie, nothing kept in the browser, and nothing sent
+  // at all when the browser asks not to be tracked. The service's address is written into
+  // the page when it is published; a copy opened from a folder has none and stays silent.
+  var service = (doc.querySelector('meta[name="aloft-service"]') || {}).content || '';
+  function tally(what) {
+    if (service.indexOf('https://') !== 0) return;
+    if (navigator.doNotTrack === '1' || window.doNotTrack === '1' || navigator.globalPrivacyControl) return;
+    var from = '';
+    try { if (doc.referrer) from = new URL(doc.referrer).hostname; } catch (error) { from = ''; }
+    if (from === location.hostname) from = '';
+    var note = JSON.stringify({ what: what, page: $('island') ? 'home' : 'privacy', from: from });
+    try {
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon(service + '/v1/visit', note);
+      } else {
+        fetch(service + '/v1/visit', { method: 'POST', body: note, mode: 'no-cors', keepalive: true });
+      }
+    } catch (error) { /* counting is never worth an error on the page */ }
+  }
+  tally('view');
 
   // The privacy page has the menu bar and the eyes, and nothing else of this.
   if (!$('island')) return;
@@ -785,6 +811,7 @@
       var text = line.textContent;
       function done() {
         used();
+        tally('copy');
         button.classList.add('done');
         note.textContent = 'Copied. Open Terminal, paste it, and press Return.';
         note.classList.add('told');
