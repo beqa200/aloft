@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#eef1f4" id="tint">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <script>try{if(localStorage.getItem("aloft-theme")==="night")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
-<link rel="stylesheet" href="site.css?v=1797449674">
+<link rel="stylesheet" href="site.css?v=1797451589">
 </head>
 <body>
 
@@ -38,7 +38,7 @@
 <main class="page">
 
 <h1>Privacy</h1>
-<p class="first">Aloft is in beta, and this page will change as the app does. It was last changed on 16 December 2026, when buying Aloft Pro was added to it.</p>
+<p class="first">Aloft is in beta, and this page will change as the app does. It was last changed on 17 December 2026, when the part about Google Calendar was added.</p>
 
 <h2>Who is responsible</h2>
 <p>Aloft is made by Beka Maisuradze, an individual entrepreneur registered in Georgia. For everything this page describes, Beka Maisuradze is the one who answers for your personal data: the &ldquo;controller&rdquo;, in the law's word. For anything about privacy, write to <!--email_off--><a href="mailto:support@helloaloft.com">support@helloaloft.com</a><!--/email_off-->.</p>
@@ -60,6 +60,17 @@
 
 <h2>What the AI service keeps</h2>
 <p>It keeps no questions and no answers, and nothing of a Jira sign-in. For each question it notes the time, the last four characters of the licence key, which model answered, and how long the question and the answer were, and it keeps a count for each licence, day by day. That is how it counts your daily allowance and what the answers cost.</p>
+
+<h2>Your Google Calendar</h2>
+<p>When you sign in with Google under Meetings, Aloft asks Google for two permissions: to see your calendars and their events, and to change events. This is everything Aloft does with them.</p>
+<ul>
+  <li><b>What Aloft reads.</b> The names of your calendars and, for each event, its title, time and place, its video link, who organises it, who is invited, and your own answer to the invitation. It reads an event's description only to find a video link in it.</li>
+  <li><b>What it is used for.</b> To show your meetings on the island and tell you when one is about to start, to open the video link when you press Join, to send your answer when you press Accept or Decline, and to add an event when you create one in Aloft. Nothing else.</li>
+  <li><b>Where it is kept.</b> On your Mac and nowhere else. The sign-in is in your Mac's Keychain. Events are held in memory while Aloft runs and are fetched again from Google when needed. If you write a note for a meeting, the note is saved on your Mac in a file named after that meeting. None of it is sent to, or stored on, a server of ours.</li>
+  <li><b>Who it is shared with.</b> Nobody, with one exception that you start yourself. When you ask the assistant a question, or switch on its hourly check-in, the titles and times of your next meetings, eight at most, go with the question through Aloft's AI service to Claude, made by Anthropic, so that the answer can take your day into account. The service passes them on and keeps none of them, and Anthropic's terms do not allow it to train its models on them.</li>
+</ul>
+<p>Your Google data is never sold, never used for advertising and never used to train an AI model, and no person reads it. Aloft's use of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+<p>To take the permission back, open Meetings, then Calendars, and sign out of the account: Aloft removes the sign-in from your Mac and asks Google to cancel it. You can also remove Aloft in <a href="https://myaccount.google.com/permissions" rel="noopener">your Google Account</a>.</p>
 
 <h2>Buying Aloft Pro</h2>
 <p>Aloft Pro is sold by Paddle.com, our reseller and the Merchant of Record for every order. Paddle takes the payment and keeps the payment details, and your card number never reaches us. Paddle tells us what we need to give you your licence and to help you: your email address, your country, what you bought and when it renews. Paddle's own privacy notice covers what Paddle does with the rest.</p>
@@ -126,6 +137,6 @@
   </div>
 </footer>
 
-<script src="site.js?v=1797449674"></script>
+<script src="site.js?v=1797451589"></script>
 </body>
 </html>
