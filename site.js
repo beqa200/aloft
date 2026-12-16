@@ -128,18 +128,31 @@
 
   // ------------------------------------------------------------------ Counting visits
 
-  // One short note to Aloft's own service when a page opens: which page, and the name of
-  // the site that linked here. No cookie, nothing kept in the browser, and nothing sent
-  // at all when the browser asks not to be tracked. The service's address is written into
-  // the page when it is published; a copy opened from a folder has none and stays silent.
+  // One short note to Aloft's own service when a page opens: which page, the name of the
+  // site that linked here, the browser's language and time zone, and a campaign word if the
+  // link carried one (?ref=...). The service adds the kind of device and browser from what
+  // every request says anyway, and keeps all of it as daily totals only. No cookie, nothing
+  // kept in the browser, and nothing sent at all when the browser asks not to be tracked.
+  // The service's address is written into the page when it is published; a copy opened
+  // from a folder has none and stays silent.
   var service = (doc.querySelector('meta[name="aloft-service"]') || {}).content || '';
   function tally(what) {
     if (service.indexOf('https://') !== 0) return;
     if (navigator.doNotTrack === '1' || window.doNotTrack === '1' || navigator.globalPrivacyControl) return;
-    var from = '';
-    try { if (doc.referrer) from = new URL(doc.referrer).hostname; } catch (error) { from = ''; }
-    if (from === location.hostname) from = '';
-    var note = JSON.stringify({ what: what, page: $('island') ? 'home' : 'privacy', from: from });
+    var said = { what: what, page: $('island') ? 'home' : 'privacy' };
+    if (what === 'view') {
+      try { if (doc.referrer) said.from = new URL(doc.referrer).hostname; } catch (error) { said.from = ''; }
+      if (said.from === location.hostname) said.from = '';
+      said.lang = String(navigator.language || '').slice(0, 2).toLowerCase();
+      try { said.zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (error) { said.zone = ''; }
+      try {
+        var asked = new URLSearchParams(location.search);
+        said.tag = String(asked.get('ref') || asked.get('utm_source') || '').toLowerCase().slice(0, 40);
+      } catch (error) { said.tag = ''; }
+      // An iPad says it is a Mac. A Mac with a touch screen is an iPad.
+      said.pad = /Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1;
+    }
+    var note = JSON.stringify(said);
     try {
       if (navigator.sendBeacon) {
         navigator.sendBeacon(service + '/v1/visit', note);
@@ -215,7 +228,14 @@
   }
 
   // The first thing the visitor does with the island ends what it was doing by itself.
-  function used() {
+  // It is also counted, once: someone tried the island. Copying the install line ends
+  // the tour too, but is not trying the island, so it says so.
+  var tried = false;
+  function used(quietly) {
+    if (!tried && !quietly) {
+      tried = true;
+      tally('demo');
+    }
     touched = true;
     screen.classList.add('used');
     rest();
@@ -810,7 +830,7 @@
     button.addEventListener('click', function () {
       var text = line.textContent;
       function done() {
-        used();
+        used(true);
         tally('copy');
         button.classList.add('done');
         note.textContent = 'Copied. Open Terminal, paste it, and press Return.';
@@ -1142,6 +1162,7 @@
         .then(function (went) {
           if (!went) { failed(); return; }
           sheet.setAttribute('data-mood', 'happy');
+          tally('form');
           note('Sent. Thank you. It is read.', 'good');
           form.reset();
           closing = setTimeout(function () { sheet.setAttribute('data-mood', 'calm'); sheet.close(); }, 2600);
