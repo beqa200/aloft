@@ -147,7 +147,7 @@
       var canon = doc.querySelector('link[rel="canonical"]');
       if (canon && /github\.io$/.test(location.hostname) && new URL(canon.href).hostname !== location.hostname) return;
     } catch (error) { /* an address that can't be read changes nothing */ }
-    var said = { what: what, page: $('island') ? 'home' : 'privacy' };
+    var said = { what: what, page: $('island') ? 'home' : (doc.documentElement.getAttribute('data-page') || 'privacy') };
     if (what === 'view') {
       try { if (doc.referrer) said.from = new URL(doc.referrer).hostname; } catch (error) { said.from = ''; }
       if (said.from === location.hostname) said.from = '';

@@ -826,10 +826,19 @@ html[data-theme="dark"] .foot { box-shadow: inset 0 0 0 1px rgba(var(--foam-rgb)
 .base .brand .eye { fill: var(--glow); }
 .foot.small { padding-top: 26px; }
 .foot.small .base { margin-top: 0; padding-top: 0; border: 0; }
-.foot.small .base a:not(.brand) { color: var(--on-first); }
+.foot.small .base span a { color: var(--on-first); }
+/* Terms, refunds and privacy, in the last line of every page. */
+.print { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 14.5px; font-weight: 500; }
+.print a { color: var(--on-second); text-decoration: none; }
+.print a:hover, .print a[aria-current] { color: var(--on-first); }
+.print a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
-/* The privacy page: the same page, and words. */
+/* Privacy, terms and refunds: the same page, and words. */
 .page { max-width: 44rem; margin: 0 auto; padding: calc(var(--bar) + 72px) 28px 40px; }
+.page p.first { margin-top: 18px; }
+/* An address that leads nowhere. */
+.page.lost { min-height: 62vh; }
+.page.lost .soft { margin-top: 30px; }
 .perch.top { position: fixed; z-index: 55; }
 .home { display: inline-flex; align-items: center; gap: 9px; margin-bottom: 48px; font: 700 1.14rem/1 var(--plain); letter-spacing: -0.025em; text-decoration: none; }
 .home svg { width: 22px; height: 22px; }
