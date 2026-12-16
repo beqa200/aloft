@@ -1,7 +1,7 @@
 #!/bin/sh
 # Installs Aloft: fetches the newest version, puts it in Applications and opens it.
 #
-#   curl -fsSL https://beqa200.github.io/aloft/install.sh | sh
+#   curl -fsSL https://helloaloft.com/install.sh | sh
 #
 # Running it again brings Aloft up to date. It asks for no password and changes nothing
 # but Aloft.app. To remove Aloft: quit it, then move it from Applications to the Bin.

@@ -139,6 +139,12 @@
   function tally(what) {
     if (service.indexOf('https://') !== 0) return;
     if (navigator.doNotTrack === '1' || window.doNotTrack === '1' || navigator.globalPrivacyControl) return;
+    // A page opened at GitHub's old address is on its way to the site's own domain, and
+    // is counted there, not twice.
+    try {
+      var canon = doc.querySelector('link[rel="canonical"]');
+      if (canon && /github\.io$/.test(location.hostname) && new URL(canon.href).hostname !== location.hostname) return;
+    } catch (error) { /* an address that can't be read changes nothing */ }
     var said = { what: what, page: $('island') ? 'home' : 'privacy' };
     if (what === 'view') {
       try { if (doc.referrer) said.from = new URL(doc.referrer).hostname; } catch (error) { said.from = ''; }
