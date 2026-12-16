@@ -139,6 +139,8 @@
   function tally(what) {
     if (service.indexOf('https://') !== 0) return;
     if (navigator.doNotTrack === '1' || window.doNotTrack === '1' || navigator.globalPrivacyControl) return;
+    // A browser driven by a program says so. That is a scanner or a test, not a visitor.
+    if (navigator.webdriver) return;
     // A page opened at GitHub's old address is on its way to the site's own domain, and
     // is counted there, not twice.
     try {
@@ -167,7 +169,19 @@
       }
     } catch (error) { /* counting is never worth an error on the page */ }
   }
-  tally('view');
+  // A scanner opens a page and is gone; a person moves the pointer, scrolls, taps, or
+  // stays. The visit is told at the first of those, or after ten seconds with the page
+  // in view, so that the count is of people.
+  var arrived = false;
+  function arrive() {
+    if (arrived) return;
+    arrived = true;
+    tally('view');
+  }
+  ['pointermove', 'pointerdown', 'wheel', 'scroll', 'keydown', 'touchstart'].forEach(function (kind) {
+    window.addEventListener(kind, arrive, { once: true, passive: true });
+  });
+  setTimeout(function () { if (doc.visibilityState === 'visible') arrive(); }, 10000);
 
   // The privacy page has the menu bar and the eyes, and nothing else of this.
   if (!$('island')) return;
