@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#eef1f4" id="tint">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <script>try{if(localStorage.getItem("aloft-theme")==="night")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
-<link rel="stylesheet" href="site.css?v=1797500479">
+<link rel="stylesheet" href="site.css?v=1797509622">
 </head>
 <body>
 
@@ -38,7 +38,7 @@
 <main class="page">
 
 <h1>Privacy</h1>
-<p class="first">Aloft is in beta, and this page will change as the app does. It was last changed on 17 December 2026, when the part about Google Calendar was added.</p>
+<p class="first">Aloft is in beta, and this page will change as the app does. It was last changed on 17 December 2026, when the part about signing in to GitHub was added.</p>
 
 <h2>Who is responsible</h2>
 <p>Aloft is made by Beka Maisuradze, an individual entrepreneur registered in Georgia. For everything this page describes, Beka Maisuradze is the one who answers for your personal data: the &ldquo;controller&rdquo;, in the law's word. For anything about privacy, write to <!--email_off--><a href="mailto:support@helloaloft.com">support@helloaloft.com</a><!--/email_off-->.</p>
@@ -53,13 +53,14 @@
   <li><b>Questions to the assistant.</b> When you ask the assistant something, your question goes to Aloft's AI service together with what it needs for the answer: the text you selected, or the parts of your day you asked about, such as the names of your meetings or issues. The service passes it to Claude, made by Anthropic, which writes the answer. Anthropic's own privacy policy covers what it receives.</li>
   <li><b>The hourly check-in, if you switch it on.</b> The assistant then looks at your day once an hour and tells you when something is worth mentioning. That is asked in the same way as your own questions. It is off until you switch it on.</li>
   <li><b>Signing in to Jira with one click.</b> When you approve Aloft on Atlassian's page, the one-time code Atlassian gives the app passes through Aloft's service on its way to becoming your sign-in, and so does the sign-in each time it is renewed. Atlassian requires that step to be made by a server. The service passes it on and keeps none of it. If you connect Jira with a token instead, nothing passes through the service.</li>
+  <li><b>Signing in to GitHub.</b> When you approve Aloft on GitHub's page, the one-time code GitHub gives the app passes through Aloft's service on its way to becoming your sign-in. GitHub requires that step to be made by a server. The service passes it on and keeps none of it. After that, Aloft talks to GitHub straight from your Mac. Aloft asks GitHub for access to your repositories, private ones too, because GitHub offers nothing narrower for reading your pull requests there, approving and merging them and re-running their checks, which is all it does with it. If you use the GitHub command line tool instead, nothing passes through the service.</li>
   <li><b>Your licence key.</b> It goes with each question, so the service knows the question is allowed.</li>
   <li><b>Exchange rates.</b> To convert currencies, Aloft fetches the day's rates from open.er-api.com. Nothing about you goes with that request.</li>
   <li><b>The check for updates.</b> Once a day Aloft asks GitHub whether there is a newer version. You can switch that off in Settings, General.</li>
 </ul>
 
 <h2>What the AI service keeps</h2>
-<p>It keeps no questions and no answers, and nothing of a Jira sign-in. For each question it notes the time, the last four characters of the licence key, which model answered, and how long the question and the answer were, and it keeps a count for each licence, day by day. That is how it counts your daily allowance and what the answers cost.</p>
+<p>It keeps no questions and no answers, and nothing of a Jira or GitHub sign-in. For each question it notes the time, the last four characters of the licence key, which model answered, and how long the question and the answer were, and it keeps a count for each licence, day by day. That is how it counts your daily allowance and what the answers cost.</p>
 
 <h2>Your Google Calendar</h2>
 <p>When you sign in with Google under Meetings, Aloft asks Google for two permissions: to see your calendars and their events, and to change events. This is everything Aloft does with them.</p>
@@ -100,7 +101,7 @@
   <li><b>Paddle</b> sells Aloft Pro, as Merchant of Record.</li>
   <li><b>Cloudflare</b> hosts this website and carries our email.</li>
   <li><b>Google</b> keeps the inbox that email arrives in.</li>
-  <li><b>GitHub</b> holds the app for download and for updates.</li>
+  <li><b>GitHub</b> holds the app for download and for updates, and is where you sign in when you connect GitHub.</li>
   <li><b>Web3Forms</b> carries the form.</li>
 </ul>
 <p>Some of them work in the United States and other countries outside Georgia and the European Union. Beyond them, an accountant or a lawyer sees what their work needs, and an authority gets what the law obliges us to give. Nothing is sold to anyone, and nothing is shared for advertising.</p>
@@ -137,6 +138,6 @@
   </div>
 </footer>
 
-<script src="site.js?v=1797500479"></script>
+<script src="site.js?v=1797509622"></script>
 </body>
 </html>
