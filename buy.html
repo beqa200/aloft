@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en" data-past data-page="buy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get Aloft Pro</title>
+<meta name="description" content="Aloft is free. Aloft Pro adds the assistant in your Mac's notch, as many connections as you like, and Claude Code in the island, paid by the year or by the month.">
+<meta name="aloft-service" content="https://api.helloaloft.com">
+<meta name="aloft-paddle" content="test_04d664dcfc29df8eba40df4015f" data-env="sandbox">
+<link rel="canonical" href="https://helloaloft.com/buy.html">
+<script>(function(){var home="https://helloaloft.com/";try{if(/github\.io$/.test(location.hostname)&&new URL(home).hostname!==location.hostname){var m=document.createElement("meta");m.name="referrer";m.content="no-referrer";document.head.appendChild(m);location.replace(home+"buy.html"+location.search+location.hash)}}catch(e){}})()</script>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#eef1f4" id="tint">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<script>try{if(localStorage.getItem("aloft-theme")==="night")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
+<link rel="stylesheet" href="site.css?v=1797607225">
+</head>
+<body>
+
+<header class="bar" id="bar">
+  <div class="group">
+    <a class="brand" href="index.html"><svg viewBox="0 0 240 240" aria-hidden="true"><path d="M28,196 L120,46 L212,196" fill="none" stroke="currentColor" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/><rect class="eye" x="86" y="145" width="26" height="40" rx="13"/><rect class="eye" x="128" y="145" width="26" height="40" rx="13"/></svg>Aloft</a>
+    <nav class="menus" aria-label="Sections">
+      <a href="index.html#features">Features</a>
+      <a href="index.html#assistant">Assistant</a>
+    </nav>
+  </div>
+  <div class="group">
+    <nav class="menus" aria-label="More sections">
+      <a href="index.html#connectors">Connectors</a>
+      <a href="index.html#plans">Pricing</a>
+    </nav>
+    <button type="button" class="mode" id="mode" aria-label="Show the page by night"><span data-icon="moon"></span></button>
+    <a class="get" href="index.html#install"><span class="eyes" aria-hidden="true"><i></i><i></i></span>Install</a>
+  </div>
+</header>
+<div class="perch top" aria-hidden="true"><span class="eyes"><i></i><i></i></span></div>
+
+<main class="page shop wide">
+
+<!-- The shop. It is the one page of this site that loads something from elsewhere:
+     Paddle's checkout, and only when Aloft Pro is on sale. Three faces, one shown:
+     not on sale yet, set up wrongly, and the plans. After paying, the buyer is sent to
+     welcome.html, which shows the key. -->
+
+<section id="closed" hidden>
+  <h1>Aloft Pro is not on sale yet</h1>
+  <p class="first">During the beta, Pro comes by key. Whoever invited you has one for you: paste it in Aloft's Settings, under AI.</p>
+  <p>Want to know when it opens? Write to <!--email_off--><a href="mailto:support@helloaloft.com">support@helloaloft.com</a><!--/email_off-->.</p>
+</section>
+
+<section id="wrong" hidden>
+  <h1>The shop is set up wrongly</h1>
+  <p class="first" id="wrongSays">This page was published without knowing which Paddle account it sells through.</p>
+  <p>Nothing can be bought here until that is put right, so nothing is charged to the wrong account. If you came to buy Aloft Pro, write to <!--email_off--><a href="mailto:support@helloaloft.com">support@helloaloft.com</a><!--/email_off-->.</p>
+</section>
+
+<section id="choosing">
+  <h1>Get Aloft Pro</h1>
+  <p class="first">Aloft is free and stays free. Pro adds the assistant. Stop whenever you like, and for 14 days you can have your money back.</p>
+  <p class="testing" id="testing" hidden>Test mode: no real money is taken. Pay with the card 4242 4242 4242 4242, any later date, and 100 as the code.</p>
+
+  <div class="pick" id="cycle" role="group" aria-label="Pay by the year or by the month">
+    <button type="button" data-cycle="year" aria-pressed="true">Yearly</button>
+    <button type="button" data-cycle="month" aria-pressed="false">Monthly</button>
+  </div>
+
+  <!-- The plans. Each <article class="plan"> is one plan: its name, its price, a line
+       about it, what it holds, and its button. To change a plan, change its words here.
+
+       A plan that is paid for carries Paddle's names for its two prices, data-month and
+       data-year. The page asks Paddle what those cost where the visitor is and writes
+       the answer into the plan's .cost and .other; nothing about a price is written or
+       worked out here. Its button is <button class="go bright subscribe">, which opens
+       Paddle's checkout for the price that is showing.
+
+       To add a plan: copy an article, give it a data-tier name of its own, and put its
+       two price names (pri_...) from Paddle in data-month and data-year. -->
+  <div class="plans" id="plans">
+    <article class="plan pro" data-tier="Aloft Pro" data-month="pri_01ma4t69hvk2nd03aeccyp62k0" data-year="pri_01ma4t69b7vknz4ta36t6xdjwd">
+      <h3>Aloft Pro</h3>
+      <p class="price" aria-live="polite"><b class="cost waiting"></b> <i class="per">a year</i> <span class="other"></span></p>
+      <p class="gist">Everything in Aloft, and an assistant that knows your day.</p>
+      <button type="button" class="go bright subscribe" disabled><span class="eyes" aria-hidden="true"><i></i><i></i></span><span class="says">Opening the shop</span></button>
+      <ul>
+        <li><span data-icon="check"></span><span>The assistant: Brief me, your questions, speaking up on its own</span></li>
+        <li><span data-icon="check"></span><span>Translate and explain, action items, pull requests grouped by topic</span></li>
+        <li><span data-icon="check"></span><span>As many connections as you like</span></li>
+        <li><span data-icon="check"></span><span>Claude Code in the island: sessions, Allow and Deny, limits</span></li>
+      </ul>
+    </article>
+    <article class="plan" data-tier="Aloft">
+      <h3>Aloft</h3>
+      <p class="price">Free</p>
+      <p class="gist">The island itself, for as long as you like.</p>
+      <a class="soft" href="index.html#install">Install Aloft</a>
+      <ul>
+        <li><span data-icon="check"></span><span>The island: its readings, the glance, the banners and the pages you switch on</span></li>
+        <li><span data-icon="check"></span><span>Three connections to other services on at once, and swapping is always possible</span></li>
+        <li><span data-icon="check"></span><span>Everything on this Mac, never counted: file shelf, screenshots, downloads, clipboard history, terminal, projects, ports, processes, focus, quick answers</span></li>
+        <li><span data-icon="check"></span><span>Eight themes, and one in your own colour</span></li>
+      </ul>
+    </article>
+  </div>
+
+  <p class="fine" id="payNote" aria-live="polite">Paddle is being asked what Aloft Pro costs where you are.</p>
+  <p class="fine">The payment is taken by Paddle, our reseller, which also sends the receipt. By subscribing you agree to <a href="terms.html">the terms</a>; see also <a href="refunds.html">refunds</a> and <a href="privacy.html">privacy</a>.</p>
+</section>
+
+<noscript><p>The shop needs JavaScript to open Paddle's checkout. Aloft Pro is $29 a year or $3.99 a month; to buy without JavaScript, write to support@helloaloft.com.</p></noscript>
+
+</main>
+<footer class="foot small">
+  <div class="base">
+    <a class="brand" href="index.html"><svg viewBox="0 0 240 240" aria-hidden="true"><path d="M28,196 L120,46 L212,196" fill="none" stroke="currentColor" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/><rect class="eye" x="86" y="145" width="26" height="40" rx="13"/><rect class="eye" x="128" y="145" width="26" height="40" rx="13"/></svg>Aloft</a>
+    <nav class="print" aria-label="Terms, refunds and privacy"><a href="terms.html">Terms</a><a href="refunds.html">Refunds</a><a href="privacy.html">Privacy</a></nav>
+    <span>Something wrong, or something missing? <a href="index.html#tell">Tell us</a>. It is read.</span>
+  </div>
+</footer>
+
+<script src="site.js?v=1797607225"></script>
+<script>
+// The shop. Paddle's own script is fetched only when Aloft Pro is on sale, which is when
+// this page was published with a token, the account it belongs to, and the prices of at
+// least one plan. Nothing here is a secret: the token is made to be public, and a price's
+// name is in every checkout. Paddle's API key is never in a page.
+(function () {
+  'use strict';
+  var doc = document;
+  function $(id) { return doc.getElementById(id); }
+  function each(list, what) { Array.prototype.forEach.call(list, what); }
+  // A page opened straight from the folder still has its blanks: those count as empty.
+  function filled(value) {
+    value = (value || '').trim();
+    return value.indexOf('__') === 0 ? '' : value;
+  }
+  var told = doc.querySelector('meta[name="aloft-paddle"]');
+  var token = filled(told ? told.getAttribute('content') : '');
+  var account = filled(told ? told.getAttribute('data-env') : '');
+
+  // The plans that are paid for, as the page has them.
+  var plans = [];
+  each(doc.querySelectorAll('.plan[data-month], .plan[data-year]'), function (card) {
+    var month = filled(card.getAttribute('data-month')), year = filled(card.getAttribute('data-year'));
+    if (!/^pri_[a-z0-9]{20,40}$/.test(month) || !/^pri_[a-z0-9]{20,40}$/.test(year)) return;
+    plans.push({
+      card: card, name: card.getAttribute('data-tier') || '',
+      priceId: { month: month, year: year },
+      // What Paddle says each costs here, as Paddle wrote it.
+      costs: { month: '', year: '' },
+      cost: card.querySelector('.cost'), per: card.querySelector('.per'), other: card.querySelector('.other'),
+      button: card.querySelector('.subscribe'), says: card.querySelector('.subscribe .says')
+    });
+  });
+
+  var asked = new URLSearchParams(location.search);
+  var cycle = asked.get('plan') === 'monthly' ? 'month' : 'year';
+  // The app sends a name of its own for the Mac it is on, so it can pick the key up by itself.
+  var install = /^[A-Za-z0-9-]{16,64}$/.test(asked.get('install') || '') ? asked.get('install') : '';
+
+  function face(which) {
+    ['closed', 'wrong', 'choosing'].forEach(function (id) { $(id).hidden = id !== which; });
+  }
+  // Said out loud, never guessed: a page that does not know its account sells nothing.
+  function refuse(why) {
+    $('wrongSays').textContent = why;
+    face('wrong');
+    if (window.console && console.error) console.error('Aloft shop: ' + why);
+  }
+
+  if (!token || !plans.length) { face('closed'); return; }
+  if (account !== 'sandbox' && account !== 'production') {
+    refuse('This page was published without saying which Paddle account it sells through (ALOFT_PADDLE_ENV must be sandbox or production). Run ./release.sh paddle again.');
+    return;
+  }
+  if ((account === 'sandbox') !== (token.indexOf('test_') === 0) || (account === 'production') !== (token.indexOf('live_') === 0)) {
+    refuse('This page was published for Paddle\u2019s ' + account + ' account with a token that belongs to the other one. Run ./release.sh paddle again.');
+    return;
+  }
+  var testing = account === 'sandbox';
+  // For trying country prices in test mode: buy.html?country=GB. Never used for real.
+  var country = testing && /^[A-Z]{2}$/.test(asked.get('country') || '') ? asked.get('country') : '';
+
+  face('choosing');
+  $('testing').hidden = !testing;
+  if (country) $('testing').textContent += ' Showing the prices for ' + country + ': choose the same country in the checkout.';
+
+  var words = { year: 'a year', month: 'a month' };
+  // known: Paddle has said the prices. silent: it was asked and did not. shut: Paddle's
+  // script itself did not arrive, so there is no shop to open.
+  var known = false, silent = false, shut = false;
+
+  // ---- The page, said again whenever the cycle or the prices change.
+  function paint() {
+    each(doc.querySelectorAll('#cycle button'), function (one) {
+      one.setAttribute('aria-pressed', one.getAttribute('data-cycle') === cycle ? 'true' : 'false');
+    });
+    var away = cycle === 'year' ? 'month' : 'year';
+    plans.forEach(function (plan) {
+      var price = plan.costs[cycle];
+      plan.cost.classList.toggle('waiting', !known && !silent && !shut);
+      plan.cost.parentNode.hidden = shut;
+      plan.cost.classList.toggle('plain', !price && silent);
+      plan.cost.textContent = price || (silent ? 'Price at checkout' : '');
+      plan.per.textContent = price ? words[cycle] : '';
+      plan.other.textContent = price && plan.costs[away] ? 'or ' + plan.costs[away] + ' ' + words[away] : '';
+      if (!plan.button.disabled) {
+        plan.says.textContent = 'Subscribe';
+        plan.button.setAttribute('aria-label', 'Subscribe to ' + plan.name + (price ? ', ' + price + ' ' + words[cycle] : ', paid ' + (cycle === 'year' ? 'yearly' : 'monthly')));
+      }
+    });
+    if (known) $('payNote').textContent = 'These are the prices where you are. The checkout shows the exact amount, with any tax, before you pay.';
+    else if (silent) $('payNote').textContent = 'Paddle did not say the price just now. The checkout shows it before you pay, or load this page again.';
+  }
+  each(doc.querySelectorAll('#cycle button'), function (one) {
+    one.addEventListener('click', function () { cycle = one.getAttribute('data-cycle') === 'month' ? 'month' : 'year'; paint(); });
+  });
+  paint();
+
+  // ---- What it costs here. Paddle knows the visitor's country from the address the
+  // question comes from, and answers with the price for it, already written out. The page
+  // shows that writing as it is: no sums, no rounding, no other way of writing money.
+  function prices() {
+    var request = { items: [] };
+    plans.forEach(function (plan) {
+      request.items.push({ priceId: plan.priceId.year, quantity: 1 });
+      request.items.push({ priceId: plan.priceId.month, quantity: 1 });
+    });
+    if (country) request.address = { countryCode: country };
+    function quiet(error) {
+      silent = true;
+      if (window.console && console.error) console.error('Aloft shop: Paddle did not say the prices.', error);
+      paint();
+    }
+    var asking = null;
+    try { asking = window.Paddle.PricePreview(request); } catch (error) { quiet(error); return; }
+    if (!asking || typeof asking.then !== 'function') { quiet('no answer'); return; }
+    asking.then(function (result) {
+      var answer = (result || {}).data || {};
+      var lines = (answer.details || {}).lineItems || [];
+      // Of Paddle's own writings of a price, the one a price tag would carry: what is paid,
+      // tax and all, and only where tax is added on top of the written price (the United
+      // States) the amount before it. The checkout shows the tax there.
+      function written(line) {
+        var sums = line.totals || {}, said = line.formattedTotals || {}, price = line.price || {};
+        var tags = [];
+        if (price.unitPrice) tags.push(price.unitPrice.currencyCode + ' ' + price.unitPrice.amount);
+        (price.unitPriceOverrides || []).forEach(function (over) {
+          if (over && over.unitPrice) tags.push(over.unitPrice.currencyCode + ' ' + over.unitPrice.amount);
+        });
+        var before = tags.indexOf(answer.currencyCode + ' ' + sums.subtotal) >= 0;
+        var after = tags.indexOf(answer.currencyCode + ' ' + sums.total) >= 0;
+        return before && !after ? said.subtotal : said.total;
+      }
+      var got = 0;
+      lines.forEach(function (line) {
+        if (!line || !line.price || !line.formattedTotals) return;
+        var text = written(line);
+        if (typeof text !== 'string' || !/\d/.test(text) || text.length > 24) return;
+        plans.forEach(function (plan) {
+          if (line.price.id === plan.priceId.year) { plan.costs.year = text; got += 1; }
+          if (line.price.id === plan.priceId.month) { plan.costs.month = text; got += 1; }
+        });
+      });
+      if (got < plans.length * 2) { quiet('an answer without every price'); return; }
+      known = true;
+      paint();
+    }, quiet);
+  }
+
+  // ---- Paddle's checkout, over the page, all on one page of its own.
+  function look() {
+    return { displayMode: 'overlay', variant: 'one-page', theme: doc.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light' };
+  }
+  function subscribe(plan) {
+    var order = {
+      // The price that is on the page: the same name the question above was asked with.
+      items: [{ priceId: plan.priceId[cycle], quantity: 1 }],
+      settings: look()
+    };
+    if (install) order.customData = { install: install };
+    window.Paddle.Checkout.open(order);
+  }
+  // After paying: on to the page that shows the key, with the payment's name so that page
+  // can ask for it. Paddle's own way of sending people on (successUrl) cannot carry that name.
+  function heard(event) {
+    if (!event || event.name !== 'checkout.completed') return;
+    var payment = (event.data || {}).transaction_id || '';
+    var on = /\.html$/.test(location.pathname) ? 'welcome.html' : 'welcome';
+    // A name this page cannot read still says "paid", so the next page does not say nothing happened.
+    on += '?paid=' + (/^txn_[a-z0-9]{10,60}$/.test(payment) ? payment : 'unknown') + (install ? '&app=1' : '');
+    location.assign(on);
+  }
+
+  var paddle = doc.createElement('script');
+  paddle.src = 'https://cdn.paddle.com/paddle/v2/paddle.js';
+  paddle.onload = function () {
+    try {
+      // Named, never assumed: the test account is asked for by name, the real one is what is left.
+      if (testing) window.Paddle.Environment.set('sandbox');
+      // The same look for a checkout Paddle opens by itself from one of its own links (?_ptxn=).
+      window.Paddle.Initialize({ token: token, eventCallback: heard, checkout: { settings: look() } });
+    } catch (error) { paddle.onerror(); return; }
+    plans.forEach(function (plan) {
+      plan.button.disabled = false;
+      plan.button.addEventListener('click', function () { subscribe(plan); });
+    });
+    paint();
+    prices();
+  };
+  paddle.onerror = function () {
+    shut = true;
+    paint();
+    plans.forEach(function (plan) { plan.button.disabled = true; plan.says.textContent = 'The shop could not be opened'; });
+    $('payNote').textContent = 'Paddle\u2019s checkout did not load. Check the connection, or a blocker in this browser, and load the page again.';
+  };
+  doc.head.appendChild(paddle);
+})();
+</script>
+</body>
+</html>

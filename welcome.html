@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en" data-past data-page="welcome">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Welcome to Aloft Pro</title>
+<meta name="description" content="Your Aloft Pro licence key, shown once you have paid.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="aloft-service" content="https://api.helloaloft.com">
+<link rel="canonical" href="https://helloaloft.com/welcome.html">
+<script>(function(){var home="https://helloaloft.com/";try{if(/github\.io$/.test(location.hostname)&&new URL(home).hostname!==location.hostname){var m=document.createElement("meta");m.name="referrer";m.content="no-referrer";document.head.appendChild(m);location.replace(home+"welcome.html"+location.search+location.hash)}}catch(e){}})()</script>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#eef1f4" id="tint">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<script>try{if(localStorage.getItem("aloft-theme")==="night")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
+<link rel="stylesheet" href="site.css?v=1797607225">
+</head>
+<body>
+
+<header class="bar" id="bar">
+  <div class="group">
+    <a class="brand" href="index.html"><svg viewBox="0 0 240 240" aria-hidden="true"><path d="M28,196 L120,46 L212,196" fill="none" stroke="currentColor" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/><rect class="eye" x="86" y="145" width="26" height="40" rx="13"/><rect class="eye" x="128" y="145" width="26" height="40" rx="13"/></svg>Aloft</a>
+    <nav class="menus" aria-label="Sections">
+      <a href="index.html#features">Features</a>
+      <a href="index.html#assistant">Assistant</a>
+    </nav>
+  </div>
+  <div class="group">
+    <nav class="menus" aria-label="More sections">
+      <a href="index.html#connectors">Connectors</a>
+      <a href="index.html#plans">Pricing</a>
+    </nav>
+    <button type="button" class="mode" id="mode" aria-label="Show the page by night"><span data-icon="moon"></span></button>
+    <a class="get" href="index.html#install"><span class="eyes" aria-hidden="true"><i></i><i></i></span>Install</a>
+  </div>
+</header>
+<div class="perch top" aria-hidden="true"><span class="eyes"><i></i><i></i></span></div>
+
+<main class="page shop">
+
+<!-- Where Paddle's checkout sends a buyer once the payment has gone through. The address
+     carries the name Paddle gave the payment (?paid=txn_...), and Aloft's service gives
+     the licence key for that name, for one day. This page loads nothing from Paddle. -->
+
+<section id="none" hidden>
+  <h1>Nothing to show here yet</h1>
+  <p class="first">This page shows your Aloft Pro licence key right after you pay. It was opened without a payment.</p>
+  <p>Looking for Aloft Pro? <a href="buy.html">See the plans</a>. Paid already and lost the page? Write to <!--email_off--><a href="mailto:support@helloaloft.com">support@helloaloft.com</a><!--/email_off--> from the address you paid with.</p>
+</section>
+
+<section id="done">
+  <h1>Welcome to Aloft Pro</h1>
+  <p class="first" id="doneSays" aria-live="polite">Your payment went through. Fetching your key.</p>
+  <div class="keybox" id="keybox" hidden>
+    <code id="key"></code>
+    <button type="button" class="soft" id="copyKey">Copy</button>
+  </div>
+  <div id="how" hidden>
+    <h2>Switch Pro on</h2>
+    <ol>
+      <li>Open Aloft and go to <b>Settings</b>, then <b>AI</b>.</li>
+      <li>Press <b>See what it adds</b>, then <b>I have a licence key</b>.</li>
+      <li>Paste the key.</li>
+    </ol>
+    <p>Keep the key somewhere safe: this page shows it for one day. Paddle has sent your receipt by email. If the key is ever lost, write to <!--email_off--><a href="mailto:support@helloaloft.com">support@helloaloft.com</a><!--/email_off--> from the address you paid with.</p>
+    <p>Not installed yet? <a href="index.html#install">Install Aloft</a>, then come back to this page.</p>
+  </div>
+</section>
+
+<noscript><p>This page needs JavaScript to fetch your key. Without it, write to support@helloaloft.com from the address you paid with.</p></noscript>
+
+</main>
+<footer class="foot small">
+  <div class="base">
+    <a class="brand" href="index.html"><svg viewBox="0 0 240 240" aria-hidden="true"><path d="M28,196 L120,46 L212,196" fill="none" stroke="currentColor" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/><rect class="eye" x="86" y="145" width="26" height="40" rx="13"/><rect class="eye" x="128" y="145" width="26" height="40" rx="13"/></svg>Aloft</a>
+    <nav class="print" aria-label="Terms, refunds and privacy"><a href="terms.html">Terms</a><a href="refunds.html">Refunds</a><a href="privacy.html">Privacy</a></nav>
+    <span>Something wrong, or something missing? <a href="index.html#tell">Tell us</a>. It is read.</span>
+  </div>
+</footer>
+
+<script src="site.js?v=1797607225"></script>
+<script>
+// After paying: the key, asked for by the payment's name until it is there.
+(function () {
+  'use strict';
+  var doc = document;
+  function $(id) { return doc.getElementById(id); }
+  var service = ((doc.querySelector('meta[name="aloft-service"]') || {}).content || '').replace(/\/+$/, '');
+  if (service.indexOf('__') === 0) service = '';
+  var asked = new URLSearchParams(location.search);
+  var payment = /^txn_[a-z0-9]{10,60}$/.test(asked.get('paid') || '') ? asked.get('paid') : '';
+  // Set when the buyer came from the app, which then picks the key up by itself.
+  var fromApp = asked.get('app') === '1';
+  var help = 'Write to support@helloaloft.com from the address you paid with, and your key will be sent to you.';
+
+  if (!payment) {
+    // Sent here by the checkout, but without the payment's name: the money is taken, so say so.
+    if (asked.has('paid')) { $('doneSays').textContent = 'Your payment went through, but this page could not tell which one it was. ' + help; return; }
+    $('done').hidden = true;
+    $('none').hidden = false;
+    return;
+  }
+  if (!service) { $('doneSays').textContent = 'Your payment went through, but this page cannot fetch your key. ' + help; return; }
+
+  var tries = 0;
+  function show(reply) {
+    $('key').textContent = reply.key;
+    $('keybox').hidden = false;
+    $('how').hidden = false;
+    $('doneSays').textContent = fromApp
+      ? 'Aloft Pro is yours. Go back to Aloft: it switches Pro on by itself within a minute. This is your key, to keep:'
+      : 'Aloft Pro is yours. This is your key:';
+  }
+  function again() {
+    if (tries === 20) $('doneSays').textContent = 'Your payment went through. The key is taking longer than usual: leave this page open. If it does not come, ' + help.charAt(0).toLowerCase() + help.slice(1);
+    // Every two seconds for the first minute, then every ten for another five.
+    if (tries < 30) setTimeout(ask, 2000); else if (tries < 60) setTimeout(ask, 10000);
+  }
+  function ask() {
+    tries += 1;
+    fetch(service + '/v1/purchase?txn=' + encodeURIComponent(payment), { cache: 'no-store' })
+      .then(function (reply) { return reply.json(); })
+      .then(function (reply) {
+        if (reply && reply.ready && reply.key) return show(reply);
+        again();
+      })
+      .catch(again);
+  }
+  $('copyKey').addEventListener('click', function () {
+    var key = $('key').textContent;
+    var done = function () { $('copyKey').textContent = 'Copied'; setTimeout(function () { $('copyKey').textContent = 'Copy'; }, 1600); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(key).then(done, function () {});
+    else {
+      var range = doc.createRange();
+      range.selectNodeContents($('key'));
+      var picked = window.getSelection();
+      picked.removeAllRanges();
+      picked.addRange(range);
+      try { if (doc.execCommand('copy')) done(); } catch (error) { /* the key stays selected, to copy by hand */ }
+    }
+  });
+  ask();
+})();
+</script>
+</body>
+</html>
