@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <script>try{if(localStorage.getItem("aloft-theme")==="night")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
-<link rel="stylesheet" href="site.css?v=1797590327">
+<link rel="stylesheet" href="site.css?v=1797598180">
 </head>
 <body>
 
@@ -93,6 +93,40 @@
     </div>
   </div>
   <div class="flashbulb" aria-hidden="true"></div>
+</section>
+
+<!-- One working day as a film, in a screen of its own: the same bezel, and the notch the
+     film draws for itself. The hours under it are its chapters, and the way round it.
+     Without the script the film has the browser's own buttons and the hours stay away. -->
+<section id="day">
+  <h2>Watch one working day</h2>
+  <p class="lede">From the morning brief to the evening total, in 56 seconds.<span id="pickHour" hidden> Pick an hour to jump to it.</span></p>
+  <div class="film" id="film" data-state="rest">
+    <div class="lid">
+      <video id="reel" poster="day.jpg" preload="none" muted playsinline controls aria-label="A film of one working day with Aloft. 56 seconds, without sound.">
+        <source src="day.mp4" type="video/mp4">
+      </video>
+      <button type="button" class="go bright roll" id="roll" hidden><span class="mark" id="rollMark"></span><span id="rollSays">Play the film</span></button>
+    </div>
+    <div class="reelbar" id="reelbar" hidden>
+      <button type="button" class="knob" id="knob" aria-label="Play the film"></button>
+      <p class="saying" id="saying"></p>
+      <div class="rail">
+        <div class="track" aria-hidden="true"><i id="run"></i><b id="sun"></b></div>
+        <ol class="hours" id="hours" data-end="51.8">
+        <li><button type="button" data-at="3.2" data-says="One press, and you know your day."><b>09:00</b> <span>Brief me</span></button></li>
+        <li><button type="button" data-at="10.6" data-says="The meeting starts. Join from the notch."><b>09:45</b> <span>Meeting</span></button></li>
+        <li><button type="button" data-at="16" data-says="Park a file in the notch while you switch apps."><b>11:20</b> <span>File shelf</span></button></li>
+        <li><button type="button" data-at="22.2" data-says="Focus for 25 minutes. The news waits."><b>13:00</b> <span>Focus</span></button></li>
+        <li><button type="button" data-at="27.8" data-says="A screenshot lands in the notch. Copy the words in it."><b>14:30</b> <span>Screenshot</span></button></li>
+        <li><button type="button" data-at="33.6" data-says="Select text in any app. One shortcut translates it."><b>15:10</b> <span>Translate</span></button></li>
+        <li><button type="button" data-at="39.8" data-says="If you write code: answer Claude from the notch."><b>16:40</b> <span>Code</span></button></li>
+        <li><button type="button" data-at="46" data-says="The day, added up."><b>18:30</b> <span>Today</span></button></li>
+        </ol>
+      </div>
+      <button type="button" class="knob" id="full" aria-label="Show the film on the whole screen"></button>
+    </div>
+  </div>
 </section>
 
 <section id="features">
@@ -335,6 +369,6 @@
   </form>
 </dialog>
 
-<script src="site.js?v=1797590327"></script>
+<script src="site.js?v=1797598180"></script>
 </body>
 </html>

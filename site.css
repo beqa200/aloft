@@ -664,6 +664,70 @@ button.line:hover { background: rgba(var(--foam-rgb), 0.11); }
 
 /* ---------------------------------------------------------------- The rest of the page */
 
+/* One working day as a film. It plays in a screen of its own: a bezel, and inside it the
+   film, which draws its own menu bar and notch. Under it runs the day: a line with the
+   film's hours on it, and a small sun that travels along as the film plays. */
+/* The screen is never taller than the window has room for, with its hours under it. */
+.film { max-width: max(520px, min(1040px, calc((100vh - 236px) * 1.7778))); margin: clamp(40px, 5vw, 68px) auto 0; }
+.lid { position: relative; padding: clamp(6px, 1vw, 11px); border-radius: clamp(16px, 2.6vw, 30px); background: var(--bezel); box-shadow: var(--lift-m), 0 46px 80px -46px rgba(16, 24, 40, 0.42); }
+html[data-theme="dark"] .lid { box-shadow: inset 0 0 0 1px rgba(var(--foam-rgb), 0.1), 0 46px 80px -46px #000; }
+.lid video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: clamp(10px, 1.7vw, 20px); background: #1b2f9c; object-fit: cover; }
+.film[data-ready] .lid video { cursor: pointer; }
+.lid video:focus-visible { outline-offset: -4px; outline-color: #fff; }
+.roll { position: absolute; left: 50%; top: 64%; gap: 11px; padding: 0 28px 0 22px; border: 0; transform: translate(-50%, -50%); }
+.roll:hover { transform: translate(-50%, calc(-50% - 2px)); }
+.roll:active { transform: translate(-50%, -50%) scale(0.975); }
+.roll[hidden], .film[data-state="playing"] .roll, .film[data-state="over"] .roll { display: none; }
+.roll .mark, .knob { display: grid; place-items: center; }
+.roll .mark svg { width: 17px; height: 17px; }
+.roll:focus-visible { outline: 2px solid #fff; outline-offset: 3px; border-radius: 999px; }
+
+.reelbar { display: grid; grid-template-columns: 46px minmax(0, 1fr) 46px; grid-template-areas: "knob rail full"; align-items: start; gap: 0 22px; margin-top: 26px; }
+.reelbar[hidden] { display: none; }
+.knob { grid-area: knob; width: 46px; height: 46px; padding: 0; border: 0; border-radius: 50%; background: var(--raised); color: var(--ink); box-shadow: inset 0 0 0 1px var(--hair), var(--lift-s); transition: transform 0.25s var(--alive); }
+.knob:hover { transform: translateY(-2px); }
+.knob:active { transform: scale(0.94); }
+.knob:focus-visible { border-radius: 50%; }
+.knob svg { width: 17px; height: 17px; }
+#full { grid-area: full; }
+#full[hidden] { display: none; }
+.saying { grid-area: saying; display: none; }
+.rail { grid-area: rail; position: relative; padding-top: 11px; }
+.track { position: absolute; left: 0; right: 0; top: 22px; height: 2px; border-radius: 2px; background: rgba(var(--tint), 0.13); }
+.track i { position: absolute; left: 0; top: 0; bottom: 0; width: calc(var(--at, 0) * 1%); border-radius: 2px; background: var(--ink); }
+.track b { position: absolute; left: calc(var(--at, 0) * 1%); top: 50%; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: var(--beacon); box-shadow: 0 0 0 4px var(--page), 0 0 18px 3px rgba(255, 166, 77, 0.55); transition: transform 0.3s var(--alive); }
+.film[data-state="rest"] .track b { transform: scale(0.6); }
+.hours { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); }
+.hours button { position: relative; display: grid; justify-items: start; gap: 1px; width: calc(100% - 6px); margin-left: -8px; padding: 30px 6px 7px 8px; border: 0; border-radius: 10px; background: none; color: var(--ink-3); text-align: left; transition: color 0.3s ease; }
+.hours button::before { content: ""; position: absolute; left: 8px; top: 7px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--page); box-shadow: inset 0 0 0 2px rgba(var(--tint), 0.28); transition: box-shadow 0.3s ease, transform 0.3s var(--alive); }
+.hours b { font: 800 16px/1.2 var(--display); letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+.hours span { font-size: 13.5px; line-height: 1.3; letter-spacing: -0.003em; }
+.hours button:hover { color: var(--ink); }
+.hours button:hover::before { transform: scale(1.25); }
+.hours li.been button { color: var(--ink-2); }
+.hours li.been button::before, .hours li.now button::before { box-shadow: inset 0 0 0 5px var(--ink); }
+.hours li.now button { color: var(--ink); }
+.hours button:focus-visible { outline-offset: 2px; }
+@media (max-width: 820px) {
+  /* On a narrow screen the film's own words are small, so the hour's sentence is said
+     again under it, and the hours are two rows of four to press. */
+  .reelbar { grid-template-columns: 42px minmax(0, 1fr) 42px; grid-template-areas: "knob saying full" "rail rail rail"; align-items: center; gap: 16px 12px; margin-top: 16px; }
+  .knob { width: 42px; height: 42px; }
+  .saying { display: block; min-height: 2.7em; font-size: 15px; line-height: 1.35; color: var(--ink-2); text-align: center; text-wrap: balance; align-content: center; }
+  .rail { padding-top: 0; }
+  .track { display: none; }
+  .hours { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .hours button { justify-items: center; width: 100%; margin-left: 0; padding: 10px 2px 9px; border-radius: 13px; background: rgba(var(--tint), 0.055); text-align: center; transition: background-color 0.3s ease, color 0.3s ease; }
+  .hours button::before { display: none; }
+  .hours b { font-size: 14.5px; }
+  .hours span { font-size: 12px; }
+  .hours li.now button { background: var(--go-bg); color: var(--go-fg); }
+  .roll { height: 46px; padding: 0 20px 0 16px; font-size: 15px; gap: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .track b, .hours button, .hours button::before, .knob, .roll { transition: none; }
+}
+
 /* What it watches: a drawing, a name, a line. */
 .feats { list-style: none; margin: clamp(52px, 6.5vw, 88px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(44px, 5vw, 64px) 36px; }
 .ico { display: block; width: 42px; height: 42px; color: var(--ink); }

@@ -50,11 +50,15 @@
     sun: '<circle cx="6" cy="6" r="2.2"/><path d="M6 1v1.3M6 9.7V11M1 6h1.3M9.7 6H11M2.5 2.5l.9.9M8.6 8.6l.9.9M2.5 9.5l.9-.9M8.6 3.4l.9-.9"/>',
     moon: '<path d="M9.8 7.4A4.4 4.4 0 0 1 4.6 2.2a4.4 4.4 0 1 0 5.2 5.2z"/>',
     wifi: '<path d="M1.6 4.9a6.3 6.3 0 0 1 8.8 0M3.3 6.7a3.9 3.9 0 0 1 5.4 0M6 8.7h.01"/>',
-    battery: '<rect x="1" y="3.6" width="8.6" height="4.8" rx="1.4"/><path d="M11 5.3v1.4M2.6 6h4.2" />'
+    battery: '<rect x="1" y="3.6" width="8.6" height="4.8" rx="1.4"/><path d="M11 5.3v1.4M2.6 6h4.2" />',
+    again: '<path d="M2.3 6a3.7 3.7 0 1 0 1.2-2.7"/><path d="M2.1 1.7v2.7h2.7"/>',
+    wide: '<path d="M2 4.6V2h2.6M10 4.6V2H7.4M2 7.4V10h2.6M10 7.4V10H7.4"/>'
   };
   var solid = {
     hand: '<rect x="2.1" y="3" width="1.6" height="5" rx=".8"/><rect x="4.2" y="1.2" width="1.6" height="6" rx=".8"/><rect x="6.3" y="1.6" width="1.6" height="6" rx=".8"/><rect x="8.4" y="3.2" width="1.6" height="5" rx=".8"/><rect x="2.1" y="5.6" width="7.9" height="5.2" rx="2.4"/>',
-    spark: '<path d="M6 .9l1.25 3.5 3.5 1.25-3.5 1.25L6 10.4 4.75 6.9 1.25 5.65l3.5-1.25z"/>'
+    spark: '<path d="M6 .9l1.25 3.5 3.5 1.25-3.5 1.25L6 10.4 4.75 6.9 1.25 5.65l3.5-1.25z"/>',
+    play: '<path d="M3.9 2.5v7a.6.6 0 0 0 .92.5l5.4-3.5a.6.6 0 0 0 0-1L4.82 2a.6.6 0 0 0-.92.5z"/>',
+    pause: '<rect x="2.7" y="2.2" width="2.4" height="7.6" rx=".9"/><rect x="6.9" y="2.2" width="2.4" height="7.6" rx=".9"/>'
   };
 
   function icon(name) {
@@ -1321,6 +1325,142 @@
       moving.onfinish = function () { moving = null; };
     });
   });
+
+  // ------------------------------------------------------------------ A film of one day
+
+  // The film plays in a screen of its own, and the hours under it are its chapters. It
+  // starts by itself, silent, when most of it is in view, and stops when it is scrolled
+  // away, unless motion is turned down or the browser was asked to save data: then it
+  // waits to be pressed. Nothing here is fetched from anywhere but this site.
+  // It keeps its names to itself: the page has a `tell` and a `press` of its own.
+  (function () {
+    var film = $('film'), reel = $('reel');
+    if (!film || !reel || typeof reel.play !== 'function') return;
+    var roll = $('roll'), knob = $('knob'), full = $('full'), sun = $('run').parentNode;
+    var stops = Array.prototype.map.call(doc.querySelectorAll('#hours button'), function (button) {
+      return { at: parseFloat(button.getAttribute('data-at')), says: button.getAttribute('data-says'), button: button, item: button.parentNode };
+    });
+    var reelEnd = parseFloat($('hours').getAttribute('data-end')) || 0;
+    var saver = !!(navigator.connection && navigator.connection.saveData);
+    var byItself = !still && !saver;
+    var held = false;      // the visitor stopped it, so it is theirs to start again
+    var away = false;      // it stopped because it was scrolled out of view
+    var waiting = -1;      // an hour that was asked for before the film had loaded
+    var shownHour = -2, shownState = '';
+
+    // The page's own buttons take over from the browser's.
+    reel.controls = false;
+    reel.removeAttribute('controls');
+    reel.tabIndex = -1;
+    roll.hidden = false;
+    $('reelbar').hidden = false;
+    $('pickHour').hidden = false;
+    film.setAttribute('data-ready', '');
+    $('rollMark').innerHTML = icon('play');
+    full.innerHTML = icon('wide');
+    if (!reel.requestFullscreen && !reel.webkitEnterFullscreen) full.hidden = true;
+
+    var words = { rest: 'Play the film', held: 'Carry on', over: 'Play the film again', playing: 'Stop the film' };
+    var tell = function (state) {
+      if (state === shownState) return;
+      shownState = state;
+      film.setAttribute('data-state', state);
+      knob.innerHTML = icon(state === 'playing' ? 'pause' : state === 'over' ? 'again' : 'play');
+      knob.setAttribute('aria-label', words[state]);
+      $('rollSays').textContent = words[state];
+    };
+
+    // Where the film is, in hours: which one is on, which have been, and how far along
+    // the day the sun has got. Each hour is an equal stretch of the line.
+    var paint = function () {
+      var now = reel.currentTime || 0;
+      var hour = -1;
+      for (var i = 0; i < stops.length; i++) if (now >= stops[i].at - 0.01) hour = i;
+      var along = 0;
+      if (hour >= 0) {
+        var next = hour + 1 < stops.length ? stops[hour + 1].at : reelEnd;
+        along = (hour + Math.min(1, Math.max(0, (now - stops[hour].at) / Math.max(0.1, next - stops[hour].at)))) / stops.length;
+      }
+      sun.style.setProperty('--at', (along * 100).toFixed(2));
+      var done = reelEnd && now >= reelEnd;
+      if (hour === shownHour && !done) return;
+      shownHour = done ? -3 : hour;
+      stops.forEach(function (stop, at) {
+        stop.item.classList.toggle('now', at === hour && !done);
+        stop.item.classList.toggle('been', at < hour || done);
+        if (at === hour && !done) stop.button.setAttribute('aria-current', 'true'); else stop.button.removeAttribute('aria-current');
+      });
+      $('saying').textContent = done ? 'Your whole working day, in your Mac\u2019s notch.' : hour >= 0 ? stops[hour].says : 'One working day with Aloft.';
+    };
+    var turning = 0;
+    var turn = function () { paint(); turning = reel.paused || reel.ended ? 0 : requestAnimationFrame(turn); };
+
+    var start = function () {
+      away = false;
+      var going = reel.play();
+      if (going && going.catch) going.catch(function () { if (reel.paused) tell(reel.currentTime > 0 ? 'held' : 'rest'); });
+    };
+    var press = function () {
+      if (reel.paused || reel.ended) {
+        if (reel.ended || (reelEnd && reel.currentTime >= reel.duration - 0.05)) reel.currentTime = 0;
+        held = false;
+        start();
+      } else {
+        held = true;
+        reel.pause();
+      }
+    };
+    roll.addEventListener('click', press);
+    knob.addEventListener('click', press);
+    // In the whole screen the browser's buttons are back, and a press is theirs.
+    reel.addEventListener('click', function () { if (!reel.controls) press(); });
+
+    var jump = function (at) {
+      if (reel.readyState < 1) { waiting = at; } else { reel.currentTime = stops[at].at + 0.02; }
+      held = false;
+      start();
+    };
+    stops.forEach(function (stop, at) { stop.button.addEventListener('click', function () { jump(at); }); });
+    reel.addEventListener('loadedmetadata', function () {
+      if (waiting >= 0) { reel.currentTime = stops[waiting].at + 0.02; waiting = -1; }
+    });
+
+    reel.addEventListener('play', function () { tell('playing'); if (!turning) turn(); });
+    // Scrolled away it only waits, and looks the same when the page comes back to it.
+    reel.addEventListener('pause', function () { if (reel.ended || !away) tell(reel.ended ? 'over' : 'held'); paint(); });
+    reel.addEventListener('ended', function () { tell('over'); paint(); });
+    reel.addEventListener('seeked', paint);
+    reel.addEventListener('timeupdate', function () { if (!turning) paint(); });
+
+    full.addEventListener('click', function () {
+      if (reel.requestFullscreen) { var asked = reel.requestFullscreen(); if (asked && asked.catch) asked.catch(function () {}); }
+      else if (reel.webkitEnterFullscreen) reel.webkitEnterFullscreen();
+    });
+    doc.addEventListener('fullscreenchange', function () { reel.controls = doc.fullscreenElement === reel; });
+
+    var near = false;      // most of the screen is in view
+    if ('IntersectionObserver' in window) {
+      var watching = new IntersectionObserver(function (entries) {
+        var share = entries[entries.length - 1].intersectionRatio;
+        near = share >= 0.6;
+        if (near) {
+          if (reel.paused && !reel.ended && !held && !doc.hidden && (away || (byItself && reel.currentTime === 0))) start();
+        } else if (share < 0.25 && !reel.paused && doc.fullscreenElement !== reel) {
+          away = true;
+          reel.pause();
+        }
+      }, { threshold: [0, 0.25, 0.6, 1] });
+      watching.observe(reel);
+    }
+    doc.addEventListener('visibilitychange', function () {
+      if (doc.hidden) { if (!reel.paused) { away = true; reel.pause(); } }
+      else if (away && near && !held) start();
+      else if (away) { away = false; tell(reel.currentTime > 0 ? 'held' : 'rest'); }
+    });
+
+    tell('rest');
+    paint();
+  })();
 
   // ------------------------------------------------------------------ The form
 
