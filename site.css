@@ -209,6 +209,32 @@ main > section.sky {
 .sky::before { content: ""; position: absolute; inset: 0; z-index: 0; background: radial-gradient(ellipse 62% 44% at 50% 36%, rgba(8, 18, 66, 0.4), transparent 72%); pointer-events: none; }
 .lift { position: relative; z-index: 1; padding: calc(var(--bar) + clamp(54px, 10.5vh, 124px)) 24px 0; }
 .sky h1 { text-shadow: 0 2px 34px rgba(8, 14, 44, 0.3); }
+
+/* The day's things, out in the sky when the page opens, before the island takes them in:
+   a round drawing each, in its own colour. They sit behind the words, the pointer goes
+   through them, and each one moves on three layers so that nothing fights for a
+   transform: across, up, and its own slow bobbing. */
+.taken { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.took { position: absolute; width: 46px; height: 46px; margin: -23px 0 0 -23px; }
+.took .up { display: block; width: 100%; height: 100%; }
+.took .disc {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: linear-gradient(160deg, rgb(var(--tint)), rgba(var(--tint), 0.8));
+  color: rgba(11, 13, 16, 0.88);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 12px 28px -10px rgba(8, 14, 44, 0.6), 0 0 0 6px rgba(var(--tint), 0.16);
+  animation: appear 0.6s var(--alive) both, bob 3.4s ease-in-out infinite;
+}
+.took .disc svg { width: 21px; height: 21px; stroke-width: 1.25; }
+@keyframes appear { from { opacity: 0; scale: 0.3; } }
+@keyframes bob { 50% { translate: 0 -6px; } }
+@media (max-width: 899px) {
+  .took { width: 38px; height: 38px; margin: -19px 0 0 -19px; }
+  .took .disc svg { width: 17px; height: 17px; }
+}
 .sky .sub { color: rgba(255, 255, 255, 0.92); }
 .sky .soft { background: rgba(255, 255, 255, 0.16); color: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.34); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
 .sky .soft:hover { background: rgba(255, 255, 255, 0.24); }
@@ -639,11 +665,38 @@ button.line:hover { background: rgba(var(--foam-rgb), 0.11); }
 /* ---------------------------------------------------------------- The rest of the page */
 
 /* What it watches: a drawing, a name, a line. */
-.feats { list-style: none; margin: clamp(52px, 6.5vw, 88px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(44px, 5vw, 64px) 36px; }
+.feats { list-style: none; margin: clamp(52px, 6.5vw, 88px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(44px, 5vw, 64px) 36px; }
 .ico { display: block; width: 42px; height: 42px; color: var(--ink); }
 .ico svg { width: 42px !important; height: 42px !important; stroke-width: 1.05; }
 .feats h3 { margin-top: 20px; font-size: 1.3rem; }
 .feats p { max-width: 15.5rem; margin-top: 6px; font-size: 16px; line-height: 1.45; color: var(--ink-2); }
+
+/* Then the page asks what the app's welcome asks. Until the answer is yes the developer's
+   three wait, dim, as they do in the welcome; yes brings them up, one after another.
+   Without the script there is nothing to press and they are simply lit. */
+.who { max-width: 40rem; margin: clamp(72px, 9vw, 120px) auto 0; text-align: center; }
+.who h3 { font-weight: 900; font-size: clamp(1.6rem, 2.9vw, 2.3rem); line-height: 1.08; letter-spacing: -0.022em; }
+.pick { display: inline-grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-top: 24px; padding: 5px; border-radius: 999px; background: rgba(var(--tint), 0.055); box-shadow: inset 0 0 0 1px var(--hair); }
+.pick[hidden] { display: none; }
+.pick button { border: 0; border-radius: 999px; padding: 12px 22px; background: transparent; color: var(--ink-2); font: 600 15.5px/1.2 var(--plain); letter-spacing: -0.005em; transition: background-color 0.28s ease, color 0.28s ease, transform 0.22s var(--alive); }
+.pick button:hover { color: var(--ink); }
+.pick button:active { transform: scale(0.97); }
+.pick button[aria-pressed="true"] { background: var(--go-bg); color: var(--go-fg); box-shadow: var(--lift-s); }
+.pick button:focus-visible { outline: 2px solid var(--tide); outline-offset: 2px; }
+.who .says { max-width: 33rem; min-height: 2.9em; margin: 18px auto 0; font-size: 16px; line-height: 1.45; color: var(--ink-2); text-wrap: balance; }
+.feats.code { margin-top: clamp(40px, 5vw, 60px); }
+.feats.code li { transition: opacity 0.55s ease, filter 0.55s ease, transform 0.7s var(--settle); }
+#features[data-code="no"] .feats.code li { opacity: 0.3; filter: grayscale(1); transform: translateY(10px); }
+#features[data-code="yes"] .feats.code li:nth-child(2) { transition-delay: 90ms; }
+#features[data-code="yes"] .feats.code li:nth-child(3) { transition-delay: 180ms; }
+@media (max-width: 600px) {
+  .pick { display: grid; border-radius: 24px; }
+  .pick button { border-radius: 19px; padding: 13px 10px; font-size: 14.5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pick button, .feats.code li { transition: none; }
+  #features[data-code="no"] .feats.code li { transform: none; }
+}
 
 /* The assistant's slab is the island grown to the width of the page: true black. */
 main > section.slab {

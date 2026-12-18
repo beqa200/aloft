@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aloft: the AI assistant that lives in your Mac's notch</title>
-<meta name="description" content="Aloft turns the Mac notch into an island that keeps watch over your working day: Claude Code, pull requests, Jira, meetings, mail and messages. Its AI assistant sees all of it and briefs you in one press.">
+<title>Aloft: your whole working day in your Mac's notch, with an AI assistant</title>
+<meta name="description" content="Aloft turns the Mac notch into an island that keeps watch over your working day: meetings, messages, tasks and files, and Claude Code and pull requests if you write code. Its AI assistant sees all of it and briefs you in one press.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#eef1f4" id="tint">
-<meta property="og:title" content="Aloft: the AI assistant that lives in your Mac's notch">
+<meta property="og:title" content="Aloft: your whole working day, in your Mac's notch">
 <meta property="og:description" content="An island in the notch that keeps watch over your working day, with an assistant that briefs you in one press.">
 <meta name="aloft-service" content="https://api.helloaloft.com">
 <link rel="canonical" href="https://helloaloft.com/">
@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <script>try{if(localStorage.getItem("aloft-theme")==="night")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
-<link rel="stylesheet" href="site.css?v=1797584598">
+<link rel="stylesheet" href="site.css?v=1797590327">
 </head>
 <body>
 
@@ -64,8 +64,8 @@
 <section class="sky" id="screen">
   <div class="night" aria-hidden="true"></div>
   <div class="lift">
-    <h1><span>The AI assistant in</span> <span>your Mac's notch.</span></h1>
-    <p class="sub">Aloft keeps watch over Claude Code, pull requests, Jira, meetings and messages. Ask it anything, or press Brief me.</p>
+    <h1><span>Your whole working day,</span> <span>in your Mac's notch.</span></h1>
+    <p class="sub">Aloft keeps watch over your meetings, messages and tasks, and over Claude Code and pull requests if you write code. Ask its AI assistant anything, or press Brief me.</p>
     <div class="getit">
       <div class="cta">
         <button type="button" class="go bright copy"><span class="eyes" aria-hidden="true"><i></i><i></i></span><span class="stack"><span class="a">Copy install command</span><span class="b" aria-hidden="true">Copied</span></span></button>
@@ -84,12 +84,12 @@
   <div class="desk">
     <p class="caption" id="caption" aria-live="polite" data-rest="The island at the top of this page works. Hover it, drag the file to it, or pick something from the Dock.">The island at the top of this page works. Hover it, drag the file to it, or pick something from the Dock.</p>
     <div class="dock" role="group" aria-label="Make something happen on the island">
-      <button type="button" data-happen="claude" style="--a: #ffb45e; --b: #f5782a"><span class="app" data-icon="hand"></span><span class="tip">Claude asks</span></button>
       <button type="button" data-happen="brief" style="--a: #8ff0e4; --b: #2fb7a6"><span class="app" data-icon="spark"></span><span class="tip">Brief me</span></button>
       <button type="button" data-happen="ask" style="--a: #2a2d33; --b: #000"><span class="app"><span class="eyes"><i></i><i></i></span></span><span class="tip">Ask a question</span></button>
       <button type="button" data-happen="meeting" style="--a: #7db4ff; --b: #2f6fe8"><span class="app" data-icon="calendar"></span><span class="tip">A meeting starts</span></button>
-      <button type="button" data-happen="pulls" style="--a: #b9a8ff; --b: #7256e8"><span class="app" data-icon="pr"></span><span class="tip">Pull requests</span></button>
       <button type="button" data-happen="shot" style="--a: #ff9fb6; --b: #ee4f7c"><span class="app" data-icon="camera"></span><span class="tip">Take a screenshot</span></button>
+      <button type="button" data-happen="claude" style="--a: #ffb45e; --b: #f5782a"><span class="app" data-icon="hand"></span><span class="tip">Claude asks</span></button>
+      <button type="button" data-happen="pulls" style="--a: #b9a8ff; --b: #7256e8"><span class="app" data-icon="pr"></span><span class="tip">Pull requests</span></button>
     </div>
   </div>
   <div class="flashbulb" aria-hidden="true"></div>
@@ -97,20 +97,31 @@
 
 <section id="features">
   <h2>Everything it keeps watch over</h2>
-  <p class="lede">Each one is a switch. What is off is off everywhere.</p>
+  <p class="lede">Your working day, whatever it is made of. Each one is a switch, and what is off is off everywhere.</p>
   <ul class="feats">
-    <li><span class="ico" data-icon="spark"></span><h3>Claude Code</h3><p>Allow or Deny from the notch, wherever you are.</p></li>
-    <li><span class="ico" data-icon="pr"></span><h3>Pull requests</h3><p>Failing checks, reviews waiting, ready to merge.</p></li>
-    <li><span class="ico" data-icon="issue"></span><h3>Jira</h3><p>Your issues: move, comment, start work.</p></li>
     <li><span class="ico" data-icon="calendar"></span><h3>Meetings</h3><p>The next seven days. Join when it starts.</p></li>
     <li><span class="ico" data-icon="chat"></span><h3>Messages</h3><p>Unread from Slack, Outlook, WhatsApp and Discord.</p></li>
+    <li><span class="ico" data-icon="issue"></span><h3>Jira</h3><p>Your issues: read them, move them, comment.</p></li>
     <li><span class="ico" data-icon="timer"></span><h3>Focus</h3><p>Press 25 or 50 and the news waits until you are done.</p></li>
     <li><span class="ico" data-icon="camera"></span><h3>Screenshots</h3><p>Drag one out, copy it, or copy the words in it.</p></li>
     <li><span class="ico" data-icon="tray"></span><h3>File shelf</h3><p>Drop files on the notch to park them.</p></li>
     <li><span class="ico" data-icon="clip"></span><h3>Clipboard</h3><p>The last twenty things you copied, one key away.</p></li>
-    <li><span class="ico" data-icon="terminal"></span><h3>Terminal</h3><p>A real one inside the island, one hotkey away.</p></li>
     <li><span class="ico" data-icon="music"></span><h3>Notes and music</h3><p>Apple Notes to read and write. Spotify to play and skip.</p></li>
     <li><span class="ico" data-icon="sum"></span><h3>Quick answers</h3><p>18% of 240, 5 km in miles, 3pm Berlin.</p></li>
+  </ul>
+
+  <div class="who" id="who">
+    <h3 id="whoAsks">Do you write code?</h3>
+    <div class="pick" id="pick" role="group" aria-labelledby="whoAsks" hidden>
+      <button type="button" data-code="no" aria-pressed="false">No, keep it to my day</button>
+      <button type="button" data-code="yes" aria-pressed="false">Yes, add the developer tools</button>
+    </div>
+    <p class="says" id="whoSays" aria-live="polite">Aloft asks this once, when you set it up. Say no and the island keeps to your day. Say yes and it adds the developer tools.</p>
+  </div>
+  <ul class="feats code">
+    <li><span class="ico" data-icon="spark"></span><h3>Claude Code</h3><p>Allow or Deny from the notch, wherever you are.</p></li>
+    <li><span class="ico" data-icon="pr"></span><h3>Pull requests</h3><p>Failing checks, reviews waiting, ready to merge.</p></li>
+    <li><span class="ico" data-icon="terminal"></span><h3>Terminal</h3><p>A real one inside the island, one hotkey away.</p></li>
   </ul>
 </section>
 
@@ -245,7 +256,7 @@
     </details>
     <details>
       <summary>Do I need to write code to use it?</summary>
-      <div class="say"><p>No. The welcome asks whether you write code. If you do not, the developer tools are never offered, and the island is about your meetings, your messages and your Mac.</p></div>
+      <div class="say"><p>No. The welcome asks whether you write code. If you do not, the developer tools are never offered, and the island is about your meetings, your messages and your Mac. If you do, it adds GitHub pull requests, a terminal, your projects and ports, and Claude Code with Aloft Pro. You can change the answer later in Settings.</p></div>
     </details>
     <details>
       <summary>What should I expect in the beta?</summary>
@@ -324,6 +335,6 @@
   </form>
 </dialog>
 
-<script src="site.js?v=1797584598"></script>
+<script src="site.js?v=1797590327"></script>
 </body>
 </html>

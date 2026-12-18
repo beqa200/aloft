@@ -258,7 +258,152 @@
     }
     touched = true;
     screen.classList.add('used');
+    if (taking) endTaking();
     rest();
+  }
+
+  // ------------------------------------------------------------------ Taking the day in
+
+  // When the page opens, the day's things are out in the sky: a calendar, a message, a
+  // task, a pull request. One after another they are drawn up into the island, which
+  // swallows each with a small gulp, and what it brings appears beside the notch: the
+  // calendar brings the meeting, the pull request the failing checks, Claude its raised
+  // hand. Then the island is as it always is. While this lasts, `taking` says what has
+  // arrived; before and after it is null. On a page opened further down it waits until
+  // the first screen is in view. With motion turned down none of it happens and
+  // everything is simply there.
+  var taking = null;
+  var takingLayer = null;
+  var takingTimers = [];
+  // Where each one waits, in hundredths of the sky: on a wide screen beside the words,
+  // on a narrow one fewer of them, behind the words.
+  var things = [
+    { glyph: 'calendar', tint: '255, 200, 97', wide: [25, 10.5], small: [13, 13] },
+    { glyph: 'chat', tint: '110, 219, 153', wide: [75, 10.5], small: [87, 14] },
+    { glyph: 'mail', tint: '111, 177, 255', wide: [5.5, 43] },
+    { glyph: 'issue', tint: '111, 177, 255', wide: [94, 38], small: [8, 46] },
+    { glyph: 'note', tint: '255, 200, 97', wide: [15, 59] },
+    { glyph: 'tray', tint: '194, 245, 240', wide: [91, 77], small: [92, 49] },
+    { glyph: 'music', tint: '110, 219, 153', wide: [7, 75] },
+    { glyph: 'pr', tint: '169, 155, 255', wide: [19, 88], small: [15, 60.5] },
+    { glyph: 'spark', tint: '255, 166, 77', wide: [81, 88], small: [86, 59.5] }
+  ];
+
+  function endTaking() {
+    takingTimers.forEach(clearTimeout);
+    takingTimers = [];
+    if (takingLayer && takingLayer.parentNode) takingLayer.parentNode.removeChild(takingLayer);
+    takingLayer = null;
+    if (!taking) return;
+    taking = null;
+    if (state === 'closed') island.removeAttribute('data-looks');
+    paintStrip();
+  }
+
+  // The island swallows: a little longer for a moment, with the colour of what it took
+  // glowing under it.
+  function gulp(tint) {
+    if (state !== 'closed' || !island.animate) return;
+    island.animate([
+      { transformOrigin: '50% 0', transform: 'translateX(-50%) scale(1, 1)', boxShadow: '0 0 0 1px transparent, 0 12px 36px -6px rgba(' + tint + ', 0.9)' },
+      { transformOrigin: '50% 0', transform: 'translateX(-50%) scale(1.03, 1.2)', offset: 0.32 },
+      { transformOrigin: '50% 0', transform: 'translateX(-50%) scale(1, 1)', boxShadow: '0 0 0 1px transparent, 0 0 0 0 rgba(' + tint + ', 0)' }
+    ], { duration: 440, easing: 'cubic-bezier(0.2, 0.9, 0.25, 1)' });
+  }
+
+  // Whether the first screen is what the visitor is looking at.
+  function atTheTop() {
+    return window.scrollY < window.innerHeight * 0.4;
+  }
+
+  function takeIn(then, waited) {
+    // Nothing after the visitor has already done something with the island.
+    if (!taking || touched) {
+      endTaking();
+      then();
+      return;
+    }
+    // The address names a part further down, and the browser may be about to go there
+    // (or, on a reload, may stay where the page was): look again in a moment, and go by
+    // where the page really is.
+    var named = null;
+    try { named = location.hash.length > 1 ? doc.getElementById(decodeURIComponent(location.hash.slice(1))) : null; } catch (error) { named = null; }
+    if (!waited && named && named.getBoundingClientRect().top + window.scrollY > window.innerHeight * 0.4) {
+      takingTimers.push(setTimeout(function () { takeIn(then, true); }, 450));
+      return;
+    }
+    // The first screen is not what is being looked at (the page is further down, or the
+    // tab is behind another): the island has everything for now, and takes the day in
+    // as soon as the first screen is in view. Nothing has to be pressed for that.
+    if (doc.hidden || !atTheTop()) {
+      taking = null;
+      paintStrip();
+      var looks = 0;
+      var watch = setInterval(function () {
+        looks += 1;
+        if (touched || looks > 2000) { clearInterval(watch); return; }
+        if (doc.hidden || !atTheTop()) return;
+        clearInterval(watch);
+        taking = {};
+        paintStrip();
+        takeIn(then, true);
+      }, 400);
+      return;
+    }
+    // Scrolled away before it is over: the island simply has everything.
+    var leaving = function () {
+      if (!taking) { window.removeEventListener('scroll', leaving); return; }
+      if (window.scrollY > window.innerHeight * 0.6) { window.removeEventListener('scroll', leaving); endTaking(); then(); }
+    };
+    window.addEventListener('scroll', leaving, { passive: true });
+    var small = window.innerWidth < 900;
+    takingLayer = doc.createElement('div');
+    takingLayer.className = 'taken';
+    takingLayer.setAttribute('aria-hidden', 'true');
+    var waiting = [];
+    things.forEach(function (thing) {
+      var at = small ? thing.small : thing.wide;
+      if (!at) return;
+      var chip = doc.createElement('span');
+      chip.className = 'took';
+      chip.style.left = at[0] + '%';
+      chip.style.top = at[1] + '%';
+      chip.style.setProperty('--tint', thing.tint);
+      chip.innerHTML = '<span class="up"><span class="disc" style="animation-delay: ' + (120 + waiting.length * 70) + 'ms, ' + (-waiting.length * 430) + 'ms">' + icon(thing.glyph) + '</span></span>';
+      takingLayer.appendChild(chip);
+      waiting.push({ thing: thing, chip: chip });
+    });
+    var night = screen.querySelector('.night');
+    screen.insertBefore(takingLayer, night ? night.nextSibling : screen.firstChild);
+    island.setAttribute('data-looks', 'down');
+
+    // They wait in the sky for a moment first, long enough to be seen for what they are.
+    var first = 1300, between = 170, flight = 780;
+    waiting.forEach(function (one, at) {
+      takingTimers.push(setTimeout(function () {
+        var box = one.chip.getBoundingClientRect();
+        var isle = island.getBoundingClientRect();
+        var across = isle.left + isle.width / 2 - (box.left + box.width / 2);
+        var up = isle.top + isle.height / 2 - (box.top + box.height / 2);
+        // A moment's hesitation, then faster and faster on a line that bends a little
+        // toward the notch: drawn in. It ends behind the island, which is how it disappears.
+        one.chip.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(' + across + 'px)' }],
+          { duration: flight, easing: 'cubic-bezier(0.45, 0, 0.8, 0.65)', fill: 'forwards' });
+        one.chip.firstChild.animate([{ transform: 'translateY(0) scale(1)' }, { transform: 'translateY(' + up + 'px) scale(0.5)' }],
+          { duration: flight, easing: 'cubic-bezier(0.62, -0.14, 0.9, 0.5)', fill: 'forwards' });
+      }, first + at * between));
+      takingTimers.push(setTimeout(function () {
+        if (!taking) return;
+        taking[one.thing.glyph] = true;
+        paintStrip();
+        gulp(one.thing.tint);
+      }, first + at * between + flight * 0.9));
+    });
+    takingTimers.push(setTimeout(function () {
+      endTaking();
+      if (state === 'closed') feel('happy', 1200);
+      then();
+    }, first + (waiting.length - 1) * between + flight + 380));
   }
 
   // Both sides are as wide as the wider one, so the notch stays in the middle, and the
@@ -275,17 +420,22 @@
   function paintStrip() {
     var working = day.claude === 'working' || day.claude === 'allowed';
     var live = '';
+    // While the island is taking the day in (see "Taking the day in"), a reading waits
+    // for the thing that brings it.
+    var has = function (what) { return !taking || taking[what] === true; };
+    var asks = day.claude === 'waiting' && has('spark');
     if (window.innerWidth < 760) {
       // Where there is little room the island says only the most pressing thing, shorter.
-      live = day.claude === 'waiting' ? reading('needs', icon('hand'), 'aloft')
-        : working ? reading('', DOTS, 'aloft')
+      live = asks ? reading('needs', icon('hand'), 'aloft')
+        : working && has('spark') ? reading('', DOTS, 'aloft')
+        : !has('calendar') ? ''
         : day.joined ? reading('well', icon('clock'), 'Standup') : reading('', icon('clock'), '12m');
     } else {
-      if (day.claude === 'waiting') live += reading('needs', icon('hand'), 'aloft');
-      if (working) live += reading('', DOTS, 'aloft <span class="faint">3m</span>');
-      live += day.joined ? reading('well', icon('clock'), 'In Standup') : reading('', icon('clock'), 'Standup 12m');
+      if (asks) live += reading('needs', icon('hand'), 'aloft');
+      if (working && has('spark')) live += reading('', DOTS, 'aloft <span class="faint">3m</span>');
+      if (has('calendar')) live += day.joined ? reading('well', icon('clock'), 'In Standup') : reading('', icon('clock'), 'Standup 12m');
     }
-    left.innerHTML = (day.shelved ? reading('', icon('tray'), '1') : '') + reading('trouble', icon('cross'), '2 api') + '<span class="eyes"><i></i><i></i></span>';
+    left.innerHTML = (day.shelved ? reading('', icon('tray'), '1') : '') + (has('pr') ? reading('trouble', icon('cross'), '2 api') : '') + '<span class="eyes"><i></i><i></i></span>';
     right.innerHTML = live;
     mood();
     fit();
@@ -1097,6 +1247,56 @@
     drawing.observe(feats);
   }
 
+  // The page asks what the app's welcome asks: do you write code? Until the answer is yes
+  // the developer's three stay dim, as they do there; yes brings them up and draws them.
+  // Nothing is remembered and nothing is counted: it is the visitor's to play with.
+  var features = doc.getElementById('features');
+  var pick = doc.getElementById('pick');
+  if (features && pick) {
+    var says = doc.getElementById('whoSays');
+    var codeList = features.querySelector('.feats.code');
+    var answers = {
+      no: 'Then the island keeps to your day, and the developer tools are never offered. You can change your mind later in Settings.',
+      yes: 'Then it adds these, with your projects and ports. Claude Code in the notch comes with Aloft Pro.'
+    };
+    var drawCode = function () {
+      if (!codeList) return;
+      Array.prototype.forEach.call(codeList.children, function (item, at) {
+        Array.prototype.forEach.call(item.querySelectorAll('.ico svg[fill="none"] > *'), function (stroke) {
+          var span = 0;
+          try { span = stroke.getTotalLength(); } catch (error) { span = 0; }
+          if (!(span > 0)) return;
+          stroke.style.transition = 'none';
+          stroke.style.strokeDasharray = (span + 1) + ' ' + (span + 1);
+          stroke.style.strokeDashoffset = span + 1;
+          stroke.getBoundingClientRect();
+          stroke.style.transition = 'stroke-dashoffset 0.9s cubic-bezier(0.2, 0.9, 0.25, 1) ' + (at * 90) + 'ms';
+          stroke.style.strokeDashoffset = '0';
+          setTimeout(function () {
+            stroke.style.transition = '';
+            stroke.style.strokeDasharray = '';
+            stroke.style.strokeDashoffset = '';
+          }, 1300 + at * 90);
+        });
+      });
+    };
+    var answerCode = function (value, byHand) {
+      var before = features.getAttribute('data-code');
+      features.setAttribute('data-code', value);
+      Array.prototype.forEach.call(pick.querySelectorAll('button[data-code]'), function (button) {
+        button.setAttribute('aria-pressed', button.getAttribute('data-code') === value ? 'true' : 'false');
+      });
+      if (says) says.textContent = answers[value];
+      if (byHand && value === 'yes' && before !== 'yes' && !still) drawCode();
+    };
+    pick.hidden = false;
+    pick.addEventListener('click', function (event) {
+      var button = event.target.closest ? event.target.closest('button[data-code]') : null;
+      if (button) answerCode(button.getAttribute('data-code'), true);
+    });
+    answerCode('no', false);
+  }
+
   // Questions open one at a time, and an answer comes down rather than appearing.
   var questions = doc.querySelectorAll('.asks details');
   Array.prototype.forEach.call(questions, function (item) {
@@ -1205,22 +1405,24 @@
 
   // ------------------------------------------------------------------ The first seconds
 
+  // The island starts empty when it is about to take the day in.
+  if (!still && island.animate) taking = {};
   paintStrip();
   window.addEventListener('resize', paintStrip);
   if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(fit);
 
-  // The island starts its day when it is first in view. With motion turned down, Claude
-  // is simply waiting.
+  // The island starts its day when it is first in view: it takes the day in, and then
+  // shows three moments of it. With motion turned down, Claude is simply waiting.
   if (!still) {
     if ('IntersectionObserver' in window) {
       var seen = new IntersectionObserver(function (entries) {
         if (!entries[0].isIntersecting) return;
         seen.disconnect();
-        tour();
+        takeIn(tour);
       }, { threshold: 0.9 });
       seen.observe(strip);
     } else {
-      tour();
+      takeIn(tour);
     }
   }
 })();
