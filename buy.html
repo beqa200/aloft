@@ -14,7 +14,7 @@
 <meta name="theme-color" content="#eef1f4" id="tint">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <script>try{if(localStorage.getItem("aloft-theme")==="night")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
-<link rel="stylesheet" href="site.css?v=1797757329">
+<link rel="stylesheet" href="site.css?v=1797758560">
 </head>
 <body>
 
@@ -119,7 +119,7 @@
   </div>
 </footer>
 
-<script src="site.js?v=1797757329"></script>
+<script src="site.js?v=1797758560"></script>
 <script>
 // The shop. Paddle's own script is fetched only when Aloft Pro is on sale, which is when
 // this page was published with a token, the account it belongs to, and the prices of at
@@ -135,6 +135,8 @@
     value = (value || '').trim();
     return value.indexOf('__') === 0 ? '' : value;
   }
+  var service = ((doc.querySelector('meta[name="aloft-service"]') || {}).content || '').replace(/\/+$/, '');
+  if (service.indexOf('__') === 0) service = '';
   var told = doc.querySelector('meta[name="aloft-paddle"]');
   var token = filled(told ? told.getAttribute('content') : '');
   var account = filled(told ? told.getAttribute('data-env') : '');
@@ -287,6 +289,13 @@
   function heard(event) {
     if (!event || event.name !== 'checkout.completed') return;
     var payment = (event.data || {}).transaction_id || '';
+    // The address the key is emailed to, as Paddle's checkout has it. Paddle tells Aloft's
+    // service of a buyer only when it first meets one, so the page says it too; the
+    // service uses it only if Paddle has not. Sent in a way that outlives this page.
+    var buyer = ((event.data || {}).customer || {}).email || '';
+    if (service && buyer && /^txn_[a-z0-9]{10,60}$/.test(payment)) {
+      try { navigator.sendBeacon(service + '/v1/purchase', JSON.stringify({ txn: payment, email: String(buyer) })); } catch (error) { /* the key is on the next page all the same */ }
+    }
     var on = /\.html$/.test(location.pathname) ? 'welcome.html' : 'welcome';
     // A name this page cannot read still says "paid", so the next page does not say nothing happened.
     on += '?paid=' + (/^txn_[a-z0-9]{10,60}$/.test(payment) ? payment : 'unknown') + (install ? '&app=1' : '');
