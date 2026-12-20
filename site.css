@@ -891,6 +891,15 @@ html[data-theme="dark"] .plan.pro { box-shadow: inset 0 0 0 1px rgba(128, 230, 2
 .plan.pro li { border-color: var(--on-line); color: var(--on-second); }
 .plan.pro li [data-icon] { color: var(--holo); }
 .note { margin-top: 18px; font-size: 14.5px; color: var(--on-third); }
+/* How Aloft Pro is come by, on the first page: the word about the beta, or the way to the
+   shop. Which one is decided when the site is published (release.sh takes the other line
+   out and writes data-shop). A page opened straight from the folder shows the first. */
+[data-when="open"] { display: none; }
+html[data-shop="open"] [data-when="open"] { display: revert; }
+html[data-shop="open"] [data-when="closed"] { display: none; }
+.plan .buy { flex-wrap: wrap; align-items: center; gap: 14px 20px; margin-top: 28px; }
+html[data-shop="open"] .plan .buy { display: flex; }
+.plan .buy .terms { font-size: 14.5px; color: var(--on-third); }
 
 /* The last word: the same sky, and the same button. */
 main > section.last { max-width: none; padding: 0 14px; }

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-shop="closed">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <script>try{if(localStorage.getItem("aloft-theme")==="night")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
-<link rel="stylesheet" href="site.css?v=1797758560">
+<link rel="stylesheet" href="site.css?v=1797762745">
 </head>
 <body>
 
@@ -260,7 +260,10 @@
         <li><span data-icon="check"></span><span>As many connections as you like</span></li>
         <li><span data-icon="check"></span><span>Claude Code in the island: sessions, Allow and Deny, limits</span></li>
       </ul>
-      <p class="note">During the beta, Pro comes by key. Whoever invited you has one for you: paste it in Settings, AI.</p>
+      <!-- How Aloft Pro is come by. Only one of the next two lines is published: release.sh
+           keeps "closed" until the shop sells for real, and "open" from then on. Each must
+           stay on one line. The same goes for the two lines under "Is it free?" below. -->
+      <p class="note" data-when="closed">During the beta, Pro comes by key. Whoever invited you has one for you: paste it in Settings, AI.</p>
     </div>
   </div>
 </section>
@@ -274,7 +277,9 @@
   <div class="asks">
     <details>
       <summary>Is it free?</summary>
-      <div class="say"><p>The island is free: its readings, the glance, the banners, everything on your Mac, and three connections to other services. Aloft Pro adds the assistant, Claude Code in the island and as many connections as you like, for $29 a year or $3.99 a month. During the beta, Pro comes by key from whoever invited you.</p></div>
+      <div class="say"><p>The island is free: its readings, the glance, the banners, everything on your Mac, and three connections to other services. Aloft Pro adds the assistant, Claude Code in the island and as many connections as you like, for $29 a year or $3.99 a month.
+        <span data-when="closed">During the beta, Pro comes by key from whoever invited you.</span>
+      </p></div>
     </details>
     <details>
       <summary>Why a line in Terminal, and not a download?</summary>
@@ -369,6 +374,6 @@
   </form>
 </dialog>
 
-<script src="site.js?v=1797758560"></script>
+<script src="site.js?v=1797762745"></script>
 </body>
 </html>
