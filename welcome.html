@@ -14,7 +14,7 @@
 <meta name="theme-color" content="#eef1f4" id="tint">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <script>try{if(localStorage.getItem("aloft-theme")==="night")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
-<link rel="stylesheet" href="site.css?v=1797607225">
+<link rel="stylesheet" href="site.css?v=1797757329">
 </head>
 <body>
 
@@ -51,11 +51,14 @@
 
 <section id="done">
   <h1>Welcome to Aloft Pro</h1>
-  <p class="first" id="doneSays" aria-live="polite">Your payment went through. Fetching your key.</p>
-  <div class="keybox" id="keybox" hidden>
-    <code id="key"></code>
-    <button type="button" class="soft" id="copyKey">Copy</button>
+  <p class="first" id="doneSays" aria-live="polite">Payment received. Your key is being made.</p>
+  <!-- The box is there from the first moment, with the key's shape in it, so the wait
+       has something to look at and nothing jumps when the key comes. -->
+  <div class="keybox making" id="keybox" aria-busy="true">
+    <code id="key" aria-label="Your licence key is being made"><span>ALOFT</span><b></b><b></b><b></b></code>
+    <button type="button" class="soft" id="copyKey" disabled><i class="ring" aria-hidden="true"></i><span>Making</span></button>
   </div>
+  <p class="fine" id="sent" aria-live="polite">It usually takes a few seconds. Leave this page open.</p>
   <div id="how" hidden>
     <h2>Switch Pro on</h2>
     <ol>
@@ -79,9 +82,11 @@
   </div>
 </footer>
 
-<script src="site.js?v=1797607225"></script>
+<script src="site.js?v=1797757329"></script>
 <script>
-// After paying: the key, asked for by the payment's name until it is there.
+// After paying: the key, the moment there is one. Paddle tells Aloft's service of a
+// payment a few seconds after the buyer sees it go through; the service holds this page's
+// question until then, so nothing is asked again and again and the key is not a moment late.
 (function () {
   'use strict';
   var doc = document;
@@ -94,38 +99,68 @@
   var fromApp = asked.get('app') === '1';
   var help = 'Write to support@helloaloft.com from the address you paid with, and your key will be sent to you.';
 
+  // The wait is over, one way or the other: the box stops moving.
+  function settle(words) {
+    $('keybox').classList.remove('making');
+    $('keybox').removeAttribute('aria-busy');
+    if (words) { $('doneSays').textContent = words; $('keybox').hidden = true; $('sent').hidden = true; }
+  }
+
   if (!payment) {
     // Sent here by the checkout, but without the payment's name: the money is taken, so say so.
-    if (asked.has('paid')) { $('doneSays').textContent = 'Your payment went through, but this page could not tell which one it was. ' + help; return; }
+    if (asked.has('paid')) { settle('Your payment went through, but this page could not tell which one it was. ' + help); return; }
     $('done').hidden = true;
     $('none').hidden = false;
     return;
   }
-  if (!service) { $('doneSays').textContent = 'Your payment went through, but this page cannot fetch your key. ' + help; return; }
+  if (!service) { settle('Your payment went through, but this page cannot fetch your key. ' + help); return; }
 
-  var tries = 0;
+  var began = Date.now(), over = false;
   function show(reply) {
+    over = true;
     $('key').textContent = reply.key;
-    $('keybox').hidden = false;
+    $('key').removeAttribute('aria-label');
+    $('copyKey').textContent = 'Copy';
+    $('copyKey').disabled = false;
+    settle('');
+    $('keybox').classList.add('made');
     $('how').hidden = false;
     $('doneSays').textContent = fromApp
-      ? 'Aloft Pro is yours. Go back to Aloft: it switches Pro on by itself within a minute. This is your key, to keep:'
+      ? 'Aloft Pro is yours. Go back to Aloft: it switches Pro on by itself in a few seconds. This is your key, to keep:'
       : 'Aloft Pro is yours. This is your key:';
+    var more = [];
+    if (reply.test) more.push('This was a test purchase: nothing was charged, and the key works for one day.');
+    if (reply.sentTo) more.push((reply.mailed ? 'It was also emailed to ' : 'It is also on its way by email to ') + reply.sentTo + '.');
+    $('sent').textContent = more.join(' ');
+    $('sent').hidden = !more.length;
   }
-  function again() {
-    if (tries === 20) $('doneSays').textContent = 'Your payment went through. The key is taking longer than usual: leave this page open. If it does not come, ' + help.charAt(0).toLowerCase() + help.slice(1);
-    // Every two seconds for the first minute, then every ten for another five.
-    if (tries < 30) setTimeout(ask, 2000); else if (tries < 60) setTimeout(ask, 10000);
+  // What the wait says, as it grows longer.
+  function patience() {
+    if (over) return;
+    var gone = (Date.now() - began) / 1000;
+    if (gone > 45) $('sent').textContent = 'This is taking longer than usual. Your payment is safe: leave this page open, and if the key does not come, write to support@helloaloft.com from the address you paid with.';
+    else if (gone > 8) $('sent').textContent = 'Still making it. Paddle is telling Aloft about your payment, which can take a little while.';
+  }
+  var ticking = setInterval(patience, 1000);
+  function again(after) {
+    // For six minutes; then it is for a person to look at.
+    if (Date.now() - began > 360000) {
+      clearInterval(ticking);
+      settle('Your payment went through, but the key has not come to this page. ' + help);
+      return;
+    }
+    setTimeout(ask, after);
   }
   function ask() {
-    tries += 1;
-    fetch(service + '/v1/purchase?txn=' + encodeURIComponent(payment), { cache: 'no-store' })
+    var sent = Date.now();
+    fetch(service + '/v1/purchase?wait=1&txn=' + encodeURIComponent(payment), { cache: 'no-store' })
       .then(function (reply) { return reply.json(); })
       .then(function (reply) {
-        if (reply && reply.ready && reply.key) return show(reply);
-        again();
+        if (reply && reply.ready && reply.key) { clearInterval(ticking); return show(reply); }
+        // A service that answered at once did not wait: give it two seconds before the next.
+        again(Date.now() - sent < 1500 ? 2000 : 250);
       })
-      .catch(again);
+      .catch(function () { again(2500); });
   }
   $('copyKey').addEventListener('click', function () {
     var key = $('key').textContent;

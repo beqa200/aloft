@@ -986,12 +986,29 @@ html[data-theme="dark"] .foot { box-shadow: inset 0 0 0 1px rgba(var(--foam-rgb)
 .keybox[hidden] { display: none; }
 .keybox code { font: 600 clamp(1rem, 3.7vw, 1.45rem)/1.25 var(--code); letter-spacing: 0.03em; color: var(--glow); overflow-wrap: anywhere; -webkit-user-select: all; user-select: all; }
 .keybox .soft { height: 44px; padding: 0 20px; border: 0; background: rgba(var(--foam-rgb), 0.14); color: var(--on-first); box-shadow: none; cursor: pointer; }
+.keybox .soft:disabled { cursor: default; color: rgba(var(--foam-rgb), 0.62); }
+.keybox .soft { display: inline-flex; align-items: center; gap: 9px; }
+.keybox .ring { width: 15px; height: 15px; border-radius: 50%; border: 2px solid rgba(var(--foam-rgb), 0.22); border-top-color: var(--glow); animation: ring 0.8s linear infinite; }
+@keyframes ring { to { transform: rotate(360deg); } }
+/* While the key is being made: its shape, breathing. ALOFT and three groups of five. */
+.keybox.making code { display: flex; align-items: center; gap: 0.5ch; -webkit-user-select: none; user-select: none; }
+.keybox.making code span { opacity: 0.55; }
+.keybox.making code b { display: block; width: 5.6ch; height: 0.95em; border-radius: 7px; background: rgba(var(--foam-rgb), 0.3); animation: making 1.15s ease-in-out infinite; }
+.keybox.making code b:nth-of-type(2) { animation-delay: 0.16s; }
+.keybox.making code b:nth-of-type(3) { animation-delay: 0.32s; }
+@keyframes making { 0%, 100% { opacity: 0.35; transform: scaleY(0.82); } 45% { opacity: 1; transform: scaleY(1); } }
+.keybox.made code { animation: made 0.5s cubic-bezier(0.2, 0.9, 0.3, 1); }
+@keyframes made { from { opacity: 0; transform: translateY(6px); } }
+.shop .keybox + .fine { margin-top: 14px; }
 .page ol { margin-top: 14px; padding-left: 22px; color: var(--ink-2); }
 @media (max-width: 820px) {
   .shop .plans { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) {
   .shop .plan .price .cost.waiting { animation: none; }
+  .keybox.making code b { animation: none; opacity: 0.7; }
+  .keybox .ring { animation-duration: 2.4s; }
+  .keybox.made code { animation: none; }
 }
 
 /* An address that leads nowhere. */
