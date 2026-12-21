@@ -154,6 +154,24 @@ html[data-past][data-theme="dark"] .bar { background: rgba(12, 13, 17, 0.8); }
 .menus a { padding: 8px 12px; border-radius: 999px; font: 600 14.5px/1 var(--plain); color: inherit; text-decoration: none; opacity: 0.92; transition: background 0.15s, opacity 0.15s; }
 .menus a:hover { background: rgba(255, 255, 255, 0.18); opacity: 1; }
 html[data-past] .menus a:hover { background: rgba(var(--tint), 0.07); }
+/* Beside "Pricing", while the shop sells: there is a Pro, and what it starts at. */
+.menus .tag { display: none; margin: -4px -4px -4px 8px; padding: 4px 8px; border-radius: 999px; background: var(--glow); color: #06231f; font: 800 11.5px/1 var(--display); letter-spacing: 0.01em; vertical-align: 1px; }
+html[data-shop="open"] .menus .tag { display: inline-block; }
+html[data-past]:not([data-theme="dark"]) .menus .tag { background: var(--ink); color: var(--page); }
+/* It asks to be seen: a light crosses it every few seconds, and a ring breathes out of
+   it. The same on the badge's "Pro" where the menu is not shown. */
+.menus .tag, .probadge b { position: relative; overflow: hidden; isolation: isolate; }
+.menus a { display: inline-flex; align-items: center; }
+.menus .tag::after, .probadge b::after { content: ""; position: absolute; z-index: 1; top: 0; bottom: 0; left: 0; width: 46%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.85), transparent); transform: translateX(-130%) skewX(-18deg); pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .menus .tag::after, .probadge b::after { animation: glint 4.2s ease-in-out 1.2s infinite; }
+  .menus .tag { animation: ringout 4.2s ease-out 1.2s infinite; }
+  html[data-past]:not([data-theme="dark"]) .menus .tag { animation-name: ringout-ink; }
+  html[data-past]:not([data-theme="dark"]) .menus .tag::after { background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.4), transparent); }
+}
+@keyframes glint { 0% { transform: translateX(-130%) skewX(-18deg); } 22%, 100% { transform: translateX(330%) skewX(-18deg); } }
+@keyframes ringout { 0% { box-shadow: 0 0 0 0 rgba(194, 245, 240, 0.7); } 30%, 100% { box-shadow: 0 0 0 9px rgba(194, 245, 240, 0); } }
+@keyframes ringout-ink { 0% { box-shadow: 0 0 0 0 rgba(var(--tint), 0.38); } 30%, 100% { box-shadow: 0 0 0 9px rgba(var(--tint), 0); } }
 .mode { display: grid; place-items: center; width: 34px; height: 34px; margin: 0 4px; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; transition: background 0.15s; }
 .mode:hover { background: rgba(255, 255, 255, 0.18); }
 html[data-past] .mode:hover { background: rgba(var(--tint), 0.07); }
@@ -721,6 +739,9 @@ html[data-theme="dark"] .lid { box-shadow: inset 0 0 0 1px rgba(var(--foam-rgb),
    the window is (a short window makes the screen narrow too), they are two rows of five
    to press, with the hour's sentence over them. */
 .film { container: film / inline-size; }
+/* In a short window the hours under the film stand in two rows, which takes more room:
+   the picture is a little smaller there, so the whole of it, hours and all, fits on screen. */
+@media (max-height: 742px) and (min-width: 821px) { .film { max-width: max(520px, calc((100vh - 336px) * 1.7778)); } }
 @container film (max-width: 899px) {
   .reelbar { grid-template-areas: "knob saying full" "rail rail rail"; align-items: center; gap: 16px 14px; margin-top: 18px; }
   .saying { display: block; min-height: 2.7em; font-size: 15.5px; line-height: 1.35; color: var(--ink-2); text-align: center; text-wrap: balance; align-content: center; }
@@ -924,6 +945,26 @@ html[data-theme="dark"] .plan.pro { box-shadow: inset 0 0 0 1px rgba(128, 230, 2
 .plan.pro li { border-color: var(--on-line); color: var(--on-second); }
 .plan.pro li [data-icon] { color: var(--holo); }
 .note { margin-top: 18px; font-size: 14.5px; color: var(--on-third); }
+/* The prices on the first page. Free is the plain card; Pro is the one that glows: a
+   light from above, a ring, and its name in the island's own colour. */
+section#plans .plans { gap: 20px; align-items: stretch; }
+section#plans .plan { position: relative; }
+section#plans .plan h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; min-height: 26px; font: 700 1.05rem/1.2 var(--plain); letter-spacing: -0.005em; }
+section#plans .plan .price { margin-top: 14px; }
+section#plans .plan .price span { margin-left: 0.15em; font-size: 0.42em; }
+section#plans .plan .gist { margin-top: 12px; min-height: 3em; font-size: 16px; line-height: 1.5; color: var(--ink-2); text-wrap: pretty; }
+section#plans .plan ul { margin-top: 20px; }
+section#plans .plan li { gap: 13px; padding: 13px 0; }
+section#plans .plan li [data-icon] { display: grid; place-items: center; width: 22px; height: 22px; margin-top: 1px; border-radius: 50%; background: rgba(var(--tint), 0.08); }
+section#plans .plan li [data-icon] svg { width: 11px; height: 11px; stroke-width: 2.2; }
+section#plans .plan.pro { background: radial-gradient(120% 62% at 50% 0%, rgba(128, 230, 219, 0.16), transparent 64%), var(--abyss); box-shadow: 0 0 0 1px rgba(128, 230, 219, 0.24), 0 50px 90px -40px rgba(4, 22, 20, 0.7); }
+html[data-theme="dark"] section#plans .plan.pro { box-shadow: 0 0 0 1px rgba(128, 230, 219, 0.36), 0 50px 90px -40px rgba(0, 0, 0, 0.9); }
+section#plans .plan.pro h3 { color: var(--holo); }
+section#plans .plan.pro .with { padding: 5px 10px; border-radius: 999px; background: rgba(128, 230, 219, 0.14); box-shadow: inset 0 0 0 1px rgba(128, 230, 219, 0.3); color: var(--glow); font: 700 12.5px/1 var(--display); letter-spacing: 0.01em; white-space: nowrap; }
+section#plans .plan.pro .gist { color: var(--on-second); }
+section#plans .plan.pro .gist b { color: var(--glow); font-weight: 700; }
+section#plans .plan.pro li [data-icon] { background: rgba(128, 230, 219, 0.16); }
+section#plans .plan.pro li:first-child { color: var(--on-first); font-weight: 600; }
 /* How Aloft Pro is come by, on the first page: the word about the beta, or the way to the
    shop. Which one is decided when the site is published (release.sh takes the other line
    out and writes data-shop). A page opened straight from the folder shows the first. */
@@ -932,7 +973,29 @@ html[data-shop="open"] [data-when="open"] { display: revert; }
 html[data-shop="open"] [data-when="closed"] { display: none; }
 .plan .buy { flex-wrap: wrap; align-items: center; gap: 14px 20px; margin-top: 28px; }
 html[data-shop="open"] .plan .buy { display: flex; }
+/* Under the download and what is free, a small badge: there is a Pro, what it adds, what
+   it costs. A press goes to the prices. */
+.probadge { align-items: center; gap: 10px; height: 36px; margin-top: 16px; padding: 0 14px 0 5px; border-radius: 999px; background: rgba(8, 14, 44, 0.38); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2); color: #fff; font: 600 14.5px/1 var(--plain); text-decoration: none; white-space: nowrap; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); transition: background-color 0.2s ease, transform 0.25s var(--settle); }
+html[data-shop="open"] .probadge { display: inline-flex; }
+.probadge:hover { background: rgba(8, 14, 44, 0.52); transform: translateY(-1px); }
+.probadge b { display: grid; place-items: center; height: 26px; padding: 0 11px; border-radius: 999px; background: var(--glow); color: #06231f; font: 800 13px/1 var(--display); letter-spacing: 0.01em; }
+.probadge i { width: 7px; height: 7px; margin-left: -2px; border-top: 1.8px solid currentColor; border-right: 1.8px solid currentColor; transform: rotate(45deg); opacity: 0.8; transition: transform 0.25s var(--settle); }
+.probadge:hover i { transform: translateX(2px) rotate(45deg); }
+/* Where the header shows its menu, the tag beside "Pricing" says it, and this is not said twice. */
+@media (min-width: 1320px) { html[data-shop="open"] .sky .probadge { display: none; } }
+@media (max-width: 420px) { .probadge { gap: 8px; height: 34px; padding-right: 12px; font-size: 13px; } .probadge b { height: 24px; padding: 0 9px; font-size: 12px; } }
+@media (max-width: 370px) { .probadge { gap: 7px; padding-right: 10px; } .probadge span { font-size: 12px; letter-spacing: -0.01em; } }
+@media (max-width: 335px) { .probadge span { font-size: 11px; } }
 .plan .buy .terms { font-size: 14.5px; color: var(--on-third); }
+/* The free one is taken there and then: its button stands where Pro's does. */
+.plans .plan { display: flex; flex-direction: column; }
+.plans .plan .buy, .plans .plan .takeit { flex-direction: column; flex-wrap: nowrap; align-items: flex-start; gap: 14px; margin-top: auto; padding-top: 28px; }
+.plan .takeit { display: flex; }
+/* Room for two lines under each button, so the two stay level and nothing moves when the
+   line under the free one says what comes next. */
+.plans .plan .terms { min-height: 3em; line-height: 1.5; }
+.plan .takeit .terms { font-size: 14.5px; color: var(--ink-3); }
+.plan .takeit .terms.told { color: var(--ink); font-weight: 600; }
 
 /* The last word: the same sky, and the same button. */
 main > section.last { max-width: none; padding: 0 14px; }
@@ -953,12 +1016,6 @@ main > section.last { max-width: none; padding: 0 14px; }
 .finale .cmdline { margin-top: 24px; }
 .finale .fits { display: table; margin: 10px auto 0; padding: 7px 15px; border-radius: 999px; font-size: 14px; }
 .finale .fits.told { font-weight: 600; }
-/* The Terminal line, quietly under the download, for those who would rather. */
-.alt { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin-top: 22px; font-size: 13.5px; color: rgba(255, 255, 255, 0.82); }
-.alt[hidden] { display: none; }
-.alt .cmd { padding: 6px 12px; font-size: 12.5px; }
-.alt .copy { height: 30px; padding: 0 13px; border: 0; border-radius: 999px; background: rgba(255, 255, 255, 0.18); color: #fff; font: 700 13px/1 var(--display); cursor: pointer; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
-.alt .copy:hover { background: rgba(255, 255, 255, 0.28); }
 
 .steps { list-style: none; counter-reset: step; max-width: 1104px; margin: clamp(64px, 8vw, 104px) auto 0; padding: 0 14px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 40px; }
 .steps li { counter-increment: step; font-size: 16px; color: var(--ink-2); }
@@ -1200,6 +1257,7 @@ body.buying #choosing > h1, body.buying #choosing .first, body.buying #choosing 
 .sky h1 span { display: block; animation: come 0.8s var(--settle) 0.06s both; }
 .sky h1 span + span { animation-delay: 0.14s; }
 .sky .sub { animation: come 0.8s var(--settle) 0.24s both; }
+
 .sky .getit { animation: come 0.8s var(--settle) 0.32s both; }
 .desk { animation: rise 1s var(--settle) 0.42s both; }
 .sky .file { animation: rise 1s var(--settle) 0.6s both; }

@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <script>try{if(localStorage.getItem("aloft-theme")==="night")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
-<link rel="stylesheet" href="site.css?v=1797883146">
+<link rel="stylesheet" href="site.css?v=1797886882">
 </head>
 <body>
 
@@ -36,7 +36,7 @@
   <div class="group">
     <nav class="menus" aria-label="More sections">
       <a href="#connectors">Connectors</a>
-      <a href="#plans">Pricing</a>
+      <a href="#plans">Pricing<span class="tag">Pro from $3.99</span></a>
     </nav>
     <button type="button" class="mode" id="mode" aria-label="Show the page by night"><span data-icon="moon"></span></button>
     <a class="get" href="#install"><span class="eyes" aria-hidden="true"><i></i><i></i></span>Download</a>
@@ -65,13 +65,15 @@
   <div class="night" aria-hidden="true"></div>
   <div class="lift">
     <h1><span>Your whole working day,</span> <span>in your Mac's notch.</span></h1>
-    <p class="sub">Aloft keeps watch over your meetings, messages and tasks, and over Claude Code and pull requests if you write code. Ask its AI assistant anything, or press Brief me.</p>
+    <p class="sub">Stop switching apps to find out what needs you. Your meetings, messages, tasks and code sit at the top of your screen, and an AI assistant briefs you in one press.</p>
     <div class="getit">
       <div class="cta">
         <a class="go bright dl" href="https://github.com/beqa200/aloft/releases/latest/download/Aloft.dmg"><span class="eyes" aria-hidden="true"><i></i><i></i></span><span class="stack"><span class="a">Download for Mac</span><span class="b" aria-hidden="true">Downloading</span></span></a>
-        <a class="soft" href="#install">How it installs</a>
+        <a class="soft" href="#day" id="watch">Show me Aloft</a>
       </div>
       <p class="fits" data-rest="Free to start. No account, no card. For Macs with an Apple chip and macOS 13 or later.">Free to start. No account, no card. For Macs with an Apple chip and macOS 13 or later.</p>
+      <!-- That there is a Pro, and what it costs: a badge under what is free. Published only while the shop sells; it must stay on one line. -->
+      <a class="probadge" href="#plans" data-when="open"><b>Pro</b><span>Add the AI assistant, from $3.99 a month</span><i aria-hidden="true"></i></a>
     </div>
   </div>
 
@@ -102,8 +104,8 @@
   <p class="lede">From the morning brief to the evening total, in 75 seconds.<span id="pickHour" hidden> Pick an hour, or drag the sun to any moment.</span></p>
   <div class="film" id="film" data-state="rest" data-length="75.7">
     <div class="lid">
-      <video id="reel" poster="day.jpg?v=1797883146" preload="none" muted playsinline controls aria-label="A film of one working day with Aloft. 75 seconds, without sound.">
-        <source src="day.mp4?v=1797883146" type="video/mp4">
+      <video id="reel" poster="day.jpg?v=1797886882" preload="none" muted playsinline controls aria-label="A film of one working day with Aloft. 75 seconds, without sound.">
+        <source src="day.mp4?v=1797886882" type="video/mp4">
       </video>
       <button type="button" class="go bright roll" id="roll" hidden><span class="mark" id="rollMark"></span><span id="rollSays">Play the film</span></button>
     </div>
@@ -243,23 +245,28 @@
 
 <section id="plans">
   <h2>The island is free</h2>
+  <p class="lede">Use it free for as long as you like. Add Pro when you want the AI assistant.</p>
   <div class="plans">
     <div class="plan">
       <h3>Aloft</h3>
       <p class="price">Free</p>
+      <p class="gist">The island, and everything on your Mac. No time limit.</p>
       <ul>
-        <li><span data-icon="check"></span><span>The island: its readings, the glance, the banners and the pages you switch on</span></li>
-        <li><span data-icon="check"></span><span>Three connections to other services on at once, and swapping is always possible</span></li>
-        <li><span data-icon="check"></span><span>Everything on this Mac, never counted: file shelf, screenshots, downloads, clipboard history, terminal, projects, ports, processes, focus, quick answers</span></li>
+        <li><span data-icon="check"></span><span>The island: live readings, the glance, banners and the pages you switch on</span></li>
+        <li><span data-icon="check"></span><span>Three connections to other services at once, and you can swap them any time</span></li>
+        <li><span data-icon="check"></span><span>Everything on this Mac, never counted: file shelf, screenshots, downloads, clipboard history, terminal, focus and more</span></li>
         <li><span data-icon="check"></span><span>Eight themes, and one in your own colour</span></li>
       </ul>
+      <p class="takeit"><a class="go dl" href="https://github.com/beqa200/aloft/releases/latest/download/Aloft.dmg"><span class="eyes" aria-hidden="true"><i></i><i></i></span><span class="stack"><span class="a">Download for Mac</span><span class="b" aria-hidden="true">Downloading</span></span></a><span class="terms" data-rest="No account, no card.">No account, no card.</span></p>
     </div>
     <div class="plan pro">
-      <h3>Aloft Pro</h3>
-      <p class="price">$29 a year <span>or $3.99 a month</span></p>
+      <h3>Aloft Pro <span class="with">With the AI assistant</span></h3>
+      <p class="price">$29 <span>a year</span></p>
+      <p class="gist">Or $3.99 a month. By the year it comes to $2.42 a month, <b>39% less</b>.</p>
       <ul>
-        <li><span data-icon="check"></span><span>The assistant: Brief me, your questions, speaking up on its own</span></li>
-        <li><span data-icon="check"></span><span>Translate and explain, action items, pull requests grouped by topic</span></li>
+        <li><span data-icon="check"></span><span>Everything in the free island</span></li>
+        <li><span data-icon="check"></span><span>The assistant: Brief me, your questions, and a word when something needs you</span></li>
+        <li><span data-icon="check"></span><span>Translate and explain any text, action items, pull requests grouped by topic</span></li>
         <li><span data-icon="check"></span><span>As many connections as you like</span></li>
         <li><span data-icon="check"></span><span>Claude Code in the island: sessions, Allow and Deny, limits</span></li>
       </ul>
@@ -286,7 +293,7 @@
     </details>
     <details>
       <summary>Is it safe to install?</summary>
-      <div class="say"><p>Yes. Aloft is signed with an Apple Developer ID, and Apple checks every version before it is released, so your Mac opens it without a warning. If you prefer Terminal, the line under the last download button gets the same app from GitHub, checks it, and puts it in Applications. You can <a href="install.sh">read the script</a> first; it is short.</p></div>
+      <div class="say"><p>Yes. Aloft is signed with an Apple Developer ID, and Apple checks every version before it is released, so your Mac opens it without a warning.</p></div>
     </details>
     <details>
       <summary>Does it work on a Mac without a notch?</summary>
@@ -321,8 +328,6 @@
         <a class="go bright dl" href="https://github.com/beqa200/aloft/releases/latest/download/Aloft.dmg"><span class="eyes" aria-hidden="true"><i></i><i></i></span><span class="stack"><span class="a">Download for Mac</span><span class="b" aria-hidden="true">Downloading</span></span></a>
       </div>
       <p class="fits" data-rest="Free to start. No account, no card. For Macs with an Apple chip and macOS 13 or later.">Free to start. No account, no card. For Macs with an Apple chip and macOS 13 or later.</p>
-      <!-- For people who would rather use Terminal: the same app, by one line. -->
-      <p class="alt"><span>Or in Terminal:</span> <code class="cmd">curl -fsSL https://helloaloft.com/install.sh | sh</code> <button type="button" class="copy">Copy</button></p>
     </div>
   </div>
 
@@ -378,6 +383,6 @@
   </form>
 </dialog>
 
-<script src="site.js?v=1797883146"></script>
+<script src="site.js?v=1797886882"></script>
 </body>
 </html>

@@ -996,7 +996,7 @@
   // Getting Aloft. On a Mac the button downloads it: it says so, the line under it says
   // what to do next, and the island is pleased. On a phone, where a Mac app cannot be
   // installed, it sends the page to the visitor's Mac by the phone's own share sheet
-  // (AirDrop, a message, a note), and the Terminal line, of no use there, is not shown.
+  // (AirDrop, a message, a note).
   var ua = navigator.userAgent || '';
   var aMac = /Macintosh/.test(ua) && !(navigator.maxTouchPoints > 1);
   var phone = !aMac && typeof navigator.share === 'function' && window.matchMedia('(pointer: coarse)').matches;
@@ -1004,10 +1004,11 @@
   // Kept in this browser only: the page after buying Aloft Pro then knows not to ask for
   // the install again.
   var gotIt = function () { try { window.localStorage.setItem('aloft-got', '1'); } catch (error) { /* then it asks */ } };
-  Array.prototype.forEach.call(doc.querySelectorAll('.getit'), function (box) {
+  // Each download button, with the line beside or under it that says what comes next: the
+  // two large ones, and the one on the free plan.
+  Array.prototype.forEach.call(doc.querySelectorAll('.getit, .takeit'), function (box) {
     var button = box.querySelector('.dl');
-    var note = box.querySelector('.fits');
-    var alt = box.querySelector('.alt');
+    var note = box.querySelector('[data-rest]');
     var back = 0;
     if (!button || !note) return;
     note.setAttribute('role', 'status');
@@ -1022,10 +1023,9 @@
       setTimeout(function () { button.classList.remove('done'); }, 2400);
     };
     if (phone) {
-      if (alt) alt.hidden = true;
       button.querySelector('.a').textContent = 'Send it to my Mac';
       button.querySelector('.b').textContent = 'Sent';
-      note.textContent = 'Aloft is a Mac app. Send this page to your Mac and download it there: it is free to start.';
+      note.textContent = box.classList.contains('takeit') ? 'Aloft is a Mac app: download it there.' : 'Aloft is a Mac app. Send this page to your Mac and download it there: it is free to start.';
       note.setAttribute('data-rest', note.textContent);
       button.addEventListener('click', function (event) {
         event.preventDefault();
@@ -1047,32 +1047,6 @@
       if (state !== 'closed') setState('closed');
       feel('happy', 2200);
       say('Downloading. Drag me into Applications.');
-    });
-
-    // The Terminal line, for those who would rather.
-    var copy = alt && alt.querySelector('.copy');
-    var line = alt && alt.querySelector('.cmd');
-    if (!copy || !line) return;
-    copy.addEventListener('click', function () {
-      function done() {
-        used(true);
-        tally('copy');
-        gotIt();
-        copy.textContent = 'Copied';
-        setTimeout(function () { copy.textContent = 'Copy'; }, 2400);
-        tellNote('Copied. Open Terminal, paste it, and press Return.');
-        feel('happy', 2200);
-      }
-      function byHand() {
-        var range = doc.createRange();
-        range.selectNodeContents(line);
-        var chosen = window.getSelection();
-        chosen.removeAllRanges();
-        chosen.addRange(range);
-        try { if (doc.execCommand('copy')) done(); } catch (error) { /* the line stays selected, to copy by hand */ }
-      }
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(line.textContent).then(done, byHand);
-      else byHand();
     });
   });
 
@@ -1550,6 +1524,24 @@
       }
     };
     roll.addEventListener('click', press);
+    // "Show me Aloft" at the top of the page: the page goes down to it, and it plays.
+    var watch = $('watch');
+    if (watch) watch.addEventListener('click', function (event) {
+      event.preventDefault();
+      // To where the whole film shows, its buttons and hours too: in the middle of what
+      // is left of the window under the header, or its top under the header if it is
+      // taller than that.
+      var box = film.getBoundingClientRect();
+      var head = ($('bar') || {}).offsetHeight || 44;
+      var room = window.innerHeight - head;
+      var gap = box.height + 16 <= room ? (room - box.height) / 2 : 10;
+      window.scrollTo({ top: Math.max(0, box.top + window.pageYOffset - head - gap), behavior: still ? 'auto' : 'smooth' });
+      if (reel.paused || reel.ended) {
+        if (reel.ended) reel.currentTime = 0;
+        held = false;
+        start();
+      }
+    });
     knob.addEventListener('click', press);
     // In the whole screen the browser's buttons are back, and a press is theirs.
     reel.addEventListener('click', function () { if (!reel.controls) press(); });

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-past data-page="welcome">
+<html lang="en" data-shop="open" data-past data-page="welcome">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,7 +14,7 @@
 <meta name="theme-color" content="#eef1f4" id="tint">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <script>try{if(localStorage.getItem("aloft-theme")==="night")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
-<link rel="stylesheet" href="site.css?v=1797883146">
+<link rel="stylesheet" href="site.css?v=1797886882">
 </head>
 <body>
 
@@ -29,7 +29,7 @@
   <div class="group">
     <nav class="menus" aria-label="More sections">
       <a href="index.html#connectors">Connectors</a>
-      <a href="index.html#plans">Pricing</a>
+      <a href="index.html#plans">Pricing<span class="tag">Pro from $3.99</span></a>
     </nav>
     <button type="button" class="mode" id="mode" aria-label="Show the page by night"><span data-icon="moon"></span></button>
     <a class="get" href="index.html#install"><span class="eyes" aria-hidden="true"><i></i><i></i></span>Download</a>
@@ -83,8 +83,7 @@
           <div class="unfold" id="installMore">
             <p>Download it, open Aloft.dmg, and drag Aloft into Applications. Then open it: the island appears at the top of your screen.</p>
             <p class="acts"><a class="go bright act" id="getApp" href="https://github.com/beqa200/aloft/releases/latest/download/Aloft.dmg">Download for Mac</a><button type="button" class="linkish" id="haveIt">I already have Aloft</button></p>
-            <p class="hint" id="cmdSays" role="status">Prefer Terminal? <button type="button" class="linkish" id="copyCmd">Copy the install line</button></p>
-            <code class="cmd" id="cmd" hidden>curl -fsSL https://helloaloft.com/install.sh | sh</code>
+            <p class="hint" id="cmdSays" role="status">Free, about 5 MB. For Macs with an Apple chip and macOS 13 or later.</p>
           </div>
           <p class="less" id="installLess" hidden><span id="installWhy">Aloft is already on this Mac.</span> <button type="button" class="linkish" id="showInstall">Show the install line</button></p>
         </div>
@@ -141,7 +140,7 @@
   </div>
 </footer>
 
-<script src="site.js?v=1797883146"></script>
+<script src="site.js?v=1797886882"></script>
 <script>
 // After paying: the key, the moment there is one. Paddle tells Aloft's service of a
 // payment a few seconds after the buyer sees it go through; the service holds this page's
@@ -191,7 +190,7 @@
   }
   function tick(step) { step.classList.add('done'); light(); }
   // Whether Aloft is on this Mac already: this browser remembers that Aloft was downloaded
-  // or the install line copied here, or that the visitor said so. Nothing about it leaves the browser.
+  // here, or that the visitor said so. Nothing about it leaves the browser.
   function remembered() { try { return window.localStorage.getItem('aloft-got') === '1'; } catch (error) { return false; } }
   function remember() { try { window.localStorage.setItem('aloft-got', '1'); } catch (error) { /* then it is for this page only */ } }
   function installed(why) {
@@ -226,14 +225,7 @@
     $('cmdSays').classList.add('told');
     $('haveIt').textContent = 'Done, Aloft is installed';
   });
-  $('copyCmd').addEventListener('click', function () {
-    copy($('cmd').textContent, $('cmd'), function () {
-      remember();
-      $('cmdSays').textContent = 'Copied. Open Terminal, paste it and press Return. When the island shows at the top of your screen, go on to step 2.';
-      $('cmdSays').classList.add('told');
-      $('haveIt').textContent = 'Done, Aloft is installed';
-    });
-  });
+
   $('haveIt').addEventListener('click', function () { remember(); installed('Aloft is on this Mac.'); });
   $('showInstall').addEventListener('click', function () {
     $('installMore').hidden = false;
