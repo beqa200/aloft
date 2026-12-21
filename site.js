@@ -1464,9 +1464,47 @@
     var turn = function () { paint(); turning = reel.paused || reel.ended ? 0 : requestAnimationFrame(turn); };
 
     var asked = 0;         // when the film was last asked to play
+    // The whole film, held in the page. The host sends the film only from its start (it
+    // does not answer a browser that asks for a part of it from the middle), and a film
+    // that is only streamed in from its start cannot be sent to a later moment. So the
+    // whole of it is fetched once, and the film plays from that copy, where every moment
+    // can be reached. Until it is there the film streams as before, and a moment asked
+    // for meanwhile is gone to the moment it arrives.
+    var held2 = null;       // the copy's address, once it is here
+    var fetching = null;
+    var swapping = false;   // the film is being moved over to the copy
+    var fetchWhole = function () {
+      if (held2 || fetching || !window.fetch || !window.URL || !URL.createObjectURL) return;
+      var source = reel.querySelector('source');
+      var address = (source && source.src) || reel.currentSrc;
+      if (!address) return;
+      fetching = window.fetch(address).then(function (reply) {
+        if (!reply.ok) throw new Error('film ' + reply.status);
+        return reply.blob();
+      }).then(function (blob) {
+        held2 = URL.createObjectURL(blob);
+        moveOver();
+      }, function () { fetching = null; });
+    };
+    var moveOver = function () {
+      if (!held2 || broken) return;
+      var playing = !reel.paused && !reel.ended;
+      var at = wanted >= 0 ? wanted : (reel.currentTime || 0);
+      swapping = playing;
+      if (at > 0.05) wanted = at;
+      reel.preload = 'auto';
+      reel.src = held2;
+      try { reel.load(); } catch (error) { /* setting src has asked for it */ }
+      if (playing) {
+        var going = reel.play();
+        if (going && going.catch) going.catch(function () { swapping = false; tell(reel.currentTime > 0 ? 'held' : 'rest'); });
+      }
+    };
+
     var start = function () {
       away = false;
       asked = Date.now();
+      fetchWhole();
       if (broken || spoiled) {
         // Asked for again from the beginning: the browser gave up on the first asking.
         broken = false;
@@ -1503,6 +1541,10 @@
     // film is asked for: it starts there.
     var to = function (time, andPlay) {
       time = Math.max(0, Math.min(whole() - 0.05, time));
+      fetchWhole();
+      // Streamed from its start, the film may not be able to go there yet: the moment is
+      // kept, and the film goes there when the whole of it is here.
+      if (!held2) wanted = time;
       if (reel.readyState < 1 || broken || spoiled) {
         wanted = time;
         held = false;
@@ -1560,7 +1602,7 @@
 
     reel.addEventListener('play', function () { tell(reel.readyState < 3 ? 'loading' : 'playing'); if (!turning) turn(); });
     var late = 0;
-    reel.addEventListener('playing', function () { clearTimeout(late); broken = false; tell('playing'); if (!turning) turn(); });
+    reel.addEventListener('playing', function () { clearTimeout(late); broken = false; swapping = false; tell('playing'); if (!turning) turn(); });
     // It ran out of film to show and is fetching more. Said only if it lasts: a jump to
     // another moment waits for an instant too, and that is not worth a word.
     reel.addEventListener('waiting', function () {
@@ -1568,9 +1610,11 @@
       late = setTimeout(function () { if (!broken && !reel.paused && !reel.ended && reel.readyState < 3) tell('loading'); }, 450);
     });
     // Scrolled away it only waits, and looks the same when the page comes back to it.
-    reel.addEventListener('pause', function () { clearTimeout(late); if (reel.ended || !away) tell(reel.ended ? 'over' : 'held'); paint(); });
+    reel.addEventListener('pause', function () { clearTimeout(late); if (swapping) return; if (reel.ended || !away) tell(reel.ended ? 'over' : 'held'); paint(); });
     reel.addEventListener('ended', function () { tell('over'); paint(); });
     reel.addEventListener('seeked', function () {
+      // It got there: nothing is waiting to be gone to any more.
+      if (wanted >= 0 && Math.abs(reel.currentTime - wanted) < 0.6) wanted = -1;
       // Dragged back from the end: it is a film to carry on with again.
       if (shownState === 'over' && !reel.ended && reel.currentTime < whole() - 0.2) tell('held');
       paint();
@@ -1621,7 +1665,7 @@
         var coming = new IntersectionObserver(function (entries) {
           if (!entries[entries.length - 1].isIntersecting) return;
           coming.disconnect();
-          if (reel.readyState === 0 && reel.paused) reel.preload = 'metadata';
+          fetchWhole();
         }, { rootMargin: '100% 0px' });
         coming.observe(film);
       };
