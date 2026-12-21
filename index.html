@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <script>try{if(localStorage.getItem("aloft-theme")==="night")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
-<link rel="stylesheet" href="site.css?v=1797849263">
+<link rel="stylesheet" href="site.css?v=1797856749">
 </head>
 <body>
 
@@ -72,7 +72,7 @@
         <a class="soft" href="#install">How it installs</a>
       </div>
       <code class="cmd hide">curl -fsSL https://helloaloft.com/install.sh | sh</code>
-      <p class="fits" data-rest="Free while Aloft is in beta. For Macs with an Apple chip and macOS 13 or later.">Free while Aloft is in beta. For Macs with an Apple chip and macOS 13 or later.</p>
+      <p class="fits" data-rest="Free to start. No account, no card. For Macs with an Apple chip and macOS 13 or later.">Free to start. No account, no card. For Macs with an Apple chip and macOS 13 or later.</p>
     </div>
   </div>
 
@@ -100,13 +100,18 @@
      Without the script the film has the browser's own buttons and the hours stay away. -->
 <section id="day">
   <h2>Watch one working day</h2>
-  <p class="lede">From the morning brief to the evening total, in 56 seconds.<span id="pickHour" hidden> Pick an hour to jump to it.</span></p>
-  <div class="film" id="film" data-state="rest">
+  <p class="lede">From the morning brief to the evening total, in 56 seconds.<span id="pickHour" hidden> Pick an hour to jump to it, or drag along the picture.</span></p>
+  <div class="film" id="film" data-state="rest" data-length="56.4">
     <div class="lid">
       <video id="reel" poster="day.jpg" preload="none" muted playsinline controls aria-label="A film of one working day with Aloft. 56 seconds, without sound.">
         <source src="day.mp4" type="video/mp4">
       </video>
       <button type="button" class="go bright roll" id="roll" hidden><span class="mark" id="rollMark"></span><span id="rollSays">Play the film</span></button>
+      <!-- The film in seconds, to drag: a line along the foot of the picture, and the time. -->
+      <div class="reelctl" id="reelctl" hidden>
+        <div class="scrub" id="scrub" role="slider" tabindex="0" aria-label="Where the film is. Drag, or use the arrow keys." aria-valuemin="0" aria-valuemax="56" aria-valuenow="0" aria-valuetext="0:00 of 0:56"><i></i><b></b></div>
+        <span class="clock" id="clock" aria-hidden="true">0:00 / 0:56</span>
+      </div>
     </div>
     <div class="reelbar" id="reelbar" hidden>
       <button type="button" class="knob" id="knob" aria-label="Play the film"></button>
@@ -229,7 +234,7 @@
 
 <section class="privacy">
   <h2>What it reads stays on your Mac</h2>
-  <p class="lede">Aloft is an app on your Mac, not a service you send your work to. Only two things pass through Aloft's own service: a question you ask the assistant, and the one-click Jira sign-in. It keeps none of either.</p>
+  <p class="lede">Aloft is an app on your Mac, not a service you send your work to. Only two things pass through Aloft's own service: a question you ask the assistant, and the one-time code when you sign in to Jira or GitHub. It keeps none of either.</p>
   <ul class="facts">
     <li><span class="ico" data-icon="lock"></span><h3>Read on your Mac</h3><p>Or fetched straight from the service you connected, with your own sign-in.</p></li>
     <li><span class="ico" data-icon="key"></span><h3>Kept in your Keychain</h3><p>Your sign-ins and tokens for GitHub, Jira, Google and the rest.</p></li>
@@ -318,7 +323,7 @@
         <button type="button" class="go bright copy"><span class="eyes" aria-hidden="true"><i></i><i></i></span><span class="stack"><span class="a">Copy install command</span><span class="b" aria-hidden="true">Copied</span></span></button>
       </div>
       <p class="cmdline"><code class="cmd">curl -fsSL https://helloaloft.com/install.sh | sh</code></p>
-      <p class="fits" data-rest="Free while Aloft is in beta. For Macs with an Apple chip and macOS 13 or later.">Free while Aloft is in beta. For Macs with an Apple chip and macOS 13 or later.</p>
+      <p class="fits" data-rest="Free to start. No account, no card. For Macs with an Apple chip and macOS 13 or later.">Free to start. No account, no card. For Macs with an Apple chip and macOS 13 or later.</p>
     </div>
   </div>
 
@@ -374,6 +379,6 @@
   </form>
 </dialog>
 
-<script src="site.js?v=1797849263"></script>
+<script src="site.js?v=1797856749"></script>
 </body>
 </html>

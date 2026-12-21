@@ -14,7 +14,7 @@
 <meta name="theme-color" content="#eef1f4" id="tint">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <script>try{if(localStorage.getItem("aloft-theme")==="night")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
-<link rel="stylesheet" href="site.css?v=1797849263">
+<link rel="stylesheet" href="site.css?v=1797856749">
 </head>
 <body>
 
@@ -59,15 +59,74 @@
     <button type="button" class="soft" id="copyKey" disabled><i class="ring" aria-hidden="true"></i><span>Making</span></button>
   </div>
   <p class="fine" id="sent" aria-live="polite">It usually takes a few seconds. Leave this page open.</p>
-  <div id="how" hidden>
-    <h2>Switch Pro on</h2>
-    <ol>
-      <li>Open Aloft and go to <b>Settings</b>, then <b>AI</b>.</li>
-      <li>Press <b>See what it adds</b>, then <b>I have a licence key</b>.</li>
-      <li>Paste the key.</li>
+
+  <!-- Bought from inside the app: the app takes the key by itself, so there is one thing to do. -->
+  <div class="backto" id="backto" hidden>
+    <span class="num done" aria-hidden="true"><span data-icon="check"></span></span>
+    <div>
+      <h2>Go back to Aloft</h2>
+      <p>Nothing to paste. Aloft on your Mac takes the key by itself and switches Pro on within a few seconds.</p>
+      <p class="hint">Not on after a minute? <button type="button" class="linkish" id="byHand">Switch it on by hand</button></p>
+    </div>
+  </div>
+
+  <!-- Bought on the website: three steps, each with the one thing to press. The page
+       marks a step once its button was used and moves on to the next. -->
+  <div id="how">
+    <h2 id="howTitle">Switch it on in three steps</h2>
+    <p class="howlong" id="howLong">About two minutes. You can start while the key is being made.</p>
+    <ol class="setup" id="setup">
+      <li class="step" id="stepInstall">
+        <span class="num" aria-hidden="true"><i>1</i><span data-icon="check"></span></span>
+        <div class="does">
+          <h3>Install Aloft</h3>
+          <div class="unfold" id="installMore">
+            <p>Copy this line, open Terminal, paste it and press Return. Aloft opens by itself at the top of your screen.</p>
+            <p class="cmdrow"><code class="cmd" id="cmd">curl -fsSL https://helloaloft.com/install.sh | sh</code></p>
+            <p class="acts"><button type="button" class="go bright act" id="copyCmd">Copy install command</button><button type="button" class="linkish" id="haveIt">I already have Aloft</button></p>
+            <p class="hint" id="cmdSays" role="status">To open Terminal, press ⌘ Space, type “Terminal” and press Return.</p>
+          </div>
+          <p class="less" id="installLess" hidden><span id="installWhy">Aloft is already on this Mac.</span> <button type="button" class="linkish" id="showInstall">Show the install line</button></p>
+        </div>
+      </li>
+      <li class="step" id="stepOpen">
+        <span class="num" aria-hidden="true"><i>2</i><span data-icon="check"></span></span>
+        <div class="does">
+          <h3>Open the key field in Aloft</h3>
+          <p>Click the island at the top of your screen, open Settings, and follow this path:</p>
+          <p class="path" aria-label="Settings, then AI, then See what it adds, then I have a licence key"><span>Settings</span><span>AI</span><span>See what it adds</span><span>I have a licence key</span></p>
+          <p class="acts"><button type="button" class="soft act" id="sawField">I see the key field</button></p>
+        </div>
+      </li>
+      <li class="step" id="stepPaste">
+        <span class="num" aria-hidden="true"><i>3</i><span data-icon="check"></span></span>
+        <div class="does">
+          <h3>Paste your key</h3>
+          <p>Copy the key, paste it into the field with ⌘V and press Return. Pro switches on at once.</p>
+          <p class="acts"><button type="button" class="go bright act" id="copyKeyToo" disabled>Copy my key</button></p>
+          <p class="hint" id="pasteSays" role="status">The button wakes up when the key is ready.</p>
+        </div>
+      </li>
     </ol>
-    <p>Keep the key somewhere safe: this page shows it for one day. Paddle has sent your receipt by email. If the key is ever lost, write to <!--email_off--><a href="mailto:support@helloaloft.com">support@helloaloft.com</a><!--/email_off--> from the address you paid with.</p>
-    <p>Not installed yet? <a href="index.html#install">Install Aloft</a>, then come back to this page.</p>
+  </div>
+
+  <div class="tryfirst" id="tryFirst">
+    <h2>Three things to try first</h2>
+    <ul class="tries">
+      <li><span class="keys" aria-hidden="true"><kbd>⌃</kbd><kbd>⌥</kbd><kbd>B</kbd></span><div><b>Brief me</b><span>Your day in one answer: what needs you now, and what comes next.</span></div></li>
+      <li><span class="keys" aria-hidden="true"><kbd>⌃</kbd><kbd>⌥</kbd><kbd>A</kbd></span><div><b>Ask the assistant</b><span>It knows your meetings, tasks and messages, so you can ask in plain words.</span></div></li>
+      <li><span class="keys" aria-hidden="true"><kbd>⌃</kbd><kbd>⌥</kbd><kbd>L</kbd></span><div><b>Translate or explain</b><span>Select text in any app and press the keys. The answer comes in the notch.</span></div></li>
+    </ul>
+  </div>
+
+  <div class="goodtoknow">
+    <h2>Good to know</h2>
+    <ul>
+      <li><b>Keep your key.</b> This page shows it for one day. It is in your email too.</li>
+      <li><b>Your receipt</b> comes by email from Paddle, who takes the payment.</li>
+      <li><b>To cancel or change your card,</b> open Aloft, Settings, AI, and press Manage subscription.</li>
+      <li><b>Lost the key?</b> Write to <!--email_off--><a href="mailto:support@helloaloft.com">support@helloaloft.com</a><!--/email_off--> from the address you paid with.</li>
+    </ul>
   </div>
 </section>
 
@@ -82,7 +141,7 @@
   </div>
 </footer>
 
-<script src="site.js?v=1797849263"></script>
+<script src="site.js?v=1797856749"></script>
 <script>
 // After paying: the key, the moment there is one. Paddle tells Aloft's service of a
 // payment a few seconds after the buyer sees it go through; the service holds this page's
@@ -103,7 +162,11 @@
   function settle(words) {
     $('keybox').classList.remove('making');
     $('keybox').removeAttribute('aria-busy');
-    if (words) { $('doneSays').textContent = words; $('keybox').hidden = true; $('sent').hidden = true; }
+    if (words) {
+      // No key will come to this page, so there is nothing to paste: the steps go too.
+      $('doneSays').textContent = words;
+      ['keybox', 'sent', 'how', 'backto', 'tryFirst'].forEach(function (id) { $(id).hidden = true; });
+    }
   }
 
   if (!payment) {
@@ -115,6 +178,80 @@
   }
   if (!service) { settle('Your payment went through, but this page cannot fetch your key. ' + help); return; }
 
+  // ---- The steps. Each has one thing to press; once pressed it is ticked and the
+  // next step is the one lit. Nothing is locked: every step can be used at any time.
+  var steps = [$('stepInstall'), $('stepOpen'), $('stepPaste')];
+  function light() {
+    var lit = false;
+    steps.forEach(function (step) {
+      var done = step.classList.contains('done');
+      step.classList.toggle('now', !done && !lit);
+      if (!done && !lit) { lit = true; step.setAttribute('aria-current', 'step'); } else step.removeAttribute('aria-current');
+    });
+  }
+  function tick(step) { step.classList.add('done'); light(); }
+  // Whether Aloft is on this Mac already: this browser remembers that the install line
+  // was copied here, or that the visitor said so. Nothing about it leaves the browser.
+  function remembered() { try { return window.localStorage.getItem('aloft-got') === '1'; } catch (error) { return false; } }
+  function remember() { try { window.localStorage.setItem('aloft-got', '1'); } catch (error) { /* then it is for this page only */ } }
+  function installed(why) {
+    $('installWhy').textContent = why;
+    $('installMore').hidden = true;
+    $('installLess').hidden = false;
+    tick($('stepInstall'));
+  }
+  function copy(text, from, done) {
+    function byHand() {
+      var range = doc.createRange();
+      range.selectNodeContents(from);
+      var picked = window.getSelection();
+      picked.removeAllRanges();
+      picked.addRange(range);
+      try { if (doc.execCommand('copy')) done(); } catch (error) { /* it stays selected, to copy by hand */ }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, byHand);
+    else byHand();
+  }
+  function flash(button, words) {
+    var was = button.getAttribute('data-says') || button.textContent;
+    button.setAttribute('data-says', was);
+    button.textContent = words;
+    clearTimeout(button.back);
+    button.back = setTimeout(function () { button.textContent = was; }, 1800);
+  }
+  $('copyCmd').addEventListener('click', function () {
+    copy($('cmd').textContent, $('cmd'), function () {
+      remember();
+      flash($('copyCmd'), 'Copied');
+      $('cmdSays').textContent = 'Copied. Paste it into Terminal and press Return. When the island shows at the top of your screen, go on to step 2.';
+      $('cmdSays').classList.add('told');
+      $('haveIt').textContent = 'Done, Aloft is installed';
+    });
+  });
+  $('haveIt').addEventListener('click', function () { remember(); installed('Aloft is on this Mac.'); });
+  $('showInstall').addEventListener('click', function () {
+    $('installMore').hidden = false;
+    $('installLess').hidden = true;
+    $('stepInstall').classList.remove('done');
+    light();
+  });
+  $('sawField').addEventListener('click', function () { tick($('stepOpen')); });
+  // The app took the buyer here: it is installed, and it takes the key by itself.
+  if (fromApp) {
+    $('backto').hidden = false;
+    $('how').hidden = true;
+    $('byHand').addEventListener('click', function () {
+      $('how').hidden = false;
+      $('howTitle').textContent = 'Switch it on by hand';
+      $('howLong').textContent = 'Two short steps in Aloft.';
+      $('how').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    installed('Aloft is on this Mac: you came here from it.');
+  } else if (remembered()) {
+    installed('You copied the install line in this browser before, so Aloft should be on this Mac.');
+  }
+  light();
+
   var began = Date.now(), over = false;
   function show(reply) {
     over = true;
@@ -122,12 +259,14 @@
     $('key').removeAttribute('aria-label');
     $('copyKey').textContent = 'Copy';
     $('copyKey').disabled = false;
+    $('copyKeyToo').disabled = false;
+    $('pasteSays').textContent = 'It is ' + reply.key.length + ' characters, with the dashes. Copying is safer than typing.';
     settle('');
     $('keybox').classList.add('made');
-    $('how').hidden = false;
     $('doneSays').textContent = fromApp
-      ? 'Aloft Pro is yours. Go back to Aloft: it switches Pro on by itself in a few seconds. This is your key, to keep:'
+      ? 'Aloft Pro is yours. This is your key, to keep:'
       : 'Aloft Pro is yours. This is your key:';
+    $('howLong').textContent = fromApp ? 'Two short steps in Aloft.' : 'About two minutes.';
     var more = [];
     if (reply.test) more.push('This was a test purchase: nothing was charged, and the key works for one day.');
     if (reply.sentTo) more.push((reply.mailed ? 'It was also emailed to ' : 'It is also on its way by email to ') + reply.sentTo + '.');
@@ -163,17 +302,16 @@
       .catch(function () { again(2500); });
   }
   $('copyKey').addEventListener('click', function () {
-    var key = $('key').textContent;
-    var done = function () { $('copyKey').textContent = 'Copied'; setTimeout(function () { $('copyKey').textContent = 'Copy'; }, 1600); };
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(key).then(done, function () {});
-    else {
-      var range = doc.createRange();
-      range.selectNodeContents($('key'));
-      var picked = window.getSelection();
-      picked.removeAllRanges();
-      picked.addRange(range);
-      try { if (doc.execCommand('copy')) done(); } catch (error) { /* the key stays selected, to copy by hand */ }
-    }
+    copy($('key').textContent, $('key'), function () { flash($('copyKey'), 'Copied'); });
+  });
+  $('copyKeyToo').addEventListener('click', function () {
+    copy($('key').textContent, $('key'), function () {
+      flash($('copyKeyToo'), 'Copied');
+      $('pasteSays').textContent = 'Copied. Paste it into the key field in Aloft with ⌘V and press Return. That is all.';
+      $('pasteSays').classList.add('told');
+      tick($('stepOpen'));
+      tick($('stepPaste'));
+    });
   });
   ask();
 })();

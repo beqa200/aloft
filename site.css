@@ -669,7 +669,7 @@ button.line:hover { background: rgba(var(--foam-rgb), 0.11); }
    film's hours on it, and a small sun that travels along as the film plays. */
 /* The screen is never taller than the window has room for, with its hours under it. */
 .film { max-width: max(520px, min(1040px, calc((100vh - 236px) * 1.7778))); margin: clamp(40px, 5vw, 68px) auto 0; }
-.lid { position: relative; padding: clamp(6px, 1vw, 11px); border-radius: clamp(16px, 2.6vw, 30px); background: var(--bezel); box-shadow: var(--lift-m), 0 46px 80px -46px rgba(16, 24, 40, 0.42); }
+.lid { --rim: clamp(6px, 1vw, 11px); position: relative; padding: var(--rim); border-radius: clamp(16px, 2.6vw, 30px); background: var(--bezel); box-shadow: var(--lift-m), 0 46px 80px -46px rgba(16, 24, 40, 0.42); }
 html[data-theme="dark"] .lid { box-shadow: inset 0 0 0 1px rgba(var(--foam-rgb), 0.1), 0 46px 80px -46px #000; }
 .lid video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: clamp(10px, 1.7vw, 20px); background: #1b2f9c; object-fit: cover; }
 .film[data-ready] .lid video { cursor: pointer; }
@@ -679,6 +679,29 @@ html[data-theme="dark"] .lid { box-shadow: inset 0 0 0 1px rgba(var(--foam-rgb),
 .roll:active { transform: translate(-50%, -50%) scale(0.975); }
 .roll[hidden], .film[data-state="playing"] .roll, .film[data-state="over"] .roll { display: none; }
 .roll .mark, .knob { display: grid; place-items: center; }
+/* The film is on its way: a small ring turns where the play mark was. */
+.film .ring { display: block; width: 15px; height: 15px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: ring 0.8s linear infinite; }
+/* The film in seconds: a line along the foot of the picture, to press or drag, and the
+   time beside it. While the film plays untouched it is only a thin line; under the
+   pointer, stopped, or held by a finger it is the whole thing. */
+.reelctl { position: absolute; z-index: 1; left: calc(var(--rim) + 16px); right: calc(var(--rim) + 16px); bottom: calc(var(--rim) + 6px); display: flex; align-items: center; gap: 12px; opacity: 0; pointer-events: none; transition: opacity 0.25s ease; }
+.reelctl[hidden] { display: none; }
+.reelctl::before { content: ""; position: absolute; z-index: -1; left: -16px; right: -16px; bottom: -6px; height: 72px; border-radius: 0 0 clamp(10px, 1.7vw, 20px) clamp(10px, 1.7vw, 20px); background: linear-gradient(to top, rgba(4, 8, 20, 0.62), rgba(4, 8, 20, 0.28) 55%, rgba(4, 8, 20, 0)); pointer-events: none; transition: opacity 0.25s ease; }
+.film[data-state="playing"] .reelctl, .film[data-state="held"] .reelctl, .film[data-state="loading"] .reelctl, .film[data-state="over"] .reelctl { opacity: 1; pointer-events: auto; }
+.scrub { position: relative; flex: 1 1 auto; min-width: 0; height: 28px; cursor: pointer; touch-action: none; outline: 0; -webkit-tap-highlight-color: transparent; }
+.scrub::before, .scrub i { content: ""; position: absolute; left: 0; top: 50%; height: 4px; margin-top: -2px; border-radius: 4px; transition: height 0.2s ease, margin-top 0.2s ease, opacity 0.25s ease; }
+.scrub::before { right: 0; background: rgba(255, 255, 255, 0.34); }
+.scrub i { width: calc(var(--at, 0) * 1%); background: #fff; box-shadow: 0 0 3px rgba(4, 8, 20, 0.35); }
+.scrub b { position: absolute; left: calc(var(--at, 0) * 1%); top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: #fff; box-shadow: 0 1px 5px rgba(0, 0, 0, 0.45); transform: scale(0); transition: transform 0.22s var(--alive); }
+.scrub:hover b, .scrub:focus-visible b, .film[data-drag] .scrub b { transform: scale(1); }
+.film[data-state="held"] .scrub b, .film[data-state="over"] .scrub b { transform: scale(0.86); }
+.scrub:hover b, .film[data-drag] .scrub b { transform: scale(1.1); }
+.scrub:focus-visible::before { box-shadow: 0 0 0 2px rgba(4, 8, 20, 0.6), 0 0 0 4px #fff; }
+.clock { flex: none; font: 600 12.5px/1 var(--plain); letter-spacing: 0.01em; font-variant-numeric: tabular-nums; color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55); white-space: nowrap; transition: opacity 0.25s ease; }
+.film[data-state="playing"]:not([data-drag]) .lid:not(:hover) .reelctl:not(:focus-within) .clock,
+.film[data-state="playing"]:not([data-drag]) .lid:not(:hover) .reelctl:not(:focus-within)::before { opacity: 0; }
+.film[data-state="playing"]:not([data-drag]) .lid:not(:hover) .reelctl:not(:focus-within) .scrub::before,
+.film[data-state="playing"]:not([data-drag]) .lid:not(:hover) .reelctl:not(:focus-within) .scrub i { height: 2px; margin-top: -1px; opacity: 0.72; }
 .roll .mark svg { width: 17px; height: 17px; }
 .roll:focus-visible { outline: 2px solid #fff; outline-offset: 3px; border-radius: 999px; }
 
@@ -723,9 +746,13 @@ html[data-theme="dark"] .lid { box-shadow: inset 0 0 0 1px rgba(var(--foam-rgb),
   .hours span { font-size: 12px; }
   .hours li.now button { background: var(--go-bg); color: var(--go-fg); }
   .roll { height: 46px; padding: 0 20px 0 16px; font-size: 15px; gap: 8px; }
+  .reelctl { left: calc(var(--rim) + 11px); right: calc(var(--rim) + 11px); bottom: calc(var(--rim) + 1px); gap: 9px; }
+  .reelctl::before { left: -11px; right: -11px; bottom: -1px; height: 54px; }
+  .clock { font-size: 11.5px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .track b, .hours button, .hours button::before, .knob, .roll { transition: none; }
+  .track b, .hours button, .hours button::before, .knob, .roll, .scrub b, .scrub i, .scrub::before, .reelctl, .clock { transition: none; }
+  .film .ring { animation-duration: 2.4s; }
 }
 
 /* What it watches: a drawing, a name, a line. */
@@ -1052,6 +1079,82 @@ body.buying #choosing > h1, body.buying #choosing .first, body.buying #choosing 
 @keyframes made { from { opacity: 0; transform: translateY(6px); } }
 .shop .keybox + .fine { margin-top: 14px; }
 .page ol { margin-top: 14px; padding-left: 22px; color: var(--ink-2); }
+/* After buying: the steps that switch Pro on. A line runs down the numbers; the step to
+   do now is lit, a step done is ticked. Each step has the one thing to press. */
+.shop #how { margin-top: clamp(44px, 6vw, 64px); }
+.shop #how[hidden], .shop .backto[hidden], .shop .tryfirst[hidden] { display: none; }
+.shop #how h2, .shop .tryfirst h2, .shop .goodtoknow h2 { margin: 0; font-size: clamp(1.5rem, 3.4vw, 1.9rem); letter-spacing: -0.03em; }
+.shop .howlong { margin-top: 8px; font-size: 15.5px; color: var(--ink-3); }
+.shop .setup { list-style: none; margin: 26px 0 0; padding: 0; color: inherit; }
+.setup .step { position: relative; display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 0 18px; margin: 0; padding: 0 0 30px; }
+.setup .step:last-child { padding-bottom: 0; }
+.setup .step::before { content: ""; position: absolute; left: 18px; top: 44px; bottom: 6px; width: 2px; border-radius: 2px; background: rgba(var(--tint), 0.12); }
+.setup .step:last-child::before { display: none; }
+.setup .step.done::before { background: var(--tide); opacity: 0.55; }
+.num { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--raised); color: var(--ink-3); box-shadow: inset 0 0 0 1.5px rgba(var(--tint), 0.16); font: 800 16px/1 var(--display); font-variant-numeric: tabular-nums; transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease, transform 0.4s var(--alive); }
+.num i { font-style: normal; }
+.num [data-icon] { display: none; }
+.num svg { display: block; width: 17px; height: 17px; stroke-width: 1.7; }
+.step.now .num { background: var(--ink); color: var(--page); box-shadow: 0 0 0 5px rgba(var(--tint), 0.08); }
+.step.done .num, .num.done { background: var(--tide); color: #06231f; box-shadow: none; }
+.step.done .num i { display: none; }
+.step.done .num [data-icon], .num.done [data-icon] { display: block; }
+.step.done .num { animation: ticked 0.45s var(--alive); }
+@keyframes ticked { 0% { transform: scale(0.7); } 60% { transform: scale(1.12); } 100% { transform: none; } }
+.does { min-width: 0; padding-top: 6px; }
+.shop .does h3 { margin: 0; font: 800 clamp(1.15rem, 2.6vw, 1.32rem)/1.25 var(--display); letter-spacing: -0.02em; color: var(--ink); }
+.shop .does p { margin-top: 8px; font-size: 16px; line-height: 1.5; color: var(--ink-2); }
+.step:not(.now):not(.done) .does h3 { color: var(--ink-2); }
+.step.done .does h3 { color: var(--ink-2); }
+.does .unfold[hidden], .does .less[hidden] { display: none; }
+.shop .does .less { font-size: 15px; color: var(--ink-3); }
+.shop .does .cmdrow { margin-top: 14px; }
+.does .cmd { display: block; padding: 12px 16px; border-radius: 14px; background: var(--abyss); color: var(--glow); font-size: 14px; }
+.shop .does .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; margin-top: 16px; }
+.does .act { height: 46px; padding: 0 22px; font-size: 15.5px; cursor: pointer; }
+.does .soft.act { border: 0; }
+.step.done #sawField { display: none; }
+.shop .does .hint, .shop .backto .hint { margin-top: 12px; font-size: 14.5px; color: var(--ink-3); }
+.shop .does .hint.told { color: var(--ink); font-weight: 600; }
+.linkish { padding: 0; border: 0; background: none; color: var(--ink-2); font: inherit; font-size: 15px; text-decoration: underline; text-decoration-color: rgba(var(--tint), 0.3); text-underline-offset: 3px; cursor: pointer; }
+.linkish:hover { color: var(--ink); text-decoration-color: currentColor; }
+/* Where to go in the app, as the names on its buttons, in the order they are pressed. */
+.shop .path { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 0; margin-top: 14px; }
+.path span { display: inline-flex; align-items: center; height: 34px; padding: 0 13px; border-radius: 10px; background: rgba(var(--tint), 0.065); color: var(--ink); font: 600 14.5px/1 var(--plain); white-space: nowrap; }
+.path span + span { margin-left: 26px; position: relative; }
+.path span + span::before { content: ""; position: absolute; left: -17px; top: 50%; width: 7px; height: 7px; margin-top: -4px; border-top: 1.6px solid var(--ink-3); border-right: 1.6px solid var(--ink-3); transform: rotate(45deg); }
+.path span:last-child { background: var(--ink); color: var(--page); }
+/* Bought from the app: one thing to do, and it is said as done already. */
+.backto { display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 0 18px; margin-top: clamp(36px, 5vw, 52px); padding: 22px 24px 24px 22px; border-radius: 24px; background: var(--raised); box-shadow: inset 0 0 0 1px var(--hair); }
+.shop .backto h2 { margin: 5px 0 0; font-size: clamp(1.3rem, 3vw, 1.55rem); letter-spacing: -0.025em; }
+.shop .backto p { margin-top: 8px; font-size: 16px; color: var(--ink-2); }
+/* What to try once it is on: the keys to press, and what each does. */
+.tryfirst, .goodtoknow { margin-top: clamp(48px, 7vw, 72px); }
+.shop .tries { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 10px; }
+.shop .tries li { display: grid; grid-template-columns: 7.4rem minmax(0, 1fr); align-items: center; gap: 0 18px; margin: 0; padding: 16px 20px; border-radius: 18px; background: var(--raised); box-shadow: inset 0 0 0 1px var(--hair); }
+.tries .keys { display: flex; gap: 5px; }
+.tries kbd { display: grid; place-items: center; min-width: 30px; height: 30px; padding: 0 7px; border-radius: 8px; background: var(--page); color: var(--ink); box-shadow: inset 0 0 0 1px rgba(var(--tint), 0.16), 0 1px 0 rgba(var(--tint), 0.14); font: 600 14px/1 var(--plain); }
+.shop .tries li b { display: block; font: 800 16.5px/1.25 var(--display); letter-spacing: -0.01em; color: var(--ink); }
+.tries div span { display: block; margin-top: 3px; font-size: 15px; line-height: 1.45; color: var(--ink-2); }
+.shop .goodtoknow ul { list-style: none; margin: 18px 0 0; padding: 0; }
+.shop .goodtoknow li { margin: 0; padding: 13px 0; border-top: 1px solid var(--hair); font-size: 15.5px; color: var(--ink-2); }
+.shop .goodtoknow li b { color: var(--ink); font-weight: 600; }
+@media (max-width: 560px) {
+  .setup .step { grid-template-columns: 32px minmax(0, 1fr); gap: 0 14px; }
+  .setup .step::before { left: 15px; top: 38px; }
+  .num { width: 32px; height: 32px; font-size: 14.5px; }
+  .does { padding-top: 3px; }
+  .does .act { width: 100%; justify-content: center; }
+  .path span { height: 32px; padding: 0 11px; font-size: 13.5px; }
+  .path span + span { margin-left: 22px; }
+  .path span + span::before { left: -15px; }
+  .backto { grid-template-columns: 32px minmax(0, 1fr); gap: 0 14px; padding: 18px; }
+  .shop .tries li { grid-template-columns: minmax(0, 1fr); gap: 12px 0; padding: 16px 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .num { transition: none; }
+  .step.done .num { animation: none; }
+}
 @media (max-width: 820px) {
   .shop .plans { grid-template-columns: minmax(0, 1fr); }
 }

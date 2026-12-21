@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.2" baseProfile="tiny-ps" viewBox="0 0 240 240">
+  <title>Aloft</title>
+  <rect width="240" height="240" fill="#050708"/>
+  <path d="M64 168 L120 74 L176 168" fill="none" stroke="#ffffff" stroke-width="23" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="99" y="134" width="16" height="26" rx="8" fill="#c2f5f0"/>
+  <rect x="125" y="134" width="16" height="26" rx="8" fill="#c2f5f0"/>
+</svg>

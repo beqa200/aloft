@@ -1001,11 +1001,38 @@
     var note = box.querySelector('.fits');
     var back = 0;
     note.setAttribute('role', 'status');
+    // On a phone there is no Terminal to paste into. The button sends the page to the
+    // visitor's Mac instead, by the phone's own share sheet (AirDrop, a message, a note).
+    var ua = navigator.userAgent || '';
+    var aMac = /Macintosh/.test(ua) && !(navigator.maxTouchPoints > 1);
+    var phone = !aMac && typeof navigator.share === 'function' && window.matchMedia('(pointer: coarse)').matches;
+    if (phone) {
+      var home = (doc.querySelector('link[rel="canonical"]') || {}).href || location.origin + '/';
+      button.querySelector('.a').textContent = 'Send it to my Mac';
+      button.querySelector('.b').textContent = 'Sent';
+      note.textContent = 'Aloft is a Mac app. Send this page to your Mac and install it there: it is free to start.';
+      note.setAttribute('data-rest', note.textContent);
+      button.addEventListener('click', function () {
+        navigator.share({ title: 'Aloft', text: 'Aloft: your whole working day, in your Mac\u2019s notch.', url: home }).then(function () {
+          tally('share');
+          button.classList.add('done');
+          note.textContent = 'Sent. Open it on your Mac and press \u201cCopy install command\u201d.';
+          note.classList.add('told');
+          clearTimeout(back);
+          setTimeout(function () { button.classList.remove('done'); }, 2400);
+          back = setTimeout(function () { note.textContent = note.getAttribute('data-rest'); note.classList.remove('told'); }, 8000);
+        }, function () { /* the sheet was closed: nothing was sent, and nothing is said */ });
+      });
+      return;
+    }
     button.addEventListener('click', function () {
       var text = line.textContent;
       function done() {
         used(true);
         tally('copy');
+        // Kept in this browser only: the page after buying Aloft Pro then knows not to
+        // ask for the install again.
+        try { window.localStorage.setItem('aloft-got', '1'); } catch (error) { /* then it asks */ }
         button.classList.add('done');
         note.textContent = 'Copied. Open Terminal, paste it, and press Return.';
         note.classList.add('told');
@@ -1259,7 +1286,9 @@
   if (features && pick) {
     var says = doc.getElementById('whoSays');
     var codeList = features.querySelector('.feats.code');
-    var answers = {
+    // A name of its own: `answers` belongs to the assistant's card above, and a second
+    // `var answers` here would be the same variable and empty that card's replies.
+    var codeSays = {
       no: 'Then the island keeps to your day, and the developer tools are never offered. You can change your mind later in Settings.',
       yes: 'Then it adds these, with your projects and ports. Claude Code in the notch comes with Aloft Pro.'
     };
@@ -1290,7 +1319,7 @@
       Array.prototype.forEach.call(pick.querySelectorAll('button[data-code]'), function (button) {
         button.setAttribute('aria-pressed', button.getAttribute('data-code') === value ? 'true' : 'false');
       });
-      if (says) says.textContent = answers[value];
+      if (says) says.textContent = codeSays[value];
       if (byHand && value === 'yes' && before !== 'yes' && !still) drawCode();
     };
     pick.hidden = false;
@@ -1337,16 +1366,20 @@
     var film = $('film'), reel = $('reel');
     if (!film || !reel || typeof reel.play !== 'function') return;
     var roll = $('roll'), knob = $('knob'), full = $('full'), sun = $('run').parentNode;
+    var scrub = $('scrub'), clock = $('clock'), strip = $('reelctl');
     var stops = Array.prototype.map.call(doc.querySelectorAll('#hours button'), function (button) {
       return { at: parseFloat(button.getAttribute('data-at')), says: button.getAttribute('data-says'), button: button, item: button.parentNode };
     });
     var reelEnd = parseFloat($('hours').getAttribute('data-end')) || 0;
+    var length = parseFloat(film.getAttribute('data-length')) || 56;
     var saver = !!(navigator.connection && navigator.connection.saveData);
     var byItself = !still && !saver;
     var held = false;      // the visitor stopped it, so it is theirs to start again
     var away = false;      // it stopped because it was scrolled out of view
-    var waiting = -1;      // an hour that was asked for before the film had loaded
-    var shownHour = -2, shownState = '';
+    var wanted = -1;       // a moment, in seconds, asked for before the film had loaded
+    var broken = false;    // it could not be fetched; a press tries again
+    var spoiled = false;   // it could not be fetched while nobody was waiting for it
+    var shownHour = -2, shownState = '', shownLine = '', shownClock = '';
 
     // The page's own buttons take over from the browser's.
     reel.controls = false;
@@ -1355,25 +1388,39 @@
     roll.hidden = false;
     $('reelbar').hidden = false;
     $('pickHour').hidden = false;
+    if (strip) strip.hidden = false;
     film.setAttribute('data-ready', '');
-    $('rollMark').innerHTML = icon('play');
     full.innerHTML = icon('wide');
     if (!reel.requestFullscreen && !reel.webkitEnterFullscreen) full.hidden = true;
 
-    var words = { rest: 'Play the film', held: 'Carry on', over: 'Play the film again', playing: 'Stop the film' };
+    // How long the film is: what it says itself once it is known, what the page says until then.
+    var whole = function () { return isFinite(reel.duration) && reel.duration > 0 ? reel.duration : length; };
+    var clockOf = function (time) {
+      time = Math.max(0, Math.floor(time));
+      var rest = time % 60;
+      return Math.floor(time / 60) + ':' + (rest < 10 ? '0' : '') + rest;
+    };
+
+    // rest: not started. loading: asked for, and not arrived yet. playing. held: stopped
+    // by the visitor. over: played to its end. broken: it could not be fetched.
+    var words = { rest: 'Play the film', loading: 'Loading the film', held: 'Carry on', over: 'Play the film again', playing: 'Stop the film', broken: 'Try again' };
     var tell = function (state) {
       if (state === shownState) return;
       shownState = state;
       film.setAttribute('data-state', state);
-      knob.innerHTML = icon(state === 'playing' ? 'pause' : state === 'over' ? 'again' : 'play');
+      var again = state === 'over' || state === 'broken';
+      knob.innerHTML = state === 'loading' ? '<i class="ring" aria-hidden="true"></i>' : icon(state === 'playing' ? 'pause' : again ? 'again' : 'play');
       knob.setAttribute('aria-label', words[state]);
+      $('rollMark').innerHTML = state === 'loading' ? '<i class="ring" aria-hidden="true"></i>' : icon(again ? 'again' : 'play');
       $('rollSays').textContent = words[state];
+      paint();
     };
 
     // Where the film is, in hours: which one is on, which have been, and how far along
-    // the day the sun has got. Each hour is an equal stretch of the line.
-    var paint = function () {
-      var now = reel.currentTime || 0;
+    // the day the sun has got. Each hour is an equal stretch of the line. Under the
+    // picture, the same moment on a plain line of seconds, to drag.
+    var paint = function (at) {
+      var now = typeof at === 'number' ? at : (reel.currentTime || 0);
       var hour = -1;
       for (var i = 0; i < stops.length; i++) if (now >= stops[i].at - 0.01) hour = i;
       var along = 0;
@@ -1382,30 +1429,62 @@
         along = (hour + Math.min(1, Math.max(0, (now - stops[hour].at) / Math.max(0.1, next - stops[hour].at)))) / stops.length;
       }
       sun.style.setProperty('--at', (along * 100).toFixed(2));
+      var all = whole();
+      if (scrub) {
+        scrub.style.setProperty('--at', (Math.min(1, now / all) * 100).toFixed(2));
+        var time = clockOf(now) + ' / ' + clockOf(all);
+        if (time !== shownClock) {
+          shownClock = time;
+          clock.textContent = time;
+          scrub.setAttribute('aria-valuemax', String(Math.round(all)));
+          scrub.setAttribute('aria-valuenow', String(Math.round(now)));
+          scrub.setAttribute('aria-valuetext', clockOf(now) + ' of ' + clockOf(all));
+        }
+      }
       var done = reelEnd && now >= reelEnd;
-      if (hour === shownHour && !done) return;
-      shownHour = done ? -3 : hour;
-      stops.forEach(function (stop, at) {
-        stop.item.classList.toggle('now', at === hour && !done);
-        stop.item.classList.toggle('been', at < hour || done);
-        if (at === hour && !done) stop.button.setAttribute('aria-current', 'true'); else stop.button.removeAttribute('aria-current');
+      var line = shownState === 'broken' ? 'The film did not arrive. Check your connection, and try again.'
+        : shownState === 'loading' && now < 0.05 ? 'The film is on its way.'
+        : done ? 'Your whole working day, in your Mac\u2019s notch.' : hour >= 0 ? stops[hour].says : 'One working day with Aloft.';
+      if (line !== shownLine) { shownLine = line; $('saying').textContent = line; }
+      var mark = done ? -3 : hour;
+      if (mark === shownHour) return;
+      shownHour = mark;
+      stops.forEach(function (stop, index) {
+        stop.item.classList.toggle('now', index === hour && !done);
+        stop.item.classList.toggle('been', index < hour || done);
+        if (index === hour && !done) stop.button.setAttribute('aria-current', 'true'); else stop.button.removeAttribute('aria-current');
       });
-      $('saying').textContent = done ? 'Your whole working day, in your Mac\u2019s notch.' : hour >= 0 ? stops[hour].says : 'One working day with Aloft.';
     };
     var turning = 0;
     var turn = function () { paint(); turning = reel.paused || reel.ended ? 0 : requestAnimationFrame(turn); };
 
+    var asked = 0;         // when the film was last asked to play
     var start = function () {
       away = false;
+      asked = Date.now();
+      if (broken || spoiled) {
+        // Asked for again from the beginning: the browser gave up on the first asking.
+        broken = false;
+        spoiled = false;
+        try { reel.load(); } catch (error) { /* then play() asks for it */ }
+      }
+      // Said before it shows: a film still on its way looks no different from a still.
+      if (reel.readyState < 3) tell('loading');
       var going = reel.play();
-      if (going && going.catch) going.catch(function () { if (reel.paused) tell(reel.currentTime > 0 ? 'held' : 'rest'); });
+      if (going && going.catch) going.catch(function () {
+        if (broken) return;
+        if (reel.paused) tell(reel.currentTime > 0 ? 'held' : 'rest');
+      });
     };
     var press = function () {
-      if (reel.paused || reel.ended) {
-        if (reel.ended || (reelEnd && reel.currentTime >= reel.duration - 0.05)) reel.currentTime = 0;
+      if (reel.paused || reel.ended || broken) {
+        if (reel.ended || (reelEnd && reel.currentTime >= whole() - 0.05)) reel.currentTime = 0;
         held = false;
         start();
       } else {
+        // A second press while the film is still on its way is impatience, not "stop":
+        // stopping there would throw the film away just before it arrived.
+        if (shownState === 'loading' && Date.now() - asked < 1500) return;
         held = true;
         reel.pause();
       }
@@ -1415,22 +1494,87 @@
     // In the whole screen the browser's buttons are back, and a press is theirs.
     reel.addEventListener('click', function () { if (!reel.controls) press(); });
 
-    var jump = function (at) {
-      if (reel.readyState < 1) { waiting = at; } else { reel.currentTime = stops[at].at + 0.02; }
-      held = false;
-      start();
+    // To a moment of the film. Before the film has arrived the moment is kept, and the
+    // film is asked for: it starts there.
+    var to = function (time, andPlay) {
+      time = Math.max(0, Math.min(whole() - 0.05, time));
+      if (reel.readyState < 1 || broken || spoiled) {
+        wanted = time;
+        held = false;
+        start();
+      } else {
+        reel.currentTime = time;
+        if (andPlay) { held = false; start(); }
+      }
+      paint(time);
     };
-    stops.forEach(function (stop, at) { stop.button.addEventListener('click', function () { jump(at); }); });
+    stops.forEach(function (stop) { stop.button.addEventListener('click', function () { to(stop.at + 0.02, true); }); });
     reel.addEventListener('loadedmetadata', function () {
-      if (waiting >= 0) { reel.currentTime = stops[waiting].at + 0.02; waiting = -1; }
+      if (wanted >= 0) { reel.currentTime = Math.min(wanted, whole() - 0.05); wanted = -1; }
+      paint();
     });
 
-    reel.addEventListener('play', function () { tell('playing'); if (!turning) turn(); });
+    // The line of seconds under the picture: press it or drag along it, or use the arrows.
+    if (scrub) {
+      var dragging = false;
+      var along = function (event) {
+        var box = scrub.getBoundingClientRect();
+        return Math.max(0, Math.min(1, (event.clientX - box.left) / Math.max(1, box.width)));
+      };
+      scrub.addEventListener('pointerdown', function (event) {
+        if (event.button) return;
+        dragging = true;
+        film.setAttribute('data-drag', '');
+        try { scrub.setPointerCapture(event.pointerId); } catch (error) { /* it still follows while over the line */ }
+        to(along(event) * whole());
+        event.preventDefault();
+      });
+      scrub.addEventListener('pointermove', function (event) { if (dragging) to(along(event) * whole()); });
+      var drop = function () { dragging = false; film.removeAttribute('data-drag'); };
+      scrub.addEventListener('pointerup', drop);
+      scrub.addEventListener('pointercancel', drop);
+      scrub.addEventListener('keydown', function (event) {
+        var step = event.key === 'ArrowRight' ? 5 : event.key === 'ArrowLeft' ? -5 : 0;
+        if (step) to((reel.currentTime || 0) + step);
+        else if (event.key === 'Home') to(0);
+        else if (event.key === 'End') to(whole() - 0.1);
+        else if (event.key === ' ' || event.key === 'Enter') press();
+        else return;
+        event.preventDefault();
+      });
+    }
+
+    reel.addEventListener('play', function () { tell(reel.readyState < 3 ? 'loading' : 'playing'); if (!turning) turn(); });
+    var late = 0;
+    reel.addEventListener('playing', function () { clearTimeout(late); broken = false; tell('playing'); if (!turning) turn(); });
+    // It ran out of film to show and is fetching more. Said only if it lasts: a jump to
+    // another moment waits for an instant too, and that is not worth a word.
+    reel.addEventListener('waiting', function () {
+      clearTimeout(late);
+      late = setTimeout(function () { if (!broken && !reel.paused && !reel.ended && reel.readyState < 3) tell('loading'); }, 450);
+    });
     // Scrolled away it only waits, and looks the same when the page comes back to it.
-    reel.addEventListener('pause', function () { if (reel.ended || !away) tell(reel.ended ? 'over' : 'held'); paint(); });
+    reel.addEventListener('pause', function () { clearTimeout(late); if (reel.ended || !away) tell(reel.ended ? 'over' : 'held'); paint(); });
     reel.addEventListener('ended', function () { tell('over'); paint(); });
-    reel.addEventListener('seeked', paint);
+    reel.addEventListener('seeked', function () {
+      // Dragged back from the end: it is a film to carry on with again.
+      if (shownState === 'over' && !reel.ended && reel.currentTime < whole() - 0.2) tell('held');
+      paint();
+    });
     reel.addEventListener('timeupdate', function () { if (!turning) paint(); });
+    reel.addEventListener('durationchange', function () { shownClock = ''; paint(); });
+    // The film could not be fetched, or not read: said, with a way to try again.
+    var gaveUp = function () {
+      if (reel.readyState >= 2 && !reel.error) return;
+      clearTimeout(late);
+      // Nobody was waiting for it (only its first bytes were being fetched ahead): it is
+      // asked for again when it is wanted, and nothing is said until then.
+      if (reel.paused && shownState !== 'loading') { spoiled = true; return; }
+      broken = true;
+      tell('broken');
+    };
+    reel.addEventListener('error', gaveUp);
+    Array.prototype.forEach.call(reel.querySelectorAll('source'), function (source) { source.addEventListener('error', gaveUp); });
 
     full.addEventListener('click', function () {
       if (reel.requestFullscreen) { var asked = reel.requestFullscreen(); if (asked && asked.catch) asked.catch(function () {}); }
@@ -1444,13 +1588,26 @@
         var share = entries[entries.length - 1].intersectionRatio;
         near = share >= 0.6;
         if (near) {
-          if (reel.paused && !reel.ended && !held && !doc.hidden && (away || (byItself && reel.currentTime === 0))) start();
+          if (reel.paused && !reel.ended && !held && !broken && !doc.hidden && (away || (byItself && reel.currentTime === 0))) start();
         } else if (share < 0.25 && !reel.paused && doc.fullscreenElement !== reel) {
           away = true;
           reel.pause();
         }
       }, { threshold: [0, 0.25, 0.6, 1] });
       watching.observe(reel);
+      // A screen before the film comes into view its start is asked for, so that it
+      // plays at once when it is reached. Only for a visitor who has begun to scroll:
+      // one who reads the top and leaves is sent nothing of the film.
+      var ahead = function () {
+        window.removeEventListener('scroll', ahead);
+        var coming = new IntersectionObserver(function (entries) {
+          if (!entries[entries.length - 1].isIntersecting) return;
+          coming.disconnect();
+          if (reel.readyState === 0 && reel.paused) reel.preload = 'metadata';
+        }, { rootMargin: '100% 0px' });
+        coming.observe(film);
+      };
+      if (!saver) window.addEventListener('scroll', ahead, { passive: true });
     }
     doc.addEventListener('visibilitychange', function () {
       if (doc.hidden) { if (!reel.paused) { away = true; reel.pause(); } }
@@ -1465,8 +1622,10 @@
   // ------------------------------------------------------------------ The form
 
   // "Tell us" brings the island down from the top of the page as a form. What is written
-  // in it goes to the maker's inbox by Web3Forms, which turns a form into an email, with
-  // the access key in the form's data-key (release.sh form KEY writes it there).
+  // in it goes to Aloft's own service, which keeps it for its maker to read and answer,
+  // and tells him by email. If the service cannot be reached it goes by Web3Forms instead,
+  // which turns a form into an email, with the access key in the form's data-key
+  // (release.sh form KEY writes it there).
   var sheet = $('sheet');
   var form = $('tell');
   if (sheet && form && sheet.showModal) {
@@ -1500,7 +1659,9 @@
       if (words.length < 3) { note('Write a line first.', 'bad'); text.focus(); return; }
       var mail = $('tellMail').value.trim();
       if (mail && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) { note('That email address does not look right.', 'bad'); $('tellMail').focus(); return; }
-      if (key.length < 12) { note('This form has no inbox yet. It needs its key.', 'bad'); return; }
+      var direct = service.indexOf('https://') === 0;
+      if (!direct && key.length < 12) { note('This form has no inbox yet. It needs its key.', 'bad'); return; }
+      var robot = form.querySelector('input[name="botcheck"]').checked;
       var packet = new FormData();
       packet.append('access_key', key);
       packet.append('subject', 'Aloft: ' + kind.toLowerCase());
@@ -1508,25 +1669,40 @@
       packet.append('About', kind);
       packet.append('message', words);
       if (mail) packet.append('email', mail);
-      if (form.querySelector('input[name="botcheck"]').checked) packet.append('botcheck', 'on');
+      if (robot) packet.append('botcheck', 'on');
       send.disabled = true;
       sheet.setAttribute('data-mood', 'working');
       note('Sending…');
-      var failed = function () {
+      var failed = function (why) {
         send.disabled = false;
         sheet.setAttribute('data-mood', 'calm');
-        note('It did not go. Check your connection and try again.', 'bad');
+        note(typeof why === 'string' && why ? why : 'It did not go. Check your connection and try again.', 'bad');
       };
-      window.fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { Accept: 'application/json' }, body: packet })
-        .then(function (answer) { return answer.json().then(function (said) { return answer.ok && said && said.success !== false; }, function () { return answer.ok; }); })
-        .then(function (went) {
-          if (!went) { failed(); return; }
-          sheet.setAttribute('data-mood', 'happy');
-          tally('form');
-          note('Sent. Thank you. It is read.', 'good');
-          form.reset();
-          closing = setTimeout(function () { sheet.setAttribute('data-mood', 'calm'); sheet.close(); }, 2600);
-        }, failed);
+      var went = function () {
+        sheet.setAttribute('data-mood', 'happy');
+        tally('form');
+        note(mail ? 'Sent. Thank you. You will get an answer by email.' : 'Sent. Thank you. It is read.', 'good');
+        form.reset();
+        closing = setTimeout(function () { sheet.setAttribute('data-mood', 'calm'); sheet.close(); }, 2600);
+      };
+      var byForm = function () {
+        if (key.length < 12) { failed(); return; }
+        window.fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { Accept: 'application/json' }, body: packet })
+          .then(function (answer) { return answer.json().then(function (said) { return answer.ok && said && said.success !== false; }, function () { return answer.ok; }); })
+          .then(function (arrived) { if (arrived) went(); else failed(); }, function () { failed(); });
+      };
+      if (!direct) { byForm(); return; }
+      // Sent as plain words, so the browser asks the service nothing beforehand.
+      window.fetch(service + '/v1/message', { method: 'POST', body: JSON.stringify({ kind: kind, text: words, email: mail, botcheck: robot }) })
+        .then(function (answer) {
+          if (answer.ok) { went(); return; }
+          // The service read it and said no (too long, too many): its own words say why.
+          if (answer.status === 400 || answer.status === 429) {
+            answer.json().then(function (said) { failed(said && said.error && said.error.message); }, function () { failed(); });
+            return;
+          }
+          byForm();
+        }, byForm);
     });
   }
 
