@@ -15,7 +15,7 @@
 <meta name="theme-color" content="#eef1f4" id="tint">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <script>try{if(localStorage.getItem("aloft-theme")==="night")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
-<link rel="stylesheet" href="site.css?v=1797781503">
+<link rel="stylesheet" href="site.css?v=1797843333">
 </head>
 <body>
 
@@ -107,6 +107,14 @@
 
   <p class="fine" id="payNote" aria-live="polite">Paddle is being asked what Aloft Pro costs where you are.</p>
   <p class="fine">The payment is taken by Paddle, our reseller, which also sends the receipt. By subscribing you agree to <a href="terms.html">the terms</a>; see also <a href="refunds.html">refunds</a> and <a href="privacy.html">privacy</a>.</p>
+
+  <!-- Paddle's checkout, shown here in the page rather than over it. Picking a plan reveals
+       it; "Back to plans" returns. The frame below carries the class Paddle is told to fill
+       (frameTarget). Everything about paying happens inside it. -->
+  <div id="checkout" class="checkout" hidden>
+    <button type="button" class="backplans" id="backPlans" aria-label="Back to the plans">← Back to plans</button>
+    <div class="aloft-checkout-frame" id="checkoutFrame"></div>
+  </div>
 </section>
 
 <noscript><p>The shop needs JavaScript to open Paddle's checkout. Aloft Pro is $29 a year or $3.99 a month; to buy without JavaScript, write to support@helloaloft.com.</p></noscript>
@@ -120,7 +128,7 @@
   </div>
 </footer>
 
-<script src="site.js?v=1797781503"></script>
+<script src="site.js?v=1797843333"></script>
 <script>
 // The shop. Paddle's own script is fetched only when Aloft Pro is on sale, which is when
 // this page was published with a token, the account it belongs to, and the prices of at
@@ -272,9 +280,27 @@
     }, quiet);
   }
 
-  // ---- Paddle's checkout, over the page, all on one page of its own.
+  // ---- Paddle's checkout, shown inside this page in a frame of its own (not a popup).
   function look() {
-    return { displayMode: 'overlay', variant: 'one-page', theme: doc.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light' };
+    return {
+      displayMode: 'inline',
+      // The class on the empty div above; Paddle renders the checkout into it.
+      frameTarget: 'aloft-checkout-frame',
+      frameInitialHeight: 450,
+      frameStyle: 'width:100%; min-width:312px; background-color:transparent; border:none;',
+      theme: doc.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'
+    };
+  }
+  // The checkout takes the place of the plans; "Back to plans" brings them back.
+  function showCheckout() {
+    $('choosing').classList.add('buying');
+    $('checkout').hidden = false;
+    try { window.scrollTo(0, 0); } catch (error) {}
+  }
+  function showPlans() {
+    try { window.Paddle.Checkout.close(); } catch (error) {}
+    $('choosing').classList.remove('buying');
+    $('checkout').hidden = true;
   }
   function subscribe(plan) {
     var order = {
@@ -283,7 +309,13 @@
       settings: look()
     };
     if (install) order.customData = { install: install };
-    window.Paddle.Checkout.open(order);
+    showCheckout();
+    try {
+      window.Paddle.Checkout.open(order);
+    } catch (error) {
+      showPlans();
+      if (window.console && console.error) console.error('Aloft shop: the checkout did not open.', error);
+    }
   }
   // After paying: on to the page that shows the key, with the payment's name so that page
   // can ask for it. Paddle's own way of sending people on (successUrl) cannot carry that name.
@@ -316,6 +348,10 @@
       plan.button.disabled = false;
       plan.button.addEventListener('click', function () { subscribe(plan); });
     });
+    var back = $('backPlans');
+    if (back) back.addEventListener('click', showPlans);
+    // A checkout Paddle opens by itself from one of its links (?_ptxn=) needs its frame in view.
+    if (asked.has('_ptxn')) showCheckout();
     paint();
     prices();
   };
