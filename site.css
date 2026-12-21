@@ -991,10 +991,13 @@ html[data-theme="dark"] .foot { box-shadow: inset 0 0 0 1px rgba(var(--foam-rgb)
 .shop .go:disabled { opacity: 0.55; cursor: default; transform: none; }
 .shop .fine { font-size: 14.5px; color: var(--ink-3); }
 .shop .plans + .fine { margin-top: 26px; }
-/* The inline checkout takes the plans' place. When #choosing is "buying", the plan-picking
-   parts are hidden and the checkout frame (Paddle fills it) is shown in their place. */
-#choosing.buying .first, #choosing.buying .testing, #choosing.buying #cycle, #choosing.buying #plans, #choosing.buying .fine { display: none; }
-.checkout { margin-top: 18px; }
+/* The inline checkout takes the plans' place. While the body is "buying", the plan-picking
+   parts (heading included) are hidden and the page's big top gap is pulled in, so the
+   checkout sits near the top with just the "Back to plans" button above it. */
+body.buying .page.shop { padding-top: calc(var(--bar) + 26px); }
+body.buying #choosing { margin-top: 0; }
+body.buying #choosing > h1, body.buying #choosing .first, body.buying #choosing .testing, body.buying #choosing #cycle, body.buying #choosing #plans, body.buying #choosing .fine { display: none; }
+.checkout { margin-top: 2px; }
 .backplans { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 16px; padding: 9px 15px 9px 12px; border: 0; border-radius: 999px; background: rgba(125, 134, 148, 0.14); color: inherit; font: 600 14px/1 var(--plain); cursor: pointer; transition: background 0.15s; }
 .backplans:hover { background: rgba(125, 134, 148, 0.24); }
 .backplans:active { transform: scale(0.97); }

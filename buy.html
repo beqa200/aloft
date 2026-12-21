@@ -15,7 +15,7 @@
 <meta name="theme-color" content="#eef1f4" id="tint">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <script>try{if(localStorage.getItem("aloft-theme")==="night")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
-<link rel="stylesheet" href="site.css?v=1797843333">
+<link rel="stylesheet" href="site.css?v=1797846263">
 </head>
 <body>
 
@@ -128,7 +128,7 @@
   </div>
 </footer>
 
-<script src="site.js?v=1797843333"></script>
+<script src="site.js?v=1797846263"></script>
 <script>
 // The shop. Paddle's own script is fetched only when Aloft Pro is on sale, which is when
 // this page was published with a token, the account it belongs to, and the prices of at
@@ -293,13 +293,13 @@
   }
   // The checkout takes the place of the plans; "Back to plans" brings them back.
   function showCheckout() {
-    $('choosing').classList.add('buying');
+    doc.body.classList.add('buying');
     $('checkout').hidden = false;
     try { window.scrollTo(0, 0); } catch (error) {}
   }
   function showPlans() {
     try { window.Paddle.Checkout.close(); } catch (error) {}
-    $('choosing').classList.remove('buying');
+    doc.body.classList.remove('buying');
     $('checkout').hidden = true;
   }
   function subscribe(plan) {
