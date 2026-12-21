@@ -965,6 +965,36 @@ section#plans .plan.pro .gist { color: var(--on-second); }
 section#plans .plan.pro .gist b { color: var(--glow); font-weight: 700; }
 section#plans .plan.pro li [data-icon] { background: rgba(128, 230, 219, 0.16); }
 section#plans .plan.pro li:first-child { color: var(--on-first); font-weight: 600; }
+/* In a short window the cards are drawn closer, so both are whole on screen under the
+   header when "Pricing" brings the visitor here. */
+@media (max-height: 1100px) and (min-width: 821px) {
+  section#plans .plan { padding: 30px clamp(26px, 3vw, 38px) 26px; }
+  section#plans .plan .price { margin-top: 10px; font-size: clamp(2rem, 3.4vw, 2.7rem); }
+  section#plans .plan .gist { margin-top: 8px; font-size: 15px; }
+  section#plans .plan ul { margin-top: 14px; }
+  section#plans .plan li { padding: 9px 0; font-size: 15px; }
+  section#plans .plan .buy, section#plans .plan .takeit { padding-top: 20px; }
+}
+@media (max-height: 960px) and (min-width: 821px) {
+  section#plans .lede { max-width: 46rem; margin-top: 14px; }
+  section#plans .plans { margin-top: 34px; }
+  section#plans .plan { padding: 24px clamp(24px, 2.6vw, 32px) 20px; }
+  section#plans .plan li { padding: 7px 0; font-size: 14.5px; line-height: 1.4; }
+  section#plans .plan .gist { min-height: 0; }
+  section#plans .plan ul { margin-top: 12px; }
+  section#plans .plan .buy, section#plans .plan .takeit { padding-top: 16px; }
+}
+/* Shorter still: the line under the heading goes, and the heading and both cards fit. */
+@media (max-height: 834px) and (min-width: 821px) {
+  section#plans .lede { display: none; }
+}
+@media (max-height: 780px) and (min-width: 821px) {
+  section#plans h2 { font-size: clamp(2rem, 4.2vw, 2.9rem); }
+  section#plans .plans { margin-top: 22px; }
+  section#plans .plan { padding: 20px clamp(22px, 2.4vw, 30px) 16px; }
+  section#plans .plan li { padding: 5px 0; }
+  section#plans .plan .buy, section#plans .plan .takeit { padding-top: 12px; }
+}
 /* How Aloft Pro is come by, on the first page: the word about the beta, or the way to the
    shop. Which one is decided when the site is published (release.sh takes the other line
    out and writes data-shop). A page opened straight from the folder shows the first. */

@@ -1790,6 +1790,56 @@
     happen(what);
   });
 
+  // ------------------------------------------------------------------ To the prices
+
+  // "Pricing" in the header, and the Pro badge, go down to the prices so that the two
+  // cards are whole on screen and not cut off at the bottom: the heading under the header
+  // when there is room for all of it (site.css draws the cards closer in a short window
+  // for that), else the top of the cards under the header and no half a heading. Both
+  // stop clear of the island, which hangs lower than the header when it has news.
+  var prices = $('plans');
+  function toPrices(smooth) {
+    var pair = prices.querySelector('.plans');
+    if (!pair) return;
+    var head = ($('bar') || {}).offsetHeight || 44;
+    var at = window.pageYOffset;
+    var pairBox = pair.getBoundingClientRect();
+    var top = prices.getBoundingClientRect().top + at - head - 76;
+    if (pairBox.bottom + at + 14 > top + window.innerHeight) top = pairBox.top + at - head - 14;
+    top = Math.max(0, top);
+    if (Math.abs(top - at) > 3) window.scrollTo({ top: top, behavior: smooth && !still ? 'smooth' : 'auto' });
+  }
+  // The page above the prices can still change its height while it is passed (parts of
+  // it wake as they come into view), so it is looked at again twice on the way. Not
+  // once the visitor has taken the page in hand.
+  var pricesAgain = 0;
+  function toPricesSurely() {
+    clearTimeout(pricesAgain);
+    toPrices(true);
+    pricesAgain = setTimeout(function () {
+      toPrices(true);
+      pricesAgain = setTimeout(function () { toPrices(true); }, 700);
+    }, 700);
+  }
+  ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (name) {
+    window.addEventListener(name, function () { clearTimeout(pricesAgain); }, { passive: true });
+  });
+  if (prices && prices.tagName === 'SECTION') {
+    Array.prototype.forEach.call(doc.querySelectorAll('a[href="#plans"]'), function (link) {
+      link.addEventListener('click', function (event) {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        toPricesSurely();
+        try { history.replaceState(null, '', '#plans'); } catch (error) {}
+      });
+    });
+    // Come from another page straight to the prices: the same, once the page has its size.
+    if (location.hash === '#plans') {
+      setTimeout(function () { toPrices(false); }, 80);
+      window.addEventListener('load', function () { setTimeout(function () { toPrices(false); }, 120); });
+    }
+  }
+
   // ------------------------------------------------------------------ The first seconds
 
   // The island starts empty when it is about to take the day in.
