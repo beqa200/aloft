@@ -993,55 +993,75 @@
   });
   ask('brief', 'Brief me', 0);
 
-  // Copying the install line: the button says so, the line under it says what to do next,
-  // and the island is pleased.
-  Array.prototype.forEach.call(doc.querySelectorAll('.copy'), function (button) {
-    var box = button.closest('.getit');
-    var line = box.querySelector('.cmd');
+  // Getting Aloft. On a Mac the button downloads it: it says so, the line under it says
+  // what to do next, and the island is pleased. On a phone, where a Mac app cannot be
+  // installed, it sends the page to the visitor's Mac by the phone's own share sheet
+  // (AirDrop, a message, a note), and the Terminal line, of no use there, is not shown.
+  var ua = navigator.userAgent || '';
+  var aMac = /Macintosh/.test(ua) && !(navigator.maxTouchPoints > 1);
+  var phone = !aMac && typeof navigator.share === 'function' && window.matchMedia('(pointer: coarse)').matches;
+  var home = (doc.querySelector('link[rel="canonical"]') || {}).href || location.origin + '/';
+  // Kept in this browser only: the page after buying Aloft Pro then knows not to ask for
+  // the install again.
+  var gotIt = function () { try { window.localStorage.setItem('aloft-got', '1'); } catch (error) { /* then it asks */ } };
+  Array.prototype.forEach.call(doc.querySelectorAll('.getit'), function (box) {
+    var button = box.querySelector('.dl');
     var note = box.querySelector('.fits');
+    var alt = box.querySelector('.alt');
     var back = 0;
+    if (!button || !note) return;
     note.setAttribute('role', 'status');
-    // On a phone there is no Terminal to paste into. The button sends the page to the
-    // visitor's Mac instead, by the phone's own share sheet (AirDrop, a message, a note).
-    var ua = navigator.userAgent || '';
-    var aMac = /Macintosh/.test(ua) && !(navigator.maxTouchPoints > 1);
-    var phone = !aMac && typeof navigator.share === 'function' && window.matchMedia('(pointer: coarse)').matches;
+    var tellNote = function (words) {
+      note.textContent = words;
+      note.classList.add('told');
+      clearTimeout(back);
+      back = setTimeout(function () { note.textContent = note.getAttribute('data-rest'); note.classList.remove('told'); }, 9000);
+    };
+    var pressed = function () {
+      button.classList.add('done');
+      setTimeout(function () { button.classList.remove('done'); }, 2400);
+    };
     if (phone) {
-      var home = (doc.querySelector('link[rel="canonical"]') || {}).href || location.origin + '/';
+      if (alt) alt.hidden = true;
       button.querySelector('.a').textContent = 'Send it to my Mac';
       button.querySelector('.b').textContent = 'Sent';
-      note.textContent = 'Aloft is a Mac app. Send this page to your Mac and install it there: it is free to start.';
+      note.textContent = 'Aloft is a Mac app. Send this page to your Mac and download it there: it is free to start.';
       note.setAttribute('data-rest', note.textContent);
-      button.addEventListener('click', function () {
+      button.addEventListener('click', function (event) {
+        event.preventDefault();
         navigator.share({ title: 'Aloft', text: 'Aloft: your whole working day, in your Mac\u2019s notch.', url: home }).then(function () {
           tally('share');
-          button.classList.add('done');
-          note.textContent = 'Sent. Open it on your Mac and press \u201cCopy install command\u201d.';
-          note.classList.add('told');
-          clearTimeout(back);
-          setTimeout(function () { button.classList.remove('done'); }, 2400);
-          back = setTimeout(function () { note.textContent = note.getAttribute('data-rest'); note.classList.remove('told'); }, 8000);
+          pressed();
+          tellNote('Sent. Open it on your Mac and press \u201cDownload for Mac\u201d.');
         }, function () { /* the sheet was closed: nothing was sent, and nothing is said */ });
       });
       return;
     }
     button.addEventListener('click', function () {
-      var text = line.textContent;
+      // The download itself is the link's: this only says what comes next.
+      used(true);
+      tally('copy');
+      gotIt();
+      pressed();
+      tellNote('Downloading. Open Aloft.dmg, drag Aloft into Applications, and open it.');
+      if (state !== 'closed') setState('closed');
+      feel('happy', 2200);
+      say('Downloading. Drag me into Applications.');
+    });
+
+    // The Terminal line, for those who would rather.
+    var copy = alt && alt.querySelector('.copy');
+    var line = alt && alt.querySelector('.cmd');
+    if (!copy || !line) return;
+    copy.addEventListener('click', function () {
       function done() {
         used(true);
         tally('copy');
-        // Kept in this browser only: the page after buying Aloft Pro then knows not to
-        // ask for the install again.
-        try { window.localStorage.setItem('aloft-got', '1'); } catch (error) { /* then it asks */ }
-        button.classList.add('done');
-        note.textContent = 'Copied. Open Terminal, paste it, and press Return.';
-        note.classList.add('told');
-        if (state !== 'closed') setState('closed');
+        gotIt();
+        copy.textContent = 'Copied';
+        setTimeout(function () { copy.textContent = 'Copy'; }, 2400);
+        tellNote('Copied. Open Terminal, paste it, and press Return.');
         feel('happy', 2200);
-        say('Copied. Now paste it into Terminal.');
-        clearTimeout(back);
-        setTimeout(function () { button.classList.remove('done'); }, 2400);
-        back = setTimeout(function () { note.textContent = note.getAttribute('data-rest'); note.classList.remove('told'); }, 8000);
       }
       function byHand() {
         var range = doc.createRange();
@@ -1051,11 +1071,8 @@
         chosen.addRange(range);
         try { if (doc.execCommand('copy')) done(); } catch (error) { /* the line stays selected, to copy by hand */ }
       }
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(done, byHand);
-      } else {
-        byHand();
-      }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(line.textContent).then(done, byHand);
+      else byHand();
     });
   });
 

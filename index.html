@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <script>try{if(localStorage.getItem("aloft-theme")==="night")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
-<link rel="stylesheet" href="site.css?v=1797881949">
+<link rel="stylesheet" href="site.css?v=1797883146">
 </head>
 <body>
 
@@ -39,7 +39,7 @@
       <a href="#plans">Pricing</a>
     </nav>
     <button type="button" class="mode" id="mode" aria-label="Show the page by night"><span data-icon="moon"></span></button>
-    <a class="get" href="#install"><span class="eyes" aria-hidden="true"><i></i><i></i></span>Install</a>
+    <a class="get" href="#install"><span class="eyes" aria-hidden="true"><i></i><i></i></span>Download</a>
   </div>
 </header>
 
@@ -68,10 +68,9 @@
     <p class="sub">Aloft keeps watch over your meetings, messages and tasks, and over Claude Code and pull requests if you write code. Ask its AI assistant anything, or press Brief me.</p>
     <div class="getit">
       <div class="cta">
-        <button type="button" class="go bright copy"><span class="eyes" aria-hidden="true"><i></i><i></i></span><span class="stack"><span class="a">Copy install command</span><span class="b" aria-hidden="true">Copied</span></span></button>
+        <a class="go bright dl" href="https://github.com/beqa200/aloft/releases/latest/download/Aloft.dmg"><span class="eyes" aria-hidden="true"><i></i><i></i></span><span class="stack"><span class="a">Download for Mac</span><span class="b" aria-hidden="true">Downloading</span></span></a>
         <a class="soft" href="#install">How it installs</a>
       </div>
-      <code class="cmd hide">curl -fsSL https://helloaloft.com/install.sh | sh</code>
       <p class="fits" data-rest="Free to start. No account, no card. For Macs with an Apple chip and macOS 13 or later.">Free to start. No account, no card. For Macs with an Apple chip and macOS 13 or later.</p>
     </div>
   </div>
@@ -103,8 +102,8 @@
   <p class="lede">From the morning brief to the evening total, in 75 seconds.<span id="pickHour" hidden> Pick an hour, or drag the sun to any moment.</span></p>
   <div class="film" id="film" data-state="rest" data-length="75.7">
     <div class="lid">
-      <video id="reel" poster="day.jpg?v=1797881949" preload="none" muted playsinline controls aria-label="A film of one working day with Aloft. 75 seconds, without sound.">
-        <source src="day.mp4?v=1797881949" type="video/mp4">
+      <video id="reel" poster="day.jpg?v=1797883146" preload="none" muted playsinline controls aria-label="A film of one working day with Aloft. 75 seconds, without sound.">
+        <source src="day.mp4?v=1797883146" type="video/mp4">
       </video>
       <button type="button" class="go bright roll" id="roll" hidden><span class="mark" id="rollMark"></span><span id="rollSays">Play the film</span></button>
     </div>
@@ -286,8 +285,8 @@
       </p></div>
     </details>
     <details>
-      <summary>Why a line in Terminal, and not a download?</summary>
-      <div class="say"><p>Aloft is in beta and is not yet signed with an Apple Developer ID, and a Mac refuses such an app when a browser downloads it. The line fetches the same app from GitHub, checks that it is whole and that it is Aloft, and puts it in Applications. You can <a href="install.sh">read the script</a> first; it is short.</p></div>
+      <summary>Is it safe to install?</summary>
+      <div class="say"><p>Yes. Aloft is signed with an Apple Developer ID, and Apple checks every version before it is released, so your Mac opens it without a warning. If you prefer Terminal, the line under the last download button gets the same app from GitHub, checks it, and puts it in Applications. You can <a href="install.sh">read the script</a> first; it is short.</p></div>
     </details>
     <details>
       <summary>Does it work on a Mac without a notch?</summary>
@@ -319,16 +318,17 @@
     <h2>Put it in your notch</h2>
     <div class="getit">
       <div class="cta">
-        <button type="button" class="go bright copy"><span class="eyes" aria-hidden="true"><i></i><i></i></span><span class="stack"><span class="a">Copy install command</span><span class="b" aria-hidden="true">Copied</span></span></button>
+        <a class="go bright dl" href="https://github.com/beqa200/aloft/releases/latest/download/Aloft.dmg"><span class="eyes" aria-hidden="true"><i></i><i></i></span><span class="stack"><span class="a">Download for Mac</span><span class="b" aria-hidden="true">Downloading</span></span></a>
       </div>
-      <p class="cmdline"><code class="cmd">curl -fsSL https://helloaloft.com/install.sh | sh</code></p>
       <p class="fits" data-rest="Free to start. No account, no card. For Macs with an Apple chip and macOS 13 or later.">Free to start. No account, no card. For Macs with an Apple chip and macOS 13 or later.</p>
+      <!-- For people who would rather use Terminal: the same app, by one line. -->
+      <p class="alt"><span>Or in Terminal:</span> <code class="cmd">curl -fsSL https://helloaloft.com/install.sh | sh</code> <button type="button" class="copy">Copy</button></p>
     </div>
   </div>
 
   <ol class="steps">
-    <li><b>Paste the line into Terminal.</b> It fetches Aloft, puts it in Applications and opens it. It asks for no password and changes nothing but Aloft.</li>
-    <li><b>Look at the top of your screen.</b> The island is there. On a Mac without a notch it is a small pill in the menu bar.</li>
+    <li><b>Drag Aloft into Applications.</b> Open Aloft.dmg from your Downloads, and drag Aloft onto the Applications folder beside it.</li>
+    <li><b>Open it, and look at the top of your screen.</b> The island is there. On a Mac without a notch it is a small pill in the menu bar.</li>
     <li><b>Answer the welcome.</b> It asks what you use and helps you connect it. It takes about a minute.</li>
   </ol>
 </section>
@@ -378,6 +378,6 @@
   </form>
 </dialog>
 
-<script src="site.js?v=1797881949"></script>
+<script src="site.js?v=1797883146"></script>
 </body>
 </html>

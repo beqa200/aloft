@@ -953,6 +953,12 @@ main > section.last { max-width: none; padding: 0 14px; }
 .finale .cmdline { margin-top: 24px; }
 .finale .fits { display: table; margin: 10px auto 0; padding: 7px 15px; border-radius: 999px; font-size: 14px; }
 .finale .fits.told { font-weight: 600; }
+/* The Terminal line, quietly under the download, for those who would rather. */
+.alt { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin-top: 22px; font-size: 13.5px; color: rgba(255, 255, 255, 0.82); }
+.alt[hidden] { display: none; }
+.alt .cmd { padding: 6px 12px; font-size: 12.5px; }
+.alt .copy { height: 30px; padding: 0 13px; border: 0; border-radius: 999px; background: rgba(255, 255, 255, 0.18); color: #fff; font: 700 13px/1 var(--display); cursor: pointer; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.alt .copy:hover { background: rgba(255, 255, 255, 0.28); }
 
 .steps { list-style: none; counter-reset: step; max-width: 1104px; margin: clamp(64px, 8vw, 104px) auto 0; padding: 0 14px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 40px; }
 .steps li { counter-increment: step; font-size: 16px; color: var(--ink-2); }
