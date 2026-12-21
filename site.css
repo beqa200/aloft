@@ -720,35 +720,56 @@ html[data-theme="dark"] .lid { box-shadow: inset 0 0 0 1px rgba(var(--foam-rgb),
 .track i { position: absolute; left: 0; top: 0; bottom: 0; width: calc(var(--at, 0) * 1%); border-radius: 2px; background: var(--ink); }
 .track b { position: absolute; left: calc(var(--at, 0) * 1%); top: 50%; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: var(--beacon); box-shadow: 0 0 0 4px var(--page), 0 0 18px 3px rgba(255, 166, 77, 0.55); transition: transform 0.3s var(--alive); }
 .film[data-state="rest"] .track b { transform: scale(0.6); }
-.hours { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); }
+.hours { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); }
 .hours button { position: relative; display: grid; justify-items: start; gap: 1px; width: calc(100% - 6px); margin-left: -8px; padding: 30px 6px 7px 8px; border: 0; border-radius: 10px; background: none; color: var(--ink-3); text-align: left; transition: color 0.3s ease; }
 .hours button::before { content: ""; position: absolute; left: 8px; top: 7px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--page); box-shadow: inset 0 0 0 2px rgba(var(--tint), 0.28); transition: box-shadow 0.3s ease, transform 0.3s var(--alive); }
 .hours b { font: 800 16px/1.2 var(--display); letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
-.hours span { font-size: 13.5px; line-height: 1.3; letter-spacing: -0.003em; }
+.hours span { font-size: 13px; line-height: 1.3; letter-spacing: -0.003em; white-space: nowrap; }
 .hours button:hover { color: var(--ink); }
 .hours button:hover::before { transform: scale(1.25); }
 .hours li.been button { color: var(--ink-2); }
 .hours li.been button::before, .hours li.now button::before { box-shadow: inset 0 0 0 5px var(--ink); }
 .hours li.now button { color: var(--ink); }
 .hours button:focus-visible { outline-offset: 2px; }
+/* Ten hours in one row need room. Where the film's screen is narrower than that, whatever
+   the window is (a short window makes the screen narrow too), they are two rows of five
+   to press, with the hour's sentence over them. */
+.film { container: film / inline-size; }
+@container film (max-width: 899px) {
+  .reelbar { grid-template-areas: "knob saying full" "rail rail rail"; align-items: center; gap: 16px 14px; margin-top: 18px; }
+  .saying { display: block; min-height: 2.7em; font-size: 15.5px; line-height: 1.35; color: var(--ink-2); text-align: center; text-wrap: balance; align-content: center; }
+  .rail { padding-top: 0; }
+  .track { display: none; }
+  .hours { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+  .hours button { justify-items: center; width: 100%; margin-left: 0; padding: 10px 2px 9px; border-radius: 13px; background: rgba(var(--tint), 0.055); text-align: center; transition: background-color 0.3s ease, color 0.3s ease; }
+  .hours button::before { display: none; }
+  .hours b { font-size: 15px; }
+  .hours li.now button { background: var(--go-bg); color: var(--go-fg); }
+}
 @media (max-width: 820px) {
   /* On a narrow screen the film's own words are small, so the hour's sentence is said
-     again under it, and the hours are two rows of four to press. */
+     again under it, and the hours are two rows of five to press. */
   .reelbar { grid-template-columns: 42px minmax(0, 1fr) 42px; grid-template-areas: "knob saying full" "rail rail rail"; align-items: center; gap: 16px 12px; margin-top: 16px; }
   .knob { width: 42px; height: 42px; }
   .saying { display: block; min-height: 2.7em; font-size: 15px; line-height: 1.35; color: var(--ink-2); text-align: center; text-wrap: balance; align-content: center; }
   .rail { padding-top: 0; }
   .track { display: none; }
-  .hours { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .hours { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
   .hours button { justify-items: center; width: 100%; margin-left: 0; padding: 10px 2px 9px; border-radius: 13px; background: rgba(var(--tint), 0.055); text-align: center; transition: background-color 0.3s ease, color 0.3s ease; }
   .hours button::before { display: none; }
   .hours b { font-size: 14.5px; }
-  .hours span { font-size: 12px; }
+  .hours span { font-size: 11.5px; letter-spacing: -0.015em; }
   .hours li.now button { background: var(--go-bg); color: var(--go-fg); }
   .roll { height: 46px; padding: 0 20px 0 16px; font-size: 15px; gap: 8px; }
   .reelctl { left: calc(var(--rim) + 11px); right: calc(var(--rim) + 11px); bottom: calc(var(--rim) + 1px); gap: 9px; }
   .reelctl::before { left: -11px; right: -11px; bottom: -1px; height: 54px; }
   .clock { font-size: 11.5px; }
+}
+@media (max-width: 380px) {
+  .hours { gap: 4px; }
+  .hours button { padding-left: 0; padding-right: 0; }
+  .hours b { font-size: 13.5px; }
+  .hours span { font-size: 10.5px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .track b, .hours button, .hours button::before, .knob, .roll, .scrub b, .scrub i, .scrub::before, .reelctl, .clock { transition: none; }

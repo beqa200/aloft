@@ -1504,6 +1504,9 @@
         start();
       } else {
         reel.currentTime = time;
+        // Moved back from the end, it is a film to carry on with again; said at once, and
+        // not only when that part of the film has arrived.
+        if (shownState === 'over' && !andPlay && time < whole() - 0.2) tell('held');
         if (andPlay) { held = false; start(); }
       }
       paint(time);
