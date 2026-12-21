@@ -681,27 +681,6 @@ html[data-theme="dark"] .lid { box-shadow: inset 0 0 0 1px rgba(var(--foam-rgb),
 .roll .mark, .knob { display: grid; place-items: center; }
 /* The film is on its way: a small ring turns where the play mark was. */
 .film .ring { display: block; width: 15px; height: 15px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: ring 0.8s linear infinite; }
-/* The film in seconds: a line along the foot of the picture, to press or drag, and the
-   time beside it. While the film plays untouched it is only a thin line; under the
-   pointer, stopped, or held by a finger it is the whole thing. */
-.reelctl { position: absolute; z-index: 1; left: calc(var(--rim) + 16px); right: calc(var(--rim) + 16px); bottom: calc(var(--rim) + 6px); display: flex; align-items: center; gap: 12px; opacity: 0; pointer-events: none; transition: opacity 0.25s ease; }
-.reelctl[hidden] { display: none; }
-.reelctl::before { content: ""; position: absolute; z-index: -1; left: -16px; right: -16px; bottom: -6px; height: 72px; border-radius: 0 0 clamp(10px, 1.7vw, 20px) clamp(10px, 1.7vw, 20px); background: linear-gradient(to top, rgba(4, 8, 20, 0.62), rgba(4, 8, 20, 0.28) 55%, rgba(4, 8, 20, 0)); pointer-events: none; transition: opacity 0.25s ease; }
-.film[data-state="playing"] .reelctl, .film[data-state="held"] .reelctl, .film[data-state="loading"] .reelctl, .film[data-state="over"] .reelctl { opacity: 1; pointer-events: auto; }
-.scrub { position: relative; flex: 1 1 auto; min-width: 0; height: 28px; cursor: pointer; touch-action: none; outline: 0; -webkit-tap-highlight-color: transparent; }
-.scrub::before, .scrub i { content: ""; position: absolute; left: 0; top: 50%; height: 4px; margin-top: -2px; border-radius: 4px; transition: height 0.2s ease, margin-top 0.2s ease, opacity 0.25s ease; }
-.scrub::before { right: 0; background: rgba(255, 255, 255, 0.34); }
-.scrub i { width: calc(var(--at, 0) * 1%); background: #fff; box-shadow: 0 0 3px rgba(4, 8, 20, 0.35); }
-.scrub b { position: absolute; left: calc(var(--at, 0) * 1%); top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: #fff; box-shadow: 0 1px 5px rgba(0, 0, 0, 0.45); transform: scale(0); transition: transform 0.22s var(--alive); }
-.scrub:hover b, .scrub:focus-visible b, .film[data-drag] .scrub b { transform: scale(1); }
-.film[data-state="held"] .scrub b, .film[data-state="over"] .scrub b { transform: scale(0.86); }
-.scrub:hover b, .film[data-drag] .scrub b { transform: scale(1.1); }
-.scrub:focus-visible::before { box-shadow: 0 0 0 2px rgba(4, 8, 20, 0.6), 0 0 0 4px #fff; }
-.clock { flex: none; font: 600 12.5px/1 var(--plain); letter-spacing: 0.01em; font-variant-numeric: tabular-nums; color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55); white-space: nowrap; transition: opacity 0.25s ease; }
-.film[data-state="playing"]:not([data-drag]) .lid:not(:hover) .reelctl:not(:focus-within) .clock,
-.film[data-state="playing"]:not([data-drag]) .lid:not(:hover) .reelctl:not(:focus-within)::before { opacity: 0; }
-.film[data-state="playing"]:not([data-drag]) .lid:not(:hover) .reelctl:not(:focus-within) .scrub::before,
-.film[data-state="playing"]:not([data-drag]) .lid:not(:hover) .reelctl:not(:focus-within) .scrub i { height: 2px; margin-top: -1px; opacity: 0.72; }
 .roll .mark svg { width: 17px; height: 17px; }
 .roll:focus-visible { outline: 2px solid #fff; outline-offset: 3px; border-radius: 999px; }
 
@@ -720,6 +699,13 @@ html[data-theme="dark"] .lid { box-shadow: inset 0 0 0 1px rgba(var(--foam-rgb),
 .track i { position: absolute; left: 0; top: 0; bottom: 0; width: calc(var(--at, 0) * 1%); border-radius: 2px; background: var(--ink); }
 .track b { position: absolute; left: calc(var(--at, 0) * 1%); top: 50%; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: var(--beacon); box-shadow: 0 0 0 4px var(--page), 0 0 18px 3px rgba(255, 166, 77, 0.55); transition: transform 0.3s var(--alive); }
 .film[data-state="rest"] .track b { transform: scale(0.6); }
+/* Pressing or dragging anywhere along the day's line goes to that moment: an unseen strip
+   over the line, above the hours' dots. The sun grows under the pointer. */
+.seek { position: absolute; z-index: 2; left: -8px; right: -8px; top: 8px; height: 30px; cursor: pointer; touch-action: none; outline: 0; -webkit-tap-highlight-color: transparent; }
+.seek:focus-visible { border-radius: 10px; box-shadow: 0 0 0 2px var(--ink); }
+.rail:has(.seek:hover) .track b, .film[data-drag] .track b, .seek:focus-visible ~ .track b { transform: scale(1.25); }
+.film[data-drag] .track b { transition: none; }
+.film[data-drag], .film[data-drag] * { cursor: grabbing; user-select: none; -webkit-user-select: none; }
 .hours { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); }
 .hours button { position: relative; display: grid; justify-items: start; gap: 1px; width: calc(100% - 6px); margin-left: -8px; padding: 30px 6px 7px 8px; border: 0; border-radius: 10px; background: none; color: var(--ink-3); text-align: left; transition: color 0.3s ease; }
 .hours button::before { content: ""; position: absolute; left: 8px; top: 7px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--page); box-shadow: inset 0 0 0 2px rgba(var(--tint), 0.28); transition: box-shadow 0.3s ease, transform 0.3s var(--alive); }
@@ -738,8 +724,9 @@ html[data-theme="dark"] .lid { box-shadow: inset 0 0 0 1px rgba(var(--foam-rgb),
 @container film (max-width: 899px) {
   .reelbar { grid-template-areas: "knob saying full" "rail rail rail"; align-items: center; gap: 16px 14px; margin-top: 18px; }
   .saying { display: block; min-height: 2.7em; font-size: 15.5px; line-height: 1.35; color: var(--ink-2); text-align: center; text-wrap: balance; align-content: center; }
-  .rail { padding-top: 0; }
-  .track { display: none; }
+  .rail { padding-top: 34px; }
+  .track { top: 12px; }
+  .seek { left: 0; right: 0; top: 0; height: 28px; }
   .hours { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
   .hours button { justify-items: center; width: 100%; margin-left: 0; padding: 10px 2px 9px; border-radius: 13px; background: rgba(var(--tint), 0.055); text-align: center; transition: background-color 0.3s ease, color 0.3s ease; }
   .hours button::before { display: none; }
@@ -752,8 +739,9 @@ html[data-theme="dark"] .lid { box-shadow: inset 0 0 0 1px rgba(var(--foam-rgb),
   .reelbar { grid-template-columns: 42px minmax(0, 1fr) 42px; grid-template-areas: "knob saying full" "rail rail rail"; align-items: center; gap: 16px 12px; margin-top: 16px; }
   .knob { width: 42px; height: 42px; }
   .saying { display: block; min-height: 2.7em; font-size: 15px; line-height: 1.35; color: var(--ink-2); text-align: center; text-wrap: balance; align-content: center; }
-  .rail { padding-top: 0; }
-  .track { display: none; }
+  .rail { padding-top: 34px; }
+  .track { top: 12px; }
+  .seek { left: 0; right: 0; top: 0; height: 28px; }
   .hours { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
   .hours button { justify-items: center; width: 100%; margin-left: 0; padding: 10px 2px 9px; border-radius: 13px; background: rgba(var(--tint), 0.055); text-align: center; transition: background-color 0.3s ease, color 0.3s ease; }
   .hours button::before { display: none; }
@@ -761,9 +749,6 @@ html[data-theme="dark"] .lid { box-shadow: inset 0 0 0 1px rgba(var(--foam-rgb),
   .hours span { font-size: 11.5px; letter-spacing: -0.015em; }
   .hours li.now button { background: var(--go-bg); color: var(--go-fg); }
   .roll { height: 46px; padding: 0 20px 0 16px; font-size: 15px; gap: 8px; }
-  .reelctl { left: calc(var(--rim) + 11px); right: calc(var(--rim) + 11px); bottom: calc(var(--rim) + 1px); gap: 9px; }
-  .reelctl::before { left: -11px; right: -11px; bottom: -1px; height: 54px; }
-  .clock { font-size: 11.5px; }
 }
 @media (max-width: 380px) {
   .hours { gap: 4px; }
@@ -772,7 +757,7 @@ html[data-theme="dark"] .lid { box-shadow: inset 0 0 0 1px rgba(var(--foam-rgb),
   .hours span { font-size: 10.5px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .track b, .hours button, .hours button::before, .knob, .roll, .scrub b, .scrub i, .scrub::before, .reelctl, .clock { transition: none; }
+  .track b, .hours button, .hours button::before, .knob, .roll { transition: none; }
   .film .ring { animation-duration: 2.4s; }
 }
 

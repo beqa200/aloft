@@ -1366,7 +1366,15 @@
     var film = $('film'), reel = $('reel');
     if (!film || !reel || typeof reel.play !== 'function') return;
     var roll = $('roll'), knob = $('knob'), full = $('full'), sun = $('run').parentNode;
-    var scrub = $('scrub'), clock = $('clock'), strip = $('reelctl');
+    var scrub = $('scrub');
+    // The line under the film is the day: with the hours in one row under it, each hour is
+    // an equal stretch of it (the dots stand on it); with the hours in two rows it stands
+    // alone over them, and is plain seconds.
+    var lined = true;
+    var measureLine = function () {
+      var first = stops[0].button.getBoundingClientRect(), last = stops[stops.length - 1].button.getBoundingClientRect();
+      lined = Math.abs(first.top - last.top) < 2;
+    };
     var stops = Array.prototype.map.call(doc.querySelectorAll('#hours button'), function (button) {
       return { at: parseFloat(button.getAttribute('data-at')), says: button.getAttribute('data-says'), button: button, item: button.parentNode };
     });
@@ -1379,7 +1387,7 @@
     var wanted = -1;       // a moment, in seconds, asked for before the film had loaded
     var broken = false;    // it could not be fetched; a press tries again
     var spoiled = false;   // it could not be fetched while nobody was waiting for it
-    var shownHour = -2, shownState = '', shownLine = '', shownClock = '';
+    var shownHour = -2, shownState = '', shownLine = '', shownTime = '';
 
     // The page's own buttons take over from the browser's.
     reel.controls = false;
@@ -1388,7 +1396,6 @@
     roll.hidden = false;
     $('reelbar').hidden = false;
     $('pickHour').hidden = false;
-    if (strip) strip.hidden = false;
     film.setAttribute('data-ready', '');
     full.innerHTML = icon('wide');
     if (!reel.requestFullscreen && !reel.webkitEnterFullscreen) full.hidden = true;
@@ -1417,25 +1424,23 @@
     };
 
     // Where the film is, in hours: which one is on, which have been, and how far along
-    // the day the sun has got. Each hour is an equal stretch of the line. Under the
-    // picture, the same moment on a plain line of seconds, to drag.
+    // the day the sun has got.
     var paint = function (at) {
       var now = typeof at === 'number' ? at : (reel.currentTime || 0);
       var hour = -1;
       for (var i = 0; i < stops.length; i++) if (now >= stops[i].at - 0.01) hour = i;
       var along = 0;
-      if (hour >= 0) {
+      if (!lined) along = Math.min(1, now / whole());
+      else if (hour >= 0) {
         var next = hour + 1 < stops.length ? stops[hour + 1].at : reelEnd;
         along = (hour + Math.min(1, Math.max(0, (now - stops[hour].at) / Math.max(0.1, next - stops[hour].at)))) / stops.length;
       }
       sun.style.setProperty('--at', (along * 100).toFixed(2));
       var all = whole();
       if (scrub) {
-        scrub.style.setProperty('--at', (Math.min(1, now / all) * 100).toFixed(2));
         var time = clockOf(now) + ' / ' + clockOf(all);
-        if (time !== shownClock) {
-          shownClock = time;
-          clock.textContent = time;
+        if (time !== shownTime) {
+          shownTime = time;
           scrub.setAttribute('aria-valuemax', String(Math.round(all)));
           scrub.setAttribute('aria-valuenow', String(Math.round(now)));
           scrub.setAttribute('aria-valuetext', clockOf(now) + ' of ' + clockOf(all));
@@ -1517,22 +1522,28 @@
       paint();
     });
 
-    // The line of seconds under the picture: press it or drag along it, or use the arrows.
+    // The day's line: press it or drag along it to go to that moment, or use the arrows.
     if (scrub) {
       var dragging = false;
+      var line = sun;
+      // Where along the line the pointer is, as a moment of the film.
       var along = function (event) {
-        var box = scrub.getBoundingClientRect();
-        return Math.max(0, Math.min(1, (event.clientX - box.left) / Math.max(1, box.width)));
+        var box = line.getBoundingClientRect();
+        var part = Math.max(0, Math.min(1, (event.clientX - box.left) / Math.max(1, box.width)));
+        if (!lined) return part * whole();
+        var n = stops.length, x = part * n, i = Math.min(n - 1, Math.floor(x));
+        var next = i + 1 < n ? stops[i + 1].at : reelEnd || whole();
+        return stops[i].at + Math.min(1, x - i) * (next - stops[i].at);
       };
       scrub.addEventListener('pointerdown', function (event) {
         if (event.button) return;
         dragging = true;
         film.setAttribute('data-drag', '');
         try { scrub.setPointerCapture(event.pointerId); } catch (error) { /* it still follows while over the line */ }
-        to(along(event) * whole());
+        to(along(event));
         event.preventDefault();
       });
-      scrub.addEventListener('pointermove', function (event) { if (dragging) to(along(event) * whole()); });
+      scrub.addEventListener('pointermove', function (event) { if (dragging) to(along(event)); });
       var drop = function () { dragging = false; film.removeAttribute('data-drag'); };
       scrub.addEventListener('pointerup', drop);
       scrub.addEventListener('pointercancel', drop);
@@ -1565,7 +1576,11 @@
       paint();
     });
     reel.addEventListener('timeupdate', function () { if (!turning) paint(); });
-    reel.addEventListener('durationchange', function () { shownClock = ''; paint(); });
+    reel.addEventListener('durationchange', function () { shownTime = ''; paint(); });
+    var relayout = function () { measureLine(); paint(); };
+    if ('ResizeObserver' in window) new ResizeObserver(relayout).observe($('hours'));
+    else window.addEventListener('resize', relayout);
+    measureLine();
     // The film could not be fetched, or not read: said, with a way to try again.
     var gaveUp = function () {
       if (reel.readyState >= 2 && !reel.error) return;

@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <script>try{if(localStorage.getItem("aloft-theme")==="night")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
-<link rel="stylesheet" href="site.css?v=1797861064">
+<link rel="stylesheet" href="site.css?v=1797864069">
 </head>
 <body>
 
@@ -100,24 +100,21 @@
      Without the script the film has the browser's own buttons and the hours stay away. -->
 <section id="day">
   <h2>Watch one working day</h2>
-  <p class="lede">From the morning brief to the evening total, in 75 seconds.<span id="pickHour" hidden> Pick an hour to jump to it, or drag along the picture.</span></p>
+  <p class="lede">From the morning brief to the evening total, in 75 seconds.<span id="pickHour" hidden> Pick an hour, or drag the sun to any moment.</span></p>
   <div class="film" id="film" data-state="rest" data-length="75.7">
     <div class="lid">
-      <video id="reel" poster="day.jpg?v=1797861064" preload="none" muted playsinline controls aria-label="A film of one working day with Aloft. 75 seconds, without sound.">
-        <source src="day.mp4?v=1797861064" type="video/mp4">
+      <video id="reel" poster="day.jpg?v=1797864069" preload="none" muted playsinline controls aria-label="A film of one working day with Aloft. 75 seconds, without sound.">
+        <source src="day.mp4?v=1797864069" type="video/mp4">
       </video>
       <button type="button" class="go bright roll" id="roll" hidden><span class="mark" id="rollMark"></span><span id="rollSays">Play the film</span></button>
-      <!-- The film in seconds, to drag: a line along the foot of the picture, and the time. -->
-      <div class="reelctl" id="reelctl" hidden>
-        <div class="scrub" id="scrub" role="slider" tabindex="0" aria-label="Where the film is. Drag, or use the arrow keys." aria-valuemin="0" aria-valuemax="76" aria-valuenow="0" aria-valuetext="0:00 of 1:15"><i></i><b></b></div>
-        <span class="clock" id="clock" aria-hidden="true">0:00 / 1:15</span>
-      </div>
     </div>
     <div class="reelbar" id="reelbar" hidden>
       <button type="button" class="knob" id="knob" aria-label="Play the film"></button>
       <p class="saying" id="saying"></p>
       <div class="rail">
         <div class="track" aria-hidden="true"><i id="run"></i><b id="sun"></b></div>
+        <!-- Over the line of the day, unseen: press or drag anywhere on it to go to that moment. -->
+        <div class="seek" id="scrub" role="slider" tabindex="0" aria-label="Where the film is. Drag, or use the arrow keys." aria-valuemin="0" aria-valuemax="76" aria-valuenow="0" aria-valuetext="0:00 of 1:15"></div>
         <ol class="hours" id="hours" data-end="71.1">
         <li><button type="button" data-at="3.2" data-says="One press, and you know your day."><b>09:00</b> <span>Brief me</span></button></li>
         <li><button type="button" data-at="10.6" data-says="The meeting starts. Join from the notch."><b>09:45</b> <span>Meeting</span></button></li>
@@ -355,7 +352,7 @@
   <div class="base">
     <a class="brand" href="#top"><svg viewBox="0 0 240 240" aria-hidden="true"><path d="M28,196 L120,46 L212,196" fill="none" stroke="currentColor" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/><rect class="eye" x="86" y="145" width="26" height="40" rx="13"/><rect class="eye" x="128" y="145" width="26" height="40" rx="13"/></svg>Aloft</a>
     <nav class="print" aria-label="Terms, refunds and privacy"><a href="terms.html">Terms</a><a href="refunds.html">Refunds</a><a href="privacy.html">Privacy</a></nav>
-    <span>Version 1.19, beta</span>
+    <span>Version 1.20, beta</span>
   </div>
 </footer>
 
@@ -381,6 +378,6 @@
   </form>
 </dialog>
 
-<script src="site.js?v=1797861064"></script>
+<script src="site.js?v=1797864069"></script>
 </body>
 </html>
