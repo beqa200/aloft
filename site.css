@@ -972,6 +972,32 @@ html[data-theme="dark"] .foot { box-shadow: inset 0 0 0 1px rgba(var(--foam-rgb)
 .shop .pick { margin-top: 30px; }
 .shop .pick button { min-width: 7.2em; cursor: pointer; }
 .shop .plans { grid-template-columns: minmax(0, 1.16fr) minmax(0, 1fr); align-items: start; margin-top: 16px; }
+/* The shop leads with one plan: Aloft Pro as a single, premium hero card, centred, with
+   the free app set below it as a quiet line rather than a second, competing card. */
+.shop .plans.hero { display: block; max-width: 30rem; margin: 34px auto 0; }
+.shop .plans.hero .plan.pro {
+  align-items: stretch;
+  padding: 36px 34px 32px;
+  border-radius: 30px;
+  background: radial-gradient(130% 70% at 50% 0%, rgba(128, 230, 219, 0.12), transparent 62%), var(--abyss);
+  box-shadow: 0 0 0 1px rgba(128, 230, 219, 0.22), 0 46px 90px -34px rgba(0, 0, 0, 0.62);
+}
+html[data-theme="dark"] .shop .plans.hero .plan.pro { box-shadow: 0 0 0 1px rgba(128, 230, 219, 0.34), 0 46px 90px -34px rgba(0, 0, 0, 0.85); }
+.shop .plans.hero .plan.pro h3 { margin: 0; font: 600 14.5px/1 var(--plain); letter-spacing: -0.005em; color: var(--holo); }
+.shop .plans.hero .plan.pro .price { margin-top: 12px; font-size: clamp(2.9rem, 8vw, 3.5rem); font-weight: 800; line-height: 1; letter-spacing: -0.035em; }
+.shop .plans.hero .plan.pro .price .per { font-size: 0.3em; }
+.shop .plans.hero .plan.pro .price .other { margin-top: 12px; font-size: 0.26em; font-weight: 600; letter-spacing: -0.01em; color: var(--on-second); }
+.shop .plans.hero .plan.pro .gist { margin-top: 16px; color: var(--on-second); }
+.shop .plans.hero .plan.pro .subscribe { align-self: stretch; justify-content: center; margin-top: 26px; padding: 0 28px; }
+.shop .plans.hero .perks { margin-top: 28px; }
+.shop .plans.hero .perks li:first-child { border-top: 0; padding-top: 2px; }
+/* The free app: a calm strip under the hero, clearly secondary. */
+.freebar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 28px; max-width: 30rem; margin: 18px auto 0; padding: 20px 24px; border-radius: 22px; border: 1px solid var(--hair); }
+.freebar .freebar-word { flex: 1 1 15rem; }
+.freebar h3 { margin: 0; font-size: 16px; font-weight: 600; color: var(--ink); }
+.freebar p { margin: 5px 0 0; font-size: 14px; line-height: 1.5; color: var(--ink-3); }
+.freebar .soft.ghost { flex: 0 0 auto; height: 46px; padding: 0 20px; background: transparent; border: 1px solid var(--hair); color: var(--ink); box-shadow: none; }
+.freebar .soft.ghost:hover { background: rgba(var(--tint), 0.05); transform: none; }
 .shop .plan { display: flex; flex-direction: column; align-items: flex-start; }
 .shop .plan .price { margin-top: 10px; min-height: 1.05em; color: var(--ink); }
 .shop .plan .price[hidden] { display: none; }
@@ -1001,7 +1027,7 @@ main.page.shop { min-height: calc(100svh - var(--bar)); }
 main.page.shop + .foot { margin-top: clamp(40px, 5vw, 64px); }
 /* The inline checkout takes the plans' place. While the body is "buying", the plan-picking
    parts (heading included) are hidden, so the checkout sits at the top under the Back button. */
-body.buying #choosing > h1, body.buying #choosing .first, body.buying #choosing .testing, body.buying #choosing #cycle, body.buying #choosing #plans, body.buying #choosing .fine { display: none; }
+body.buying #choosing > h1, body.buying #choosing .first, body.buying #choosing .testing, body.buying #choosing #cycle, body.buying #choosing #plans, body.buying #choosing .freebar, body.buying #choosing .fine { display: none; }
 .checkout { margin-top: 2px; }
 .backplans { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 16px; padding: 9px 15px 9px 12px; border: 0; border-radius: 999px; background: rgba(125, 134, 148, 0.14); color: inherit; font: 600 14px/1 var(--plain); cursor: pointer; transition: background 0.15s; }
 .backplans:hover { background: rgba(125, 134, 148, 0.24); }

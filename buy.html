@@ -15,7 +15,7 @@
 <meta name="theme-color" content="#eef1f4" id="tint">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <script>try{if(localStorage.getItem("aloft-theme")==="night")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
-<link rel="stylesheet" href="site.css?v=1797846760">
+<link rel="stylesheet" href="site.css?v=1797847965">
 </head>
 <body>
 
@@ -78,32 +78,28 @@
 
        To add a plan: copy an article, give it a data-tier name of its own, and put its
        two price names (pri_...) from Paddle in data-month and data-year. -->
-  <div class="plans" id="plans">
+  <div class="plans hero" id="plans">
     <article class="plan pro" data-tier="Aloft Pro" data-month="pri_01ma9z1s3r7ha9r4yy9ptd3f2h" data-year="pri_01ma9z1s0yb0t6qae14qfbpg4k">
       <h3>Aloft Pro</h3>
       <p class="price" aria-live="polite"><b class="cost waiting"></b> <i class="per">a year</i> <span class="other"></span></p>
-      <p class="gist">Everything in Aloft, and an assistant that knows your day.</p>
+      <p class="gist">Everything in Aloft, and an assistant that knows your working day.</p>
       <button type="button" class="go bright subscribe" disabled><span class="eyes" aria-hidden="true"><i></i><i></i></span><span class="says">Opening the shop</span></button>
-      <ul>
+      <ul class="perks">
         <li><span data-icon="check"></span><span>The assistant: Brief me, your questions, speaking up on its own</span></li>
         <li><span data-icon="check"></span><span>Translate and explain, action items, pull requests grouped by topic</span></li>
         <li><span data-icon="check"></span><span>As many connections as you like</span></li>
         <li><span data-icon="check"></span><span>Claude Code in the island: sessions, Allow and Deny, limits</span></li>
       </ul>
     </article>
-    <article class="plan" data-tier="Aloft">
-      <h3>Aloft</h3>
-      <p class="price">Free</p>
-      <p class="gist">The island itself, for as long as you like.</p>
-      <a class="soft" href="index.html#install">Install Aloft</a>
-      <ul>
-        <li><span data-icon="check"></span><span>The island: its readings, the glance, the banners and the pages you switch on</span></li>
-        <li><span data-icon="check"></span><span>Three connections to other services on at once, and swapping is always possible</span></li>
-        <li><span data-icon="check"></span><span>Everything on this Mac, never counted: file shelf, screenshots, downloads, clipboard history, terminal, projects, ports, processes, focus, quick answers</span></li>
-        <li><span data-icon="check"></span><span>Eight themes, and one in your own colour</span></li>
-      </ul>
-    </article>
   </div>
+
+  <aside class="freebar" aria-label="The free app">
+    <div class="freebar-word">
+      <h3>Aloft is free to start</h3>
+      <p>The island, three live connections, and everything on this Mac — free for as long as you like. Pro adds the assistant and unlimited connections.</p>
+    </div>
+    <a class="soft ghost" href="index.html#install">Install the free app</a>
+  </aside>
 
   <p class="fine" id="payNote" aria-live="polite">Paddle is being asked what Aloft Pro costs where you are.</p>
   <p class="fine">The payment is taken by Paddle, our reseller, which also sends the receipt. By subscribing you agree to <a href="terms.html">the terms</a>; see also <a href="refunds.html">refunds</a> and <a href="privacy.html">privacy</a>.</p>
@@ -128,7 +124,7 @@
   </div>
 </footer>
 
-<script src="site.js?v=1797846760"></script>
+<script src="site.js?v=1797847965"></script>
 <script>
 // The shop. Paddle's own script is fetched only when Aloft Pro is on sale, which is when
 // this page was published with a token, the account it belongs to, and the prices of at
