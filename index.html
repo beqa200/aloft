@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <script>try{if(localStorage.getItem("aloft-theme")==="night")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
-<link rel="stylesheet" href="site.css?v=1797891580">
+<link rel="stylesheet" href="site.css?v=1797939682">
 </head>
 <body>
 
@@ -104,8 +104,8 @@
   <p class="lede">From the morning brief to the evening total, in 75 seconds.<span id="pickHour" hidden> Pick an hour, or drag the sun to any moment.</span></p>
   <div class="film" id="film" data-state="rest" data-length="75.7">
     <div class="lid">
-      <video id="reel" poster="day.jpg?v=1797891580" preload="none" muted playsinline controls aria-label="A film of one working day with Aloft. 75 seconds, without sound.">
-        <source src="day.mp4?v=1797891580" type="video/mp4">
+      <video id="reel" poster="day.jpg?v=1797939682" preload="none" muted playsinline controls aria-label="A film of one working day with Aloft. 75 seconds, without sound.">
+        <source src="day.mp4?v=1797939682" type="video/mp4">
       </video>
       <button type="button" class="go bright roll" id="roll" hidden><span class="mark" id="rollMark"></span><span id="rollSays">Play the film</span></button>
     </div>
@@ -176,7 +176,7 @@
         <li><b>It speaks up.</b> A session that has waited, a pull request that is approved and green: it tells you once, and keeps quiet in meetings.</li>
         <li><b>Translate and explain.</b> Select text in any app and press <kbd>⌃⌥L</kbd>.</li>
       </ul>
-      <p class="quiet">It can look and it cannot touch: it runs with no tools, so it changes nothing. Command lines, message contents and note contents are never part of what it is sent.</p>
+      <p class="quiet">It can look and it cannot touch: it runs with no tools, so it changes nothing. It gets names, titles and counts, and reads a note or a chat only when you ask from that page.</p>
     </div>
     <div class="ui ask" id="ask">
       <div class="asked" id="asked"></div>
@@ -301,7 +301,7 @@
     </details>
     <details>
       <summary>What does the assistant see?</summary>
-      <div class="say"><p>A summary of your island: sessions, pull requests, issues, meetings, unread counts. Command lines, message contents and note contents are never part of what it is sent, and it runs with no tools, so it changes nothing. Your question passes through Aloft's service to Claude, and the service keeps neither the question nor the answer.</p></div>
+      <div class="say"><p>A summary of your island: the names and titles of your meetings, issues, notes and files, and counts of what is unread. When you ask from a page, such as a note or a chat, it also reads what that page shows, so it can answer about it; a switch in Settings stops that. Command lines are never sent, and it runs with no tools, so it changes nothing. Nothing is sent until you ask, or until its hourly check-in if you switch that on. Your question passes through Aloft's service to Claude, and the service keeps neither the question nor the answer.</p></div>
     </details>
     <details>
       <summary>Do I need to write code to use it?</summary>
@@ -361,7 +361,7 @@
   <div class="base">
     <a class="brand" href="#top"><svg viewBox="0 0 240 240" aria-hidden="true"><path d="M28,196 L120,46 L212,196" fill="none" stroke="currentColor" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/><rect class="eye" x="86" y="145" width="26" height="40" rx="13"/><rect class="eye" x="128" y="145" width="26" height="40" rx="13"/></svg>Aloft</a>
     <nav class="print" aria-label="Terms, refunds and privacy"><a href="terms.html">Terms</a><a href="refunds.html">Refunds</a><a href="privacy.html">Privacy</a></nav>
-    <span>Version 1.20</span>
+    <span>Version 1.21</span>
   </div>
 </footer>
 
@@ -387,6 +387,6 @@
   </form>
 </dialog>
 
-<script src="site.js?v=1797891580"></script>
+<script src="site.js?v=1797939682"></script>
 </body>
 </html>
