@@ -164,6 +164,10 @@
       // An iPad says it is a Mac. A Mac with a touch screen is an iPad.
       said.pad = /Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1;
     }
+    // A download says the time zone once more, so that downloads can be counted by place.
+    if (what === 'copy') {
+      try { said.zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (error) { said.zone = ''; }
+    }
     var note = JSON.stringify(said);
     try {
       if (navigator.sendBeacon) {
