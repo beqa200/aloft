@@ -1427,7 +1427,12 @@ a[data-tell] { cursor: pointer; }
   .bar { padding: 0 8px 0 14px; }
   .bar .brand { font-size: 0; gap: 0; margin: 0; }
   .mode { display: none; }
-  .get { height: 30px; padding: 0 12px 0 10px; font-size: 13.5px; }
+  /* The header's button is a round one with an arrow here, so the island beside it has
+     room for what it says. Its word is still there for a screen reader. */
+  .get { justify-content: center; gap: 0; width: 32px; height: 32px; padding: 0; font-size: 0; }
+  .get .eyes { display: none; }
+  .get::after { content: ""; width: 16px; height: 16px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14'/%3E%3C/svg%3E") center / contain no-repeat; }
+  .island.tight .side .reading { font-size: 0; gap: 0; }
   .lift { padding: calc(var(--bar) + 124px) 18px 0; }
   .desk { padding-top: 14px; }
   .go, .soft { height: 54px; font-size: 16px; }
@@ -1455,7 +1460,9 @@ a[data-tell] { cursor: pointer; }
   .tile { width: 80px; }
   .tile .face { width: 54px; height: 54px; border-radius: 16px; }
   .perch { width: 170px; }
-  /* The island where there is little room. */
+  /* The island where there is little room. Before the page's script has measured what
+     it says, it is as narrow as it gets, so it never lies over the header's button. */
+  .island { width: var(--w, 142px); }
   .notch { flex-basis: 64px; }
   .side.left .reading { display: none; }
   .island[data-state="news"] { width: calc(100vw - 12px); height: 142px; }

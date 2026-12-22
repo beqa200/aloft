@@ -417,8 +417,28 @@
     var wide = Math.max(left.offsetWidth, right.offsetWidth);
     left.style.flexBasis = right.style.flexBasis = '';
     var notch = strip.querySelector('.notch').offsetWidth;
+    var most = window.innerWidth - 16;
+    // On a phone the header's mark and button stand close on either side: closed, the
+    // island keeps clear of them. Where what it has to say will not fit in that room,
+    // it says it without the words (the eyes and the signs stay), never cut in half.
+    island.classList.remove('tight');
+    if (window.innerWidth < 760) {
+      var groups = doc.querySelectorAll('#bar .group');
+      if (groups.length > 1) {
+        var mid = window.innerWidth / 2;
+        var beside = Math.min(mid - groups[0].getBoundingClientRect().right, groups[1].getBoundingClientRect().left - mid);
+        var room = Math.floor(2 * (beside - 12));
+        if (room >= notch + 44) most = Math.min(most, room);
+      }
+      if (Math.ceil(notch + 2 * wide + 30) > most) {
+        island.classList.add('tight');
+        left.style.flexBasis = right.style.flexBasis = 'auto';
+        wide = Math.max(left.offsetWidth, right.offsetWidth);
+        left.style.flexBasis = right.style.flexBasis = '';
+      }
+    }
     island.style.setProperty('--side', Math.ceil(wide) + 'px');
-    island.style.setProperty('--w', Math.min(Math.ceil(notch + 2 * wide + 30), window.innerWidth - 16) + 'px');
+    island.style.setProperty('--w', Math.min(Math.ceil(notch + 2 * wide + 30), most) + 'px');
   }
 
   function paintStrip() {
@@ -1029,7 +1049,10 @@
       note.setAttribute('data-rest', note.textContent);
       button.addEventListener('click', function (event) {
         event.preventDefault();
-        navigator.share({ title: 'Aloft', text: 'Aloft: your whole working day, in your Mac\u2019s notch.', url: home }).then(function () {
+        // The link and nothing else, as the browser's own share button sends it. With
+        // words beside it, AirDrop hands the Mac a text file as well as the link, and the
+        // Mac does not know what to open that with.
+        navigator.share({ url: home }).then(function () {
           tally('share');
           pressed();
           tellNote('Sent. Open it on your Mac and press \u201cDownload for Mac\u201d.');

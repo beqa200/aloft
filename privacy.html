@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#eef1f4" id="tint">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <script>try{if(localStorage.getItem("aloft-theme")==="night")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
-<link rel="stylesheet" href="site.css?v=1797939682">
+<link rel="stylesheet" href="site.css?v=1797944226">
 </head>
 <body>
 
@@ -56,7 +56,7 @@
   <li><b>Signing in to GitHub.</b> When you approve Aloft on GitHub's page, the one-time code GitHub gives the app passes through Aloft's service on its way to becoming your sign-in. GitHub requires that step to be made by a server. The service passes it on and keeps none of it. After that, Aloft talks to GitHub straight from your Mac. Aloft asks GitHub for access to your repositories, private ones too, because GitHub offers nothing narrower for reading your pull requests there, approving and merging them and re-running their checks, which is all it does with it. If you use the GitHub command line tool instead, nothing passes through the service.</li>
   <li><b>Your licence key.</b> It goes with each question, so the service knows the question is allowed.</li>
   <li><b>Exchange rates.</b> To convert currencies, Aloft fetches the day's rates from open.er-api.com. Nothing about you goes with that request.</li>
-  <li><b>The check for updates.</b> Once a day Aloft asks GitHub whether there is a newer version. You can switch that off in Settings, General.</li>
+  <li><b>The check for updates.</b> When it starts, and every six hours after that, Aloft asks GitHub whether there is a newer version. Nothing about you is sent with the question. You can switch that off in Settings, General.</li>
 </ul>
 
 <h2>What the AI service keeps</h2>
@@ -145,6 +145,6 @@
   </div>
 </footer>
 
-<script src="site.js?v=1797939682"></script>
+<script src="site.js?v=1797944226"></script>
 </body>
 </html>
