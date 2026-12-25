@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" data-shop="open" data-past data-page="company">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Allow Aloft at your company</title>
+<meta name="description" content="For Microsoft 365 administrators: what Aloft asks for, what it does with a calendar, and how to allow it once for everybody.">
+<meta name="aloft-service" content="https://api.helloaloft.com">
+<link rel="canonical" href="https://helloaloft.com/company.html">
+<script>(function(){var home="https://helloaloft.com/";try{if(/github\.io$/.test(location.hostname)&&new URL(home).hostname!==location.hostname){var m=document.createElement("meta");m.name="referrer";m.content="no-referrer";document.head.appendChild(m);location.replace(home+"company.html"+location.hash)}}catch(e){}})()</script>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#eef1f4" id="tint">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<script>try{if(localStorage.getItem("aloft-theme")==="night")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
+<link rel="stylesheet" href="site.css?v=1798206624">
+</head>
+<body>
+
+<header class="bar" id="bar">
+  <div class="group">
+    <a class="brand" href="index.html"><svg viewBox="0 0 240 240" aria-hidden="true"><path d="M28,196 L120,46 L212,196" fill="none" stroke="currentColor" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/><rect class="eye" x="86" y="145" width="26" height="40" rx="13"/><rect class="eye" x="128" y="145" width="26" height="40" rx="13"/></svg>Aloft</a>
+    <nav class="menus" aria-label="Sections">
+      <a href="index.html#features">Features</a>
+      <a href="index.html#assistant">Assistant</a>
+    </nav>
+  </div>
+  <div class="group">
+    <nav class="menus" aria-label="More sections">
+      <a href="index.html#connectors">Connectors</a>
+      <a href="index.html#plans">Pricing<span class="tag">Pro from $3.99</span></a>
+    </nav>
+    <button type="button" class="mode" id="mode" aria-label="Show the page by night"><span data-icon="moon"></span></button>
+    <a class="get" href="index.html#install"><span class="eyes" aria-hidden="true"><i></i><i></i></span>Download</a>
+  </div>
+</header>
+<div class="perch top" aria-hidden="true"><span class="eyes"><i></i><i></i></span></div>
+
+<main class="page">
+
+<h1>Allow Aloft at your company</h1>
+<p class="first">For the administrator of a company on Microsoft 365. Somebody there would like to see their Outlook calendar in Aloft, a Mac app that shows the day's meetings beside the notch. Microsoft asks you to allow it once, for everybody.</p>
+
+<p class="allow"><a class="go" href="https://login.microsoftonline.com/organizations/adminconsent?client_id=064d70ae-51cc-43bb-ae16-8cbd4fa9f722" target="_blank" rel="noopener noreferrer">Review it at Microsoft</a></p>
+<p class="fine">Microsoft's own page opens in a new tab. You sign in as an administrator and see the permissions before you accept anything. After you accept, that tab may end on a page that does not open: the approval is saved, and you can close it.</p>
+
+<h2>What it asks for</h2>
+<ul>
+  <li><b>Read and change calendars</b> (<code>Calendars.ReadWrite</code>). To show a person's meetings, send their answer to an invitation when they press Accept or Decline, and add an event when they create one.</li>
+  <li><b>Read the basic profile</b> (<code>User.Read</code>). To know whose account it is.</li>
+  <li><b>Stay signed in</b> (<code>offline_access</code>). So that each person signs in once and not every hour.</li>
+</ul>
+<p>Every one of these acts for a person who has signed in, on that person's own calendars. Aloft asks for nothing of email, files, chats or contacts, and for nothing that works without somebody signed in.</p>
+
+<h2>What happens to a calendar</h2>
+<p>Aloft runs on the person's Mac and talks to Microsoft straight from there. Events are held in memory while it runs, the sign-in is kept in the Mac's Keychain, and nothing from the calendar is stored on a server of ours.</p>
+<p>There is one exception, and the person starts it. When somebody with Aloft Pro asks its assistant a question, or switches on its hourly check-in, the titles and times of their next meetings, eight at most, go through Aloft's service to Claude, made by Anthropic, which writes the answer. The service keeps none of them. <a href="privacy.html">The privacy page</a> has all of it.</p>
+
+<h2>For some people only, or not any more</h2>
+<p>In the Microsoft Entra admin center, open Enterprise apps and then Aloft. Under Properties you can require assignment, so that only the people you choose can use it. Under Permissions you can see what was allowed. Deleting Aloft there takes the approval back for everybody.</p>
+
+<h2>Who makes it</h2>
+<p>Beka Maisuradze, an individual entrepreneur registered in Georgia. That is the publisher's name Microsoft shows you beside Aloft. The app is signed with an Apple Developer ID, and Apple checks every version before it is released. Its application ID at Microsoft is <code>064d70ae-51cc-43bb-ae16-8cbd4fa9f722</code>.</p>
+
+<h2>Questions</h2>
+<p>Write to <!--email_off--><a href="mailto:support@helloaloft.com">support@helloaloft.com</a><!--/email_off-->. See also <a href="terms.html">the terms</a> and <a href="privacy.html">privacy</a>.</p>
+
+</main>
+<footer class="foot small">
+  <div class="base">
+    <a class="brand" href="index.html"><svg viewBox="0 0 240 240" aria-hidden="true"><path d="M28,196 L120,46 L212,196" fill="none" stroke="currentColor" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/><rect class="eye" x="86" y="145" width="26" height="40" rx="13"/><rect class="eye" x="128" y="145" width="26" height="40" rx="13"/></svg>Aloft</a>
+    <nav class="print" aria-label="Terms, refunds and privacy"><a href="terms.html">Terms</a><a href="refunds.html">Refunds</a><a href="privacy.html">Privacy</a></nav>
+    <span>Something wrong, or something missing? <a href="index.html#tell">Tell us</a>. It is read.</span>
+  </div>
+</footer>
+
+<script src="site.js?v=1798206624"></script>
+</body>
+</html>

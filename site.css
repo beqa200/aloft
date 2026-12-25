@@ -1276,6 +1276,10 @@ body.buying #choosing > h1, body.buying #choosing .first, body.buying #choosing 
 .page ul { padding-left: 20px; }
 .page li { margin-top: 10px; }
 .page li b { color: var(--ink); font-weight: 600; }
+.page code { overflow-wrap: anywhere; }
+.page .allow { margin-top: 32px; }
+.page .allow .go { padding: 0 30px; }
+.page .allow + .fine { margin-top: 18px; font-size: 15px; line-height: 1.55; }
 
 /* ---------------------------------------------------------------- Arriving */
 
