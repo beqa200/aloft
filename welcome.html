@@ -14,7 +14,7 @@
 <meta name="theme-color" content="#eef1f4" id="tint">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <script>try{if(localStorage.getItem("aloft-theme")==="night")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
-<link rel="stylesheet" href="site.css?v=1798474874">
+<link rel="stylesheet" href="site.css?v=1798546673">
 </head>
 <body>
 
@@ -101,7 +101,7 @@
         <span class="num" aria-hidden="true"><i>3</i><span data-icon="check"></span></span>
         <div class="does">
           <h3>Paste your key</h3>
-          <p>Copy the key, paste it into the field with ⌘V and press Return. Pro switches on at once.</p>
+          <p>Copy the key, then press Paste beside the field, or ⌘V. Pro switches on by itself.</p>
           <p class="acts"><button type="button" class="go bright act" id="copyKeyToo" disabled>Copy my key</button></p>
           <p class="hint" id="pasteSays" role="status">The button wakes up when the key is ready.</p>
         </div>
@@ -140,7 +140,7 @@
   </div>
 </footer>
 
-<script src="site.js?v=1798474874"></script>
+<script src="site.js?v=1798546673"></script>
 <script>
 // After paying: the key, the moment there is one. Paddle tells Aloft's service of a
 // payment a few seconds after the buyer sees it go through; the service holds this page's
@@ -305,7 +305,7 @@
   $('copyKeyToo').addEventListener('click', function () {
     copy($('key').textContent, $('key'), function () {
       flash($('copyKeyToo'), 'Copied');
-      $('pasteSays').textContent = 'Copied. Paste it into the key field in Aloft with ⌘V and press Return. That is all.';
+      $('pasteSays').textContent = 'Copied. Press Paste beside the key field in Aloft, or ⌘V. That is all.';
       $('pasteSays').classList.add('told');
       tick($('stepOpen'));
       tick($('stepPaste'));

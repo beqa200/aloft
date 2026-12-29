@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <script>try{if(localStorage.getItem("aloft-theme")==="night")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
-<link rel="stylesheet" href="site.css?v=1798474874">
+<link rel="stylesheet" href="site.css?v=1798546673">
 </head>
 <body>
 
@@ -104,8 +104,8 @@
   <p class="lede">From the morning brief to the evening total, in 75 seconds.<span id="pickHour" hidden> Pick an hour, or drag the sun to any moment.</span></p>
   <div class="film" id="film" data-state="rest" data-length="75.7">
     <div class="lid">
-      <video id="reel" poster="day.jpg?v=1798474874" preload="none" muted playsinline controls aria-label="A film of one working day with Aloft. 75 seconds, without sound.">
-        <source src="day.mp4?v=1798474874" type="video/mp4">
+      <video id="reel" poster="day.jpg?v=1798546673" preload="none" muted playsinline controls aria-label="A film of one working day with Aloft. 75 seconds, without sound.">
+        <source src="day.mp4?v=1798546673" type="video/mp4">
       </video>
       <button type="button" class="go bright roll" id="roll" hidden><span class="mark" id="rollMark"></span><span id="rollSays">Play the film</span></button>
     </div>
@@ -145,7 +145,7 @@
     <li><span class="ico" data-icon="camera"></span><h3>Screenshots</h3><p>Drag one out, copy it, or copy the words in it.</p></li>
     <li><span class="ico" data-icon="tray"></span><h3>File shelf</h3><p>Drop files on the notch to park them.</p></li>
     <li><span class="ico" data-icon="clip"></span><h3>Clipboard</h3><p>The last twenty things you copied, one key away.</p></li>
-    <li><span class="ico" data-icon="music"></span><h3>Notes and music</h3><p>Apple Notes to read and write. Spotify to play and skip.</p></li>
+    <li><span class="ico" data-icon="todo"></span><h3>Reminders</h3><p>Told at the minute. Tick it off, or put it off, right there.</p></li>
     <li><span class="ico" data-icon="sum"></span><h3>Quick answers</h3><p>18% of 240, 5 km in miles, 3pm Berlin.</p></li>
   </ul>
 
@@ -204,12 +204,13 @@
   </div>
 
   <details class="all">
-    <summary>All 21, and how each one connects</summary>
+    <summary>All 22, and how each one connects</summary>
     <ul class="list" id="list">
       <li data-id="claude" data-glyph="spark" data-tint="255, 166, 77" data-kind="pro"><b>Claude Code</b><span>Sessions, permission requests, usage limits and a chat in the island.</span><em>Reads Claude Code on this Mac. Part of Aloft Pro.</em></li>
       <li data-id="github" data-glyph="pr" data-tint="169, 155, 255" data-kind="link"><b>GitHub</b><span>Pull requests, checks, reviews and workflow runs.</span><em>Sign in with GitHub in your browser. More than one account works.</em></li>
       <li data-id="jira" data-glyph="issue" data-tint="111, 177, 255" data-kind="link"><b>Jira</b><span>Your issues: move, comment, start work, filters of your own.</span><em>One click on Atlassian's page, or a token.</em></li>
       <li data-id="meetings" data-glyph="calendar" data-tint="255, 200, 97" data-kind="link"><b>Meetings</b><span>Google Calendar, Outlook Calendar, the calendars on this Mac (iCloud, Exchange) or any calendar link. Join, Accept and Decline, new events. Public holidays only if you want them.</span><em>Sign in with Google or Microsoft, flip one switch, or paste a link.</em></li>
+      <li data-id="reminders" data-glyph="todo" data-tint="255, 166, 77" data-kind="link"><b>Reminders</b><span>Apple Reminders: a banner at the minute one is due, to tick or put off, and a field to add one in plain words.</span><em>One switch. macOS asks once.</em></li>
       <li data-id="assistant" data-glyph="robot" data-tint="128, 230, 219" data-kind="pro"><b>Assistant</b><span>Brief me, your questions, speaking up on its own, translate and explain.</span><em>Nothing to connect. Part of Aloft Pro.</em></li>
       <li data-id="today" data-glyph="timer" data-tint="110, 219, 153" data-kind="mac"><b>Today and focus</b><span>Active time, breaks, where the time went, and a focus timer.</span><em>Nothing to connect.</em></li>
       <li data-id="slack" data-glyph="hash" data-tint="169, 155, 255" data-kind="link"><b>Slack</b><span>Mentions and direct messages beside the notch, and Slack inside the island.</span><em>One switch. Sign in inside the island.</em></li>
@@ -253,7 +254,7 @@
       <p class="gist">The island, and everything on your Mac. No time limit.</p>
       <ul>
         <li><span data-icon="check"></span><span>The island: live readings, the glance, banners and the pages you switch on</span></li>
-        <li><span data-icon="check"></span><span>Three connections to other services at once, and you can swap them any time</span></li>
+        <li><span data-icon="check"></span><span>Two connections at once, and you can swap them any time</span></li>
         <li><span data-icon="check"></span><span>Everything on this Mac, never counted: file shelf, screenshots, downloads, clipboard history, terminal, focus and more</span></li>
         <li><span data-icon="check"></span><span>Eight themes, and one in your own colour</span></li>
       </ul>
@@ -287,7 +288,7 @@
   <div class="asks">
     <details>
       <summary>Is it free?</summary>
-      <div class="say"><p>The island is free: its readings, the glance, the banners, everything on your Mac, and three connections to other services. Aloft Pro adds the assistant, Claude Code in the island and as many connections as you like, for $29 a year or $3.99 a month.
+      <div class="say"><p>The island is free: its readings, the glance, the banners, everything Aloft does on your Mac by itself, and two connections at once: a calendar, Reminders, Jira, a chat app, whichever two you like. Aloft Pro adds the assistant, Claude Code in the island and as many connections as you like, for $29 a year or $3.99 a month.
         <span data-when="open">You get it on <a href="buy.html">the pricing page</a>, and you can cancel whenever you like.</span>
       </p></div>
     </details>
@@ -309,7 +310,7 @@
     </details>
     <details>
       <summary>What does the assistant see?</summary>
-      <div class="say"><p>A summary of your island: the names and titles of your meetings, issues, notes and files, and counts of what is unread. When you ask from a page, such as a note or a chat, it also reads what that page shows, so it can answer about it; a switch in Settings stops that. Command lines are never sent, and it runs with no tools, so it changes nothing. Nothing is sent until you ask, or until its hourly check-in if you switch that on. Your question passes through Aloft's service to Claude, and the service keeps neither the question nor the answer.</p></div>
+      <div class="say"><p>A summary of your island: the names and titles of your meetings, reminders, issues, notes and files, and counts of what is unread. When you ask from a page, such as a note or a chat, it also reads what that page shows, so it can answer about it; a switch in Settings stops that. Command lines are never sent, and it runs with no tools, so it changes nothing. Nothing is sent until you ask, or until its hourly check-in if you switch that on. Your question passes through Aloft's service to Claude, and the service keeps neither the question nor the answer.</p></div>
     </details>
     <details>
       <summary>Do I need to write code to use it?</summary>
@@ -317,7 +318,7 @@
     </details>
     <details>
       <summary>What will it ask me for?</summary>
-      <div class="say"><p>macOS asks before Aloft may use your calendar, your notes or the text you select, and it asks when you switch that feature on, not before. New versions are offered by a banner on the island.</p></div>
+      <div class="say"><p>macOS asks before Aloft may use your calendar, your reminders, your notes or the text you select, and it asks when you switch that feature on, not before. New versions are offered by a banner on the island.</p></div>
     </details>
     <details>
       <summary>Can I connect my Google calendar?</summary>
@@ -373,7 +374,7 @@
   <div class="base">
     <a class="brand" href="#top"><svg viewBox="0 0 240 240" aria-hidden="true"><path d="M28,196 L120,46 L212,196" fill="none" stroke="currentColor" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/><rect class="eye" x="86" y="145" width="26" height="40" rx="13"/><rect class="eye" x="128" y="145" width="26" height="40" rx="13"/></svg>Aloft</a>
     <nav class="print" aria-label="Terms, refunds and privacy"><a href="terms.html">Terms</a><a href="refunds.html">Refunds</a><a href="privacy.html">Privacy</a></nav>
-    <span>Version 1.25</span>
+    <span>Version 1.26</span>
   </div>
 </footer>
 
@@ -399,6 +400,6 @@
   </form>
 </dialog>
 
-<script src="site.js?v=1798474874"></script>
+<script src="site.js?v=1798546673"></script>
 </body>
 </html>

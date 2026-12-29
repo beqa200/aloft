@@ -36,6 +36,7 @@
     apps: '<rect x="1.8" y="1.8" width="3.4" height="3.4" rx="1"/><rect x="6.8" y="1.8" width="3.4" height="3.4" rx="1"/><rect x="1.8" y="6.8" width="3.4" height="3.4" rx="1"/><rect x="6.8" y="6.8" width="3.4" height="3.4" rx="1"/>',
     terminal: '<rect x="1.4" y="2.2" width="9.2" height="7.6" rx="1.6"/><path d="M3.6 5l1.5 1.2L3.6 7.4M6.4 7.6h2"/>',
     calendar: '<rect x="1.6" y="2.4" width="8.8" height="7.8" rx="1.6"/><path d="M1.6 5h8.8M4 1.4v2M8 1.4v2"/>',
+    todo: '<circle cx="3" cy="3.2" r="1.5" fill="currentColor"/><path d="M6.4 3.2h4"/><circle cx="3" cy="8.8" r="1.5"/><path d="M6.4 8.8h4"/>',
     note: '<path d="M2.6 1.8h5l1.8 1.8v6.2a.6.6 0 0 1-.6.6H2.6a.6.6 0 0 1-.6-.6V2.4a.6.6 0 0 1 .6-.6z"/><path d="M4 5.4h4M4 7.4h2.6"/>',
     hash: '<path d="M4.5 1.8l-.9 8.4M8.4 1.8l-.9 8.4M1.9 4.4h8.5M1.6 7.6h8.5"/>',
     bubbles: '<path d="M1.6 3a1.2 1.2 0 0 1 1.2-1.2h4A1.2 1.2 0 0 1 8 3v2.4a1.2 1.2 0 0 1-1.2 1.2H4.2L2.6 8V6.6a1.2 1.2 0 0 1-1-1.2z"/><path d="M9.3 4.6a1.1 1.1 0 0 1 1.1 1.1v1.9a1.1 1.1 0 0 1-1 1.1v1.2L8 8.7H6.2"/>',
@@ -1154,8 +1155,8 @@
 
     function explain(thing, flipped) {
       var words = '<b>' + thing.name + '.</b> ' + thing.gets + ' ' + thing.how;
-      if (flipped && thing.on && thing.kind === 'link' && count('link') > 3) {
-        words += ' That makes ' + count('link') + ' connections: three are free, and Aloft Pro has no limit.';
+      if (flipped && thing.on && thing.kind === 'link' && count('link') > 2) {
+        words += ' That makes ' + count('link') + ' connections: two at once are free, and Aloft Pro has no limit.';
       }
       about.innerHTML = words;
     }
