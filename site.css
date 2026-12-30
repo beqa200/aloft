@@ -923,7 +923,7 @@ html[data-theme="dark"] .hub { box-shadow: 0 0 0 1px rgba(var(--foam-rgb), 0.14)
 .hub .eyes { --ew: 6.5px; --eh: 12px; }
 .hub b { font: 600 13.5px/1 var(--round); font-variant-numeric: tabular-nums; }
 
-.tiles { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 26px 6px; }
+.tiles { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 26px 6px; max-width: 904px; margin-left: auto; margin-right: auto; }
 .tile { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 94px; padding: 0; border: 0; background: none; color: var(--ink-2); font: 600 12px/1.2 var(--plain); text-align: center; }
 .tile .face { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 17px; background: var(--raised); color: var(--ink-3); box-shadow: var(--lift-s), 0 6px 14px -8px rgba(16, 24, 40, 0.18); transition: transform 0.4s var(--alive), background 0.25s, color 0.25s, box-shadow 0.25s; }
 .tile .face svg { width: 24px; height: 24px; display: block; }

@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#eef1f4" id="tint">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <script>try{if(localStorage.getItem("aloft-theme")==="night")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
-<link rel="stylesheet" href="site.css?v=1798632679">
+<link rel="stylesheet" href="site.css?v=1798635751">
 </head>
 <body>
 
@@ -38,13 +38,13 @@
 <main class="page">
 
 <h1>Privacy</h1>
-<p class="first">This page changes as the app does. It was last changed on 29 December 2026, when Aloft gained Apple Reminders and began to keep the last brief.</p>
+<p class="first">This page changes as the app does. It was last changed on 30 December 2026, when Aloft gained the morning brief and reports of problems that you can send.</p>
 
 <h2>Who is responsible</h2>
 <p>Aloft is made by Beka Maisuradze, an individual entrepreneur registered in Georgia. For everything this page describes, Beka Maisuradze is the one who answers for your personal data: the &ldquo;controller&rdquo;, in the law's word. For anything about privacy, write to <!--email_off--><a href="mailto:support@helloaloft.com">support@helloaloft.com</a><!--/email_off-->.</p>
 
 <h2>What stays on your Mac</h2>
-<p>Aloft is an app on your Mac, not a service you send your work to. What it shows you (Claude Code sessions, pull requests, issues, meetings, reminders, notes, what is running) it reads on your Mac, or fetches straight from the service you connected, with your own sign-in. None of it passes through the maker of Aloft or anyone else, with the two exceptions listed below.</p>
+<p>Aloft is an app on your Mac, not a service you send your work to. What it shows you (Claude Code sessions, pull requests, issues, meetings, reminders, notes, what is running) it reads on your Mac, or fetches straight from the service you connected, with your own sign-in. None of it passes through the maker of Aloft or anyone else, with the exceptions listed below.</p>
 <p>Your sign-ins and tokens for GitHub, Jira, Google, Microsoft and the rest are kept in your Mac's Keychain. Your settings are kept on your Mac.</p>
 
 <h2>What leaves your Mac</h2>
@@ -52,9 +52,11 @@
   <li><b>What you connect.</b> When you switch a connector on, Aloft talks to that service directly (GitHub, Atlassian, Google, Microsoft and so on) to fetch what is yours there. Each of them has its own privacy policy.</li>
   <li><b>Questions to the assistant.</b> When you ask the assistant something, your question goes to Aloft's AI service together with what it needs for the answer: the text you selected, or a summary of your island, which is names, titles and counts (your meetings, the titles and times of your reminders, issues, notes, the files on the shelf and the like). When you ask from a page of the island that shows a note, a chat or an issue, what that page shows goes with the question too, so the answer can be about it. Settings, under AI, has a switch that stops the assistant reading pages. The service passes it to Claude, made by Anthropic, which writes the answer. Anthropic's own privacy policy covers what it receives.</li>
   <li><b>The last brief.</b> The answer to Brief me stays on your Mac, with Aloft's settings, until the next one takes its place, so you can open it again on Home. It holds what the brief said: the names of issues, pull requests and reminders, for example, and what you ticked off. Nothing from your calendars is written into it: meetings are left out, and read afresh when you open the brief. To delete it, right-click it on Home.</li>
+  <li><b>The morning brief, if you switch it on.</b> The first time you use your Mac on a working day, Aloft asks the assistant for the day's brief by itself. What goes with it is the summary of your island: the names of your issues, pull requests and notes, the titles and times of your reminders, and counts of what is unread. Nothing from your calendars is sent for it, no page is read, and your meetings are added to the brief on your Mac. It is off until you switch it on, and Settings, under AI, says on which days it comes.</li>
   <li><b>The hourly check-in, if you switch it on.</b> The assistant then looks at your day once an hour and tells you when something is worth mentioning. It gets the summary only, never what a page shows. It is off until you switch it on.</li>
   <li><b>Signing in to Jira with one click.</b> When you approve Aloft on Atlassian's page, the one-time code Atlassian gives the app passes through Aloft's service on its way to becoming your sign-in, and so does the sign-in each time it is renewed. Atlassian requires that step to be made by a server. The service passes it on and keeps none of it. If you connect Jira with a token instead, nothing passes through the service.</li>
   <li><b>Signing in to GitHub.</b> When you approve Aloft on GitHub's page, the one-time code GitHub gives the app passes through Aloft's service on its way to becoming your sign-in. GitHub requires that step to be made by a server. The service passes it on and keeps none of it. After that, Aloft talks to GitHub straight from your Mac. Aloft asks GitHub for access to your repositories, private ones too, because GitHub offers nothing narrower for reading your pull requests there, approving and merging them and re-running their checks, which is all it does with it. If you use the GitHub command line tool instead, nothing passes through the service.</li>
+  <li><b>A report of a problem, if you send one.</b> When Aloft has crashed, or when you press Report a problem in Settings, it puts a report together on your Mac and shows you all of it. It says which version of Aloft and macOS you have, which model of Mac, what is switched on, how much of the processor and memory Aloft used, its recent errors and, after a crash, where in Aloft's own code it stopped. It has no keys, no mail and none of what your meetings, chats or issues say. It goes to Aloft's service only when you press Send, with the words you add and your address if you give one. Nothing is sent by itself, and you can switch off being asked after a crash.</li>
   <li><b>Your licence key.</b> It goes with each question, so the service knows the question is allowed.</li>
   <li><b>Exchange rates.</b> To convert currencies, Aloft fetches the day's rates from open.er-api.com. Nothing about you goes with that request.</li>
   <li><b>The check for updates.</b> When it starts, and every six hours after that, Aloft asks GitHub whether there is a newer version. Nothing about you is sent with the question. You can switch that off in Settings, General.</li>
@@ -99,7 +101,7 @@
 <p>The law asks for a ground for each use of personal data. These are ours.</p>
 <ul>
   <li><b>To run Aloft Pro for you.</b> Your licence key, the count of your questions, and what Paddle tells us about your purchase. The ground is our contract with you.</li>
-  <li><b>To answer you.</b> What you write in the form or by email, and the address you give. The ground is our legitimate interest in answering whoever writes to us.</li>
+  <li><b>To answer you, and to repair Aloft.</b> What you write in the form, in a report or by email, the report itself, and the address you give. The ground is our legitimate interest in answering whoever writes to us.</li>
   <li><b>To know how the website is doing.</b> The daily totals of visits, kept so that no visitor can be told from another. The ground is our legitimate interest in knowing whether the site is found.</li>
   <li><b>To keep the accounts.</b> The record of a sale. The ground is a legal obligation.</li>
 </ul>
@@ -114,7 +116,7 @@
   <li><b>Google</b> keeps the inbox that email arrives in.</li>
   <li><b>GitHub</b> holds the app for download and for updates, and is where you sign in when you connect GitHub.</li>
   <li><b>Web3Forms</b> carries the form, when Aloft's own service cannot be reached.</li>
-  <li><b>Resend</b> carries the email with your licence key if you buy Aloft Pro, and, if you write with the form, your words to the maker's inbox and his answer to you.</li>
+  <li><b>Resend</b> carries the email with your licence key if you buy Aloft Pro, and, if you write with the form or send a report from the app, your words to the maker's inbox and his answer to you. The report itself is not mailed: it stays on Aloft's service.</li>
 </ul>
 <p>Some of them work in the United States and other countries outside Georgia and the European Union. Beyond them, an accountant or a lawyer sees what their work needs, and an authority gets what the law obliges us to give. Nothing is sold to anyone, and nothing is shared for advertising.</p>
 
@@ -125,6 +127,7 @@
   <li><b>The website's daily totals:</b> a little over a year.</li>
   <li><b>Your licence, and the record of a sale:</b> for as long as the licence lasts, and after that for as long as tax law requires records to be kept.</li>
   <li><b>What you write to us:</b> for as long as it is needed to help you. Ask, and it is deleted.</li>
+  <li><b>A report sent from the app:</b> half a year at most, and then it is deleted by itself.</li>
 </ul>
 
 <h2>Your rights</h2>
@@ -151,6 +154,6 @@
   </div>
 </footer>
 
-<script src="site.js?v=1798632679"></script>
+<script src="site.js?v=1798635751"></script>
 </body>
 </html>

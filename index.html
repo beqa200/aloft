@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <script>try{if(localStorage.getItem("aloft-theme")==="night")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
-<link rel="stylesheet" href="site.css?v=1798632679">
+<link rel="stylesheet" href="site.css?v=1798635751">
 </head>
 <body>
 
@@ -104,8 +104,8 @@
   <p class="lede">From the morning brief to the evening total, in 75 seconds.<span id="pickHour" hidden> Pick an hour, or drag the sun to any moment.</span></p>
   <div class="film" id="film" data-state="rest" data-length="75.7">
     <div class="lid">
-      <video id="reel" poster="day.jpg?v=1798632679" preload="none" muted playsinline controls aria-label="A film of one working day with Aloft. 75 seconds, without sound.">
-        <source src="day.mp4?v=1798632679" type="video/mp4">
+      <video id="reel" poster="day.jpg?v=1798635751" preload="none" muted playsinline controls aria-label="A film of one working day with Aloft. 75 seconds, without sound.">
+        <source src="day.mp4?v=1798635751" type="video/mp4">
       </video>
       <button type="button" class="go bright roll" id="roll" hidden><span class="mark" id="rollMark"></span><span id="rollSays">Play the film</span></button>
     </div>
@@ -139,7 +139,7 @@
   <p class="lede">Your working day, whatever it is made of. Each one is a switch, and what is off is off everywhere.</p>
   <ul class="feats">
     <li><span class="ico" data-icon="calendar"></span><h3>Meetings</h3><p>The next seven days. Join when it starts.</p></li>
-    <li><span class="ico" data-icon="chat"></span><h3>Messages</h3><p>Unread from Slack, Outlook, WhatsApp and Discord.</p></li>
+    <li><span class="ico" data-icon="chat"></span><h3>Messages</h3><p>Unread from Slack, Teams, Telegram, WhatsApp, Outlook and Discord.</p></li>
     <li><span class="ico" data-icon="issue"></span><h3>Jira</h3><p>Your issues: read them, move them, comment.</p></li>
     <li><span class="ico" data-icon="timer"></span><h3>Focus</h3><p>Press 25 or 50. The news waits, and is all there when you are done.</p></li>
     <li><span class="ico" data-icon="camera"></span><h3>Screenshots</h3><p>Drag one out, copy it, or copy the words in it.</p></li>
@@ -172,6 +172,7 @@
       <p>Axis is the robot whose eyes you see in the notch. Every question goes with a summary of your whole island, so the answer is about your day, not about days in general. Answers are written by Claude.</p>
       <ul class="points">
         <li><b>Brief me.</b> One press, or <kbd>⌃⌥B</kbd>: what to start with, what needs you, what is going on. Tick things off as you go. The last brief stays on Home until the next one.</li>
+        <li><b>Or don't ask.</b> Switch on the morning brief, and it is ready the first time you use your Mac on a working day.</li>
         <li><b>Ask from anywhere.</b> <kbd>⌃⌥Space</kbd> puts a text field in the notch. Both keys work on this page too.</li>
         <li><b>It speaks up.</b> A session that has waited, a pull request that is approved and green: it tells you once, and keeps quiet in meetings.</li>
         <li><b>Translate and explain.</b> Select text in any app and press <kbd>⌃⌥L</kbd>.</li>
@@ -204,7 +205,7 @@
   </div>
 
   <details class="all">
-    <summary>All 21, and how each one connects</summary>
+    <summary>All 25, and how each one connects</summary>
     <ul class="list" id="list">
       <li data-id="claude" data-glyph="spark" data-tint="255, 166, 77" data-kind="pro"><b>Claude Code</b><span>Sessions, permission requests, usage limits and a chat in the island.</span><em>Reads Claude Code on this Mac. Part of Aloft Pro.</em></li>
       <li data-id="github" data-glyph="pr" data-tint="169, 155, 255" data-kind="link"><b>GitHub</b><span>Pull requests, checks, reviews and workflow runs.</span><em>Sign in with GitHub in your browser. More than one account works.</em></li>
@@ -213,9 +214,13 @@
       <li data-id="reminders" data-glyph="todo" data-tint="255, 166, 77" data-kind="link"><b>Reminders</b><span>Apple Reminders: a banner at the minute one is due, to tick or put off, and a field to add one in plain words.</span><em>One switch. macOS asks once.</em></li>
       <li data-id="today" data-glyph="timer" data-tint="110, 219, 153" data-kind="mac"><b>Today and focus</b><span>Active time, breaks, where the time went, and a focus timer.</span><em>Nothing to connect.</em></li>
       <li data-id="slack" data-glyph="hash" data-tint="169, 155, 255" data-kind="link"><b>Slack</b><span>Mentions and direct messages beside the notch, and Slack inside the island.</span><em>One switch. Sign in inside the island.</em></li>
+      <li data-id="teams" data-glyph="people" data-tint="111, 177, 255" data-kind="link"><b>Microsoft Teams</b><span>Unread count, a heads-up when something arrives, and your chats inside the island. Calls stay in Teams itself.</span><em>One switch. Sign in inside the island.</em></li>
       <li data-id="outlook" data-glyph="mail" data-tint="111, 177, 255" data-kind="link"><b>Outlook</b><span>Unread count, a heads-up for new mail, and your mail inside the island.</span><em>One switch. Sign in inside the island.</em></li>
+      <li data-id="telegram" data-glyph="plane" data-tint="95, 212, 196" data-kind="link"><b>Telegram</b><span>Unread count, a heads-up for a new message, and your chats inside the island.</span><em>One switch. Scan the code with your phone.</em></li>
       <li data-id="whatsapp" data-glyph="chat" data-tint="110, 219, 153" data-kind="link"><b>WhatsApp</b><span>WhatsApp Web inside the island, and its unread count.</span><em>Link it from your phone.</em></li>
       <li data-id="discord" data-glyph="bubbles" data-tint="169, 155, 255" data-kind="link"><b>Discord</b><span>Discord inside the island, and its unread count.</span><em>Sign in inside the island.</em></li>
+      <li data-id="notion" data-glyph="page" data-tint="194, 245, 240" data-kind="link"><b>Notion</b><span>Your pages and your inbox inside the island, to read and write.</span><em>One switch. Sign in inside the island.</em></li>
+      <li data-id="linear" data-glyph="stack" data-tint="169, 155, 255" data-kind="link"><b>Linear</b><span>Your unread inbox beside the notch, and your issues inside the island.</span><em>One switch. Sign in inside the island.</em></li>
       <li data-id="notes" data-glyph="note" data-tint="255, 200, 97" data-kind="link"><b>Apple Notes</b><span>Your notes, to read and write.</span><em>One switch. macOS asks once.</em></li>
       <li data-id="spotify" data-glyph="music" data-tint="110, 219, 153" data-kind="link"><b>Spotify</b><span>The song beside the notch, with play, pause and skip.</span><em>One switch. macOS asks once.</em></li>
       <li data-id="apps" data-glyph="apps" data-tint="176, 186, 196" data-kind="mac"><b>Any other app</b><span>Its unread count, read from its Dock icon.</span><em>Name it in Settings.</em></li>
@@ -265,7 +270,7 @@
       <p class="gist">Or $3.99 a month. By the year it comes to $2.42 a month, <b>39% less</b>.</p>
       <ul>
         <li><span data-icon="check"></span><span>Everything in the free island</span></li>
-        <li><span data-icon="check"></span><span>The assistant, on from the moment you have Pro: Brief me, your questions, and a word when something needs you</span></li>
+        <li><span data-icon="check"></span><span>The assistant, on from the moment you have Pro: Brief me, a brief ready every working morning, your questions, and a word when something needs you</span></li>
         <li><span data-icon="check"></span><span>Translate and explain any text, action items, pull requests grouped by topic</span></li>
         <li><span data-icon="check"></span><span>As many connections as you like</span></li>
         <li><span data-icon="check"></span><span>Claude Code in the island: sessions, Allow and Deny, limits</span></li>
@@ -309,7 +314,7 @@
     </details>
     <details>
       <summary>What does the assistant see?</summary>
-      <div class="say"><p>A summary of your island: the names and titles of your meetings, reminders, issues, notes and files, and counts of what is unread. When you ask from a page, such as a note or a chat, it also reads what that page shows, so it can answer about it; a switch in Settings stops that. Command lines are never sent, and it runs with no tools, so it changes nothing. Nothing is sent until you ask, or until its hourly check-in if you switch that on. Your question passes through Aloft's service to Claude, and the service keeps neither the question nor the answer.</p></div>
+      <div class="say"><p>A summary of your island: the names and titles of your meetings, reminders, issues, notes and files, and counts of what is unread. When you ask from a page, such as a note or a chat, it also reads what that page shows, so it can answer about it; a switch in Settings stops that. Command lines are never sent, and it runs with no tools, so it changes nothing. Nothing is sent until you ask, or until its morning brief or hourly check-in if you switch those on. The morning brief sends nothing from your calendars: Aloft adds your meetings to it on your Mac. Your question passes through Aloft's service to Claude, and the service keeps neither the question nor the answer.</p></div>
     </details>
     <details>
       <summary>Do I need to write code to use it?</summary>
@@ -326,6 +331,14 @@
     <details>
       <summary>Can I connect my company's Outlook calendar?</summary>
       <div class="say"><p>Yes, though most companies want their administrator to allow it once. Aloft gives you a message to send them, and <a href="company.html">there is a page for them</a> that says what Aloft asks for. A personal Outlook.com account signs in without any of that. And if the account is already in your Mac's Calendar app, Aloft shows it from there.</p></div>
+    </details>
+    <details>
+      <summary>Does it use much battery?</summary>
+      <div class="say"><p>It is built to run all day without your noticing. With the screen asleep or locked it does next to nothing, and in Low Power Mode it looks at things less often. Settings, General shows how much of your processor and memory it uses, so you can see for yourself.</p></div>
+    </details>
+    <details>
+      <summary>What if something goes wrong?</summary>
+      <div class="say"><p>Press Report a problem in Settings, General, and say what happened. After a crash Aloft offers to send a report by itself. Either way you see everything in the report first, and nothing is sent until you press Send.</p></div>
     </details>
     <details>
       <summary>How do I remove it?</summary>
@@ -373,7 +386,7 @@
   <div class="base">
     <a class="brand" href="#top"><svg viewBox="0 0 240 240" aria-hidden="true"><path d="M28,196 L120,46 L212,196" fill="none" stroke="currentColor" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/><rect class="eye" x="86" y="145" width="26" height="40" rx="13"/><rect class="eye" x="128" y="145" width="26" height="40" rx="13"/></svg>Aloft</a>
     <nav class="print" aria-label="Terms, refunds and privacy"><a href="terms.html">Terms</a><a href="refunds.html">Refunds</a><a href="privacy.html">Privacy</a></nav>
-    <span>Version 1.29</span>
+    <span>Version 1.30</span>
   </div>
 </footer>
 
@@ -399,6 +412,6 @@
   </form>
 </dialog>
 
-<script src="site.js?v=1798632679"></script>
+<script src="site.js?v=1798635751"></script>
 </body>
 </html>
