@@ -345,7 +345,7 @@ main > section.sky {
   color: var(--on-first);
   border-radius: 0 0 17px 17px;
   box-shadow: 0 0 0 1px transparent, 0 0 0 rgba(0, 0, 0, 0);
-  transition: width 0.46s var(--alive), height 0.46s var(--alive), border-radius 0.3s var(--settle), box-shadow 0.4s;
+  transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1), height 0.5s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.4s var(--settle), box-shadow 0.4s;
 }
 .island:not([data-state="closed"]) { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.07), 0 30px 80px rgba(0, 0, 0, 0.45); }
 /* Where the island meets the top of the screen its corners turn outwards, as a notch's do. */
