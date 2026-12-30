@@ -1196,8 +1196,8 @@
 
     function explain(thing, flipped) {
       var words = '<b>' + thing.name + '.</b> ' + thing.gets + ' ' + thing.how;
-      if (flipped && thing.on && thing.kind === 'link' && count('link') > 2) {
-        words += ' That makes ' + count('link') + ' connections: two at once are free, and Aloft Pro has no limit.';
+      if (flipped && thing.on && thing.kind === 'link' && count('link') > 3) {
+        words += ' That makes ' + count('link') + ' connections: three at once are free, and Aloft Pro has no limit.';
       }
       about.innerHTML = words;
     }
