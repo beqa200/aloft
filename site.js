@@ -204,6 +204,8 @@
     accepted: '',
     started: false,
     briefed: false,
+    folded: false,
+    ticked: [],
     shelved: false
   };
 
@@ -612,23 +614,23 @@
   // ------------------------------------------------------------------ Open: the pages
 
   var pages = [
-    { id: 'home', name: 'Home', glyph: 'home' },
-    { id: 'claude', name: 'Claude', glyph: 'spark' },
-    { id: 'github', name: 'GitHub', glyph: 'pr' },
-    { id: 'jira', name: 'Jira', glyph: 'issue' },
-    { id: 'meetings', name: 'Meetings', glyph: 'clock' },
-    { id: 'apps', name: 'Apps', glyph: 'apps' }
+    { id: 'home', name: 'Home', glyph: 'home', tone: 'blue' },
+    { id: 'claude', name: 'Claude', glyph: 'spark', tone: 'beacon' },
+    { id: 'jira', name: 'Jira', glyph: 'issue', tone: 'blue' },
+    { id: 'github', name: 'GitHub', glyph: 'pr', tone: 'violet' },
+    { id: 'meetings', name: 'Meetings', glyph: 'calendar', tone: 'coral' },
+    { id: 'apps', name: 'Apps', glyph: 'tray', tone: 'yellow' }
   ];
 
   function tabsHTML() {
     var counts = {
-      claude: day.claude === 'waiting' ? '<span class="n needs">1</span>' : '',
+      claude: day.claude === 'waiting' ? '<span class="n">1</span>' : '',
       github: '<span class="n">' + (day.merged ? 2 : 3) + '</span>',
       jira: '<span class="n">3</span>',
       apps: '<span class="n">10</span>'
     };
     return pages.map(function (page) {
-      return '<button type="button" class="tab" role="tab" aria-selected="' + (page.id === tab) + '" data-act="tab:' + page.id + '">'
+      return '<button type="button" class="tab" role="tab" aria-selected="' + (page.id === tab) + '" data-act="tab:' + page.id + '" style="--tone: var(--' + page.tone + ', var(--on-first))">'
         + icon(page.glyph) + page.name + (counts[page.id] || '') + '</button>';
     }).join('');
   }
@@ -646,39 +648,64 @@
     return '<p class="label"' + (dot ? ' style="--dot: var(--' + dot + ')"' : '') + '>' + text + '</p>';
   }
 
-  function line(page, tone, glyph, title, detail, urgent, at) {
-    return '<button type="button" class="line' + (urgent ? ' urgent' : '') + '" data-act="tab:' + page + '" style="animation-delay:' + (at * 55) + 'ms">'
-      + '<span class="glyph ' + tone + '">' + icon(glyph) + '</span><span><b>' + title + '</b><i>' + detail + '</i></span></button>';
+  // One thing in a briefing. What needs you has a circle to tick it off. As a `picture`
+  // (the assistant's card further down) nothing in it can be pressed.
+  function line(page, tone, glyph, title, detail, urgent, at, picture) {
+    var done = urgent && !picture && day.ticked.indexOf(page) >= 0;
+    var tag = picture ? 'div' : 'button';
+    return '<div class="thing' + (urgent ? ' urgent' : '') + (done ? ' done' : '') + '" style="animation-delay:' + (at * 55) + 'ms">'
+      + '<' + tag + (picture ? '' : ' type="button" data-act="tab:' + page + '"') + ' class="to"><span class="glyph ' + tone + '">' + icon(glyph) + '</span><span><b>' + title + '</b><i>' + detail + '</i></span></' + tag + '>'
+      + (urgent ? (picture ? '<span class="tick"></span>' : '<button type="button" class="tick" data-act="tick:' + page + '" aria-pressed="' + done + '" aria-label="Tick off ' + title + '">' + icon('check') + '</button>') : '')
+      + '</div>';
   }
 
-  // A briefing, drawn from the day as it stands.
-  function briefing() {
+  // A briefing, drawn from the day as it stands: what it comes to, the one thing to start
+  // with, what needs you and what is going on.
+  function briefing(picture) {
     var needs = [];
-    if (day.claude === 'waiting') needs.push(line('claude', 'beacon', 'hand', 'aloft', 'Claude has waited 6 minutes for you', true, needs.length));
-    needs.push(line('github', 'beacon', 'pr', '#482 in api', '2 checks failing', true, needs.length));
+    var asked = day.claude === 'waiting';
+    if (asked) needs.push(line('claude', 'beacon', 'spark', 'aloft', 'Claude has waited 6 minutes for you', true, needs.length + 1, picture));
+    needs.push(line('github', 'violet', 'pr', '#482 in api', '2 checks failing', true, needs.length + 1, picture));
     var going = [];
-    var at = needs.length;
-    if (!day.joined) going.push(line('meetings', 'tide', 'clock', 'Standup', '14:00, in 12 minutes', false, at++));
-    going.push(line('jira', '', 'issue', 'APP-212 Fix login redirect', 'In progress', false, at++));
-    if (!day.merged) going.push(line('github', 'tide', 'check', '#479 in web', 'Approved and green', false, at++));
-    going.push(line('apps', '', 'chat', 'Slack and Outlook', '8 unread between them', false, at++));
-    var first = day.claude === 'waiting'
-      ? 'Answer Claude in aloft: it has waited longest. Then the failing checks in api.'
-      : 'Look at the failing checks in api before Standup.';
+    var at = needs.length + 1;
+    if (!day.joined) going.push(line('meetings', 'coral', 'calendar', 'Standup', '14:00, in 12 minutes', false, at++, picture));
+    going.push(line('jira', 'azure', 'issue', 'APP-212 Fix login redirect', 'In progress', false, at++, picture));
+    if (!day.merged) going.push(line('github', 'violet', 'pr', '#479 in web', 'Approved and green', false, at++, picture));
+    going.push(line('apps', 'amber', 'tray', 'Slack and Outlook', '8 unread between them', false, at++, picture));
+
+    var steps = [];
+    if (asked) steps.push({ page: 'claude', name: 'Claude', title: 'Answer Claude in aloft', why: 'It has waited longest, and one click lets it go on.' });
+    steps.push({ page: 'github', name: 'GitHub', title: 'Fix the failing checks in api', why: 'They hold up #482.' });
+    if (!picture) steps = steps.filter(function (step) { return day.ticked.indexOf(step.page) < 0; });
+    var left = picture ? needs.length : steps.length;
+    var first = steps[0];
+
+    var head = left
+      ? '<p class="sum"><b>' + left + '</b>' + (left === 1 ? ' thing needs you' : ' things need you') + '</p>'
+      : '<p class="sum clear">' + icon('check') + 'All handled</p>';
+    head += '<p class="also">' + going.length + ' more things are going on</p>';
+    var start = !first ? '' : '<div class="next"><div><b>' + icon('spark') + 'Start here</b><strong>' + first.title + '</strong><span>' + first.why + '</span>'
+      + (steps[1] ? '<em>Then: ' + steps[1].title + '</em>' : '') + '</div>'
+      + (picture ? '' : '<p>' + press('Done', 'tick:' + first.page) + press('Open ' + first.name, 'tab:' + first.page, 'holo') + '</p>') + '</div>';
     return '<div class="brief">'
-      + '<div class="tally"><span class="needs"><b>' + needs.length + '</b>' + (needs.length === 1 ? 'needs you' : 'need you') + '</span><span><b>' + going.length + '</b>going on</span></div>'
-      + '<div class="cols"><div>' + label('Needs you now', 'beacon') + needs.join('') + '</div><div>' + label('Going on', 'tide') + going.join('') + '</div></div>'
-      + '<div class="next" style="animation-delay:' + (at * 55) + 'ms">' + icon('spark') + '<span><b>Next</b>' + first + '</span></div>'
+      + (picture ? '' : '<div class="whose">' + icon('spark') + '<b>Your brief</b><span>13:48, just now</span>' + press('Update', 'brief') + press('Fold', 'fold') + '</div>')
+      + head + start
+      + '<div class="sides"><div>' + label('Needs you now', 'beacon') + needs.join('') + '</div><div>' + label('Going on', 'tide') + '<div class="calm">' + going.join('') + '</div></div></div>'
       + '</div>';
+  }
+  // Folded, the last brief is one line on Home, and a click brings it back.
+  function lastBrief() {
+    return '<button type="button" class="kept" data-act="unfold"><span class="glyph holo">' + icon('spark') + '</span><span><b>Your last brief</b><i>What to start with, what needs you, what is going on</i></span><em>13:48</em></button>';
   }
 
   var looking = '<p class="looking">' + DOTS + 'Let me look…</p>';
 
   var painters = {
     home: function () {
-      var brief = day.briefed
+      var brief = day.briefed && !day.folded
         ? briefing()
         : '<p>' + press(icon('spark') + 'Brief me', 'brief', 'holo') + '</p>'
+          + (day.briefed ? lastBrief() : '')
           + label('Next')
           + (day.joined ? '' : row('tide', 'clock', 'Standup', '14:00, in 12 minutes, on Teams', press('Join', 'join', 'yes')))
           + (day.claude === 'waiting' ? row('beacon', 'hand', 'Claude is waiting in aloft', 'Bash: npm run migrate', press('Answer', 'tab:claude', 'fore')) : '')
@@ -809,9 +836,13 @@
       place.innerHTML = looking;
       setTimeout(function () {
         day.briefed = true;
+        day.folded = false;
+        day.ticked = [];
         if (state === 'open' && tab === 'home') paintPane();
       }, still ? 0 : 1100);
-    }
+    },
+    fold: function () { day.folded = true; paintPane(); },
+    unfold: function () { day.folded = false; paintPane(); }
   };
 
   doc.addEventListener('click', function (event) {
@@ -820,6 +851,14 @@
     used();
     var act = pressed.getAttribute('data-act');
     if (act.indexOf('tab:') === 0) openOn(act.slice(4));
+    else if (act.indexOf('tick:') === 0) {
+      var thing = act.slice(5);
+      var was = day.ticked.indexOf(thing);
+      if (was < 0) day.ticked.push(thing); else day.ticked.splice(was, 1);
+      paintPane();
+      var brief = pane.querySelector('.brief');
+      if (brief) brief.classList.add('settled');
+    }
     else if (acts[act]) acts[act]();
   });
 
@@ -883,7 +922,7 @@
   // the screen says what it is.
   var lines = {
     claude: 'Claude wants to run a command. Allow or Deny from the notch, wherever you are.',
-    brief: 'One press, and the assistant draws your whole day: what needs you, what is going on, what to do next.',
+    brief: 'One press, and the assistant draws your whole day: what to start with, what needs you, what is going on.',
     meeting: 'When a meeting is about to start, the island says so. Join from the notch.',
     pulls: 'Failing checks, reviews waiting for you, and the pull request that is ready to merge.',
     ask: 'Ask from anywhere: a text field in the notch, and the answer appears in place.',
@@ -991,10 +1030,8 @@
     sprint: '<div class="ans"><p>Three issues in this sprint are yours.</p><ul><li><b>APP-212 Fix login redirect</b>: in progress since Monday</li><li><b>APP-198 Rate limit uploads</b>: in testing</li><li><b>APP-220 Update the onboarding copy</b>: not started</li></ul></div>',
     next: '<div class="ans"><p>Standup, in 12 minutes.</p><ul><li><b>Standup</b>: 14:00 on Teams, with 6 people</li><li><b>Design review</b>: 15:30, not answered yet</li><li><b>1:1 with Nika</b>: 17:00</li></ul></div>'
   };
-  // The same briefing as the island draws, as a picture: its rows lead nowhere here.
-  function picture() {
-    return briefing().replace(/<button type="button" class="line/g, '<div class="line').replace(/ data-act="tab:[a-z]+"/g, '').replace(/<\/button>/g, '</div>');
-  }
+  // The same briefing as the island draws, as a picture: nothing in it is to be pressed.
+  function picture() { return briefing(true); }
   function ask(what, words, wait) {
     if (!asked || !answer) return;
     showing = '';
